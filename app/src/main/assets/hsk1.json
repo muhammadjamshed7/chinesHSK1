@@ -1,0 +1,7848 @@
+{
+  "meta": {
+    "standard": "HSK 3.0 (new syllabus), Level 1",
+    "wordCount": 300,
+    "note": "HSK 3.0 Level 1 has 300 words. The older HSK 2.0 Level 1 had 150. This file has all 300, taught in a beginner-friendly order starting with Hello (nǐ hǎo).",
+    "sentencesPerWord": 2,
+    "lessonCount": 31,
+    "unitCount": 14,
+    "units": [
+      "Greetings & Politeness",
+      "Introductions",
+      "Asking Questions",
+      "Numbers & Money",
+      "Family & Friends",
+      "Core Grammar",
+      "Time & Date",
+      "Food & Drink",
+      "Daily Actions",
+      "Tech & Fun",
+      "Places & Things",
+      "School & Language",
+      "Work & Health",
+      "Describing Things"
+    ],
+    "order": "words[] and lessons[] are already in learning order. Use lesson.order and word.order. Do not sort alphabetically.",
+    "fields": "pinyin = tone marks; pinyinNumeric = tone numbers; pinyinPlain = no tones; tip = optional learning tip (show on the flashcard back when present)"
+  },
+  "lessons": [
+    {
+      "id": "L01",
+      "order": 1,
+      "unit": "Greetings & Politeness",
+      "title": "Hello & Thank You",
+      "goal": "Say hello, thank someone, apologise.",
+      "wordIds": [
+        147,
+        146,
+        71,
+        221,
+        150,
+        148,
+        115,
+        241,
+        14,
+        45,
+        120
+      ]
+    },
+    {
+      "id": "L02",
+      "order": 2,
+      "unit": "Greetings & Politeness",
+      "title": "Goodbye & Polite Words",
+      "goal": "Say goodbye and use polite titles.",
+      "wordIds": [
+        272,
+        165,
+        166,
+        121,
+        218,
+        231,
+        155,
+        26
+      ]
+    },
+    {
+      "id": "L03",
+      "order": 3,
+      "unit": "Introductions",
+      "title": "Who Are You?",
+      "goal": "Introduce yourself and ask names.",
+      "wordIds": [
+        188,
+        13,
+        91,
+        130,
+        182,
+        171,
+        57,
+        181,
+        170,
+        66
+      ]
+    },
+    {
+      "id": "L04",
+      "order": 4,
+      "unit": "Introductions",
+      "title": "Pronouns",
+      "goal": "I, you, he, she, we, they, and the word 的.",
+      "wordIds": [
+        200,
+        202,
+        201,
+        222,
+        203,
+        205,
+        204,
+        279,
+        136,
+        30
+      ]
+    },
+    {
+      "id": "L05",
+      "order": 5,
+      "unit": "Introductions",
+      "title": "This & That, Here & There",
+      "goal": "Point to things and places.",
+      "wordIds": [
+        281,
+        138,
+        284,
+        141,
+        282,
+        139,
+        283,
+        140,
+        280,
+        137
+      ]
+    },
+    {
+      "id": "L06",
+      "order": 6,
+      "unit": "Asking Questions",
+      "title": "Question Words",
+      "goal": "Where, which, how many, how.",
+      "wordIds": [
+        134,
+        133,
+        131,
+        132,
+        135,
+        85,
+        47,
+        276,
+        277,
+        144
+      ]
+    },
+    {
+      "id": "L07",
+      "order": 7,
+      "unit": "Numbers & Money",
+      "title": "Numbers 1-10",
+      "goal": "Count from one to ten.",
+      "wordIds": [
+        254,
+        49,
+        173,
+        198,
+        223,
+        113,
+        160,
+        2,
+        95,
+        184
+      ]
+    },
+    {
+      "id": "L08",
+      "order": 8,
+      "unit": "Numbers & Money",
+      "title": "Hundreds, Money & Prices",
+      "goal": "Big numbers, yuan, cheap and expensive.",
+      "wordIds": [
+        6,
+        162,
+        112,
+        111,
+        60,
+        105,
+        268,
+        164,
+        65,
+        157
+      ]
+    },
+    {
+      "id": "L09",
+      "order": 9,
+      "unit": "Numbers & Money",
+      "title": "Measure Words",
+      "goal": "Counting words for books, clothes, animals, people.",
+      "wordIds": [
+        10,
+        89,
+        287,
+        104,
+        199,
+        239,
+        262,
+        261,
+        265,
+        31
+      ]
+    },
+    {
+      "id": "L10",
+      "order": 10,
+      "unit": "Family & Friends",
+      "title": "My Family",
+      "goal": "Mom, dad, brothers, sisters, children.",
+      "wordIds": [
+        86,
+        87,
+        3,
+        114,
+        59,
+        92,
+        32,
+        123,
+        48,
+        153
+      ]
+    },
+    {
+      "id": "L11",
+      "order": 11,
+      "unit": "Family & Friends",
+      "title": "People Around Me",
+      "goal": "Friends, classmates, boyfriend and girlfriend.",
+      "wordIds": [
+        68,
+        235,
+        156,
+        143,
+        154,
+        142,
+        152,
+        263,
+        122,
+        211
+      ]
+    },
+    {
+      "id": "L12",
+      "order": 12,
+      "unit": "Core Grammar",
+      "title": "Everyday Grammar 1",
+      "goal": "了, 和, 都, 也, 还, 很, 太.",
+      "wordIds": [
+        108,
+        78,
+        41,
+        253,
+        67,
+        79,
+        206,
+        53,
+        285,
+        270
+      ]
+    },
+    {
+      "id": "L13",
+      "order": 13,
+      "unit": "Core Grammar",
+      "title": "Everyday Grammar 2",
+      "goal": "吧, 在, 正在, 不要, and more.",
+      "wordIds": [
+        4,
+        15,
+        44,
+        187,
+        271,
+        286,
+        264,
+        266,
+        124
+      ]
+    },
+    {
+      "id": "L14",
+      "order": 14,
+      "unit": "Time & Date",
+      "title": "Today, Tomorrow, Yesterday",
+      "goal": "Days, months, years.",
+      "wordIds": [
+        94,
+        129,
+        297,
+        93,
+        128,
+        168,
+        149,
+        269,
+        172,
+        76
+      ]
+    },
+    {
+      "id": "L15",
+      "order": 15,
+      "unit": "Time & Date",
+      "title": "Weeks & Clock Time",
+      "goal": "Days of the week, hours, minutes.",
+      "wordIds": [
+        243,
+        244,
+        245,
+        207,
+        185,
+        186,
+        232,
+        33,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "L16",
+      "order": 16,
+      "unit": "Time & Date",
+      "title": "Parts of the Day",
+      "goal": "Morning, noon, afternoon, evening.",
+      "wordIds": [
+        275,
+        178,
+        291,
+        230,
+        217,
+        5,
+        236,
+        7,
+        258,
+        273
+      ]
+    },
+    {
+      "id": "L17",
+      "order": 17,
+      "unit": "Time & Date",
+      "title": "Weather",
+      "goal": "Rain, snow, hot, cold.",
+      "wordIds": [
+        208,
+        267,
+        227,
+        251,
+        109,
+        169,
+        215,
+        80,
+        163
+      ]
+    },
+    {
+      "id": "L18",
+      "order": 18,
+      "unit": "Food & Drink",
+      "title": "Eating & Drinking",
+      "goal": "Basic food, tea, water, rice.",
+      "wordIds": [
+        21,
+        77,
+        192,
+        17,
+        151,
+        50,
+        125,
+        126,
+        127,
+        84
+      ]
+    },
+    {
+      "id": "L19",
+      "order": 19,
+      "unit": "Food & Drink",
+      "title": "Meals & Fruit",
+      "goal": "Breakfast, lunch, dinner, dumplings.",
+      "wordIds": [
+        8,
+        90,
+        159,
+        193,
+        16,
+        9,
+        72,
+        274,
+        224,
+        216
+      ]
+    },
+    {
+      "id": "L20",
+      "order": 20,
+      "unit": "Daily Actions",
+      "title": "Wants & Abilities",
+      "goal": "Want, like, can, know.",
+      "wordIds": [
+        233,
+        252,
+        225,
+        1,
+        102,
+        82,
+        145,
+        96,
+        288,
+        278
+      ]
+    },
+    {
+      "id": "L21",
+      "order": 21,
+      "unit": "Daily Actions",
+      "title": "Going & Coming",
+      "goal": "Go, come, arrive, return, travel verbs.",
+      "wordIds": [
+        167,
+        106,
+        81,
+        29,
+        298,
+        175,
+        226,
+        98,
+        97,
+        161
+      ]
+    },
+    {
+      "id": "L22",
+      "order": 22,
+      "unit": "Daily Actions",
+      "title": "Seeing, Hearing & Speaking",
+      "goal": "Look, listen, say, ask, write, read.",
+      "wordIds": [
+        99,
+        101,
+        88,
+        209,
+        210,
+        196,
+        197,
+        219,
+        240,
+        42
+      ]
+    },
+    {
+      "id": "L23",
+      "order": 23,
+      "unit": "Daily Actions",
+      "title": "Daily Routine",
+      "goal": "Sleep, rest, play, sing, wear clothes.",
+      "wordIds": [
+        194,
+        195,
+        246,
+        214,
+        18,
+        58,
+        23,
+        255
+      ]
+    },
+    {
+      "id": "L24",
+      "order": 24,
+      "unit": "Daily Actions",
+      "title": "Doing, Living & Shopping",
+      "goal": "Do, cook, live, buy, sell, a little.",
+      "wordIds": [
+        299,
+        300,
+        294,
+        259,
+        116,
+        117
+      ]
+    },
+    {
+      "id": "L25",
+      "order": 25,
+      "unit": "Tech & Fun",
+      "title": "Phone, TV & Movies",
+      "goal": "Phone calls, computer, cinema.",
+      "wordIds": [
+        35,
+        24,
+        189,
+        36,
+        37,
+        38,
+        39,
+        61,
+        74,
+        73
+      ]
+    },
+    {
+      "id": "L26",
+      "order": 26,
+      "unit": "Places & Things",
+      "title": "Places Around Town",
+      "goal": "School, shops, hospital, restaurant.",
+      "wordIds": [
+        250,
+        19,
+        34,
+        174,
+        51,
+        52,
+        257,
+        191,
+        295,
+        260
+      ]
+    },
+    {
+      "id": "L27",
+      "order": 27,
+      "unit": "Places & Things",
+      "title": "Directions & Transport",
+      "goal": "Inside, outside, car, taxi, train, plane.",
+      "wordIds": [
+        110,
+        212,
+        213,
+        11,
+        40,
+        190,
+        20,
+        22,
+        83,
+        54
+      ]
+    },
+    {
+      "id": "L28",
+      "order": 28,
+      "unit": "School & Language",
+      "title": "Chinese Language & Pets",
+      "goal": "Chinese, characters, studying, pets.",
+      "wordIds": [
+        64,
+        119,
+        289,
+        69,
+        290,
+        70,
+        296,
+        247,
+        249,
+        103
+      ]
+    },
+    {
+      "id": "L29",
+      "order": 29,
+      "unit": "School & Language",
+      "title": "School Life",
+      "goal": "Student, teacher, university, school levels.",
+      "wordIds": [
+        248,
+        107,
+        27,
+        28,
+        237,
+        238,
+        292,
+        293,
+        43,
+        179
+      ]
+    },
+    {
+      "id": "L30",
+      "order": 30,
+      "unit": "Work & Health",
+      "title": "Work, Class & Doctor",
+      "goal": "Go to work, finish class, doctor, sick.",
+      "wordIds": [
+        177,
+        229,
+        220,
+        176,
+        228,
+        62,
+        63,
+        256,
+        100,
+        183
+      ]
+    },
+    {
+      "id": "L31",
+      "order": 31,
+      "unit": "Describing Things",
+      "title": "Adjectives",
+      "goal": "Big, small, many, few, new, pretty, busy.",
+      "wordIds": [
+        25,
+        234,
+        46,
+        180,
+        242,
+        158,
+        75,
+        118,
+        12
+      ]
+    }
+  ],
+  "words": [
+    {
+      "id": 147,
+      "hanzi": "你好",
+      "pinyin": "nǐ hǎo",
+      "pinyinNumeric": "ni3 hao3",
+      "pinyinPlain": "nihao",
+      "partOfSpeech": "phrase",
+      "english": "hello",
+      "sentences": [
+        {
+          "hanzi": "老师，你好！",
+          "pinyin": "Lǎoshī, nǐ hǎo!",
+          "english": "Hello, teacher!"
+        },
+        {
+          "hanzi": "你好！很高兴认识你。",
+          "pinyin": "Nǐ hǎo! Hěn gāoxìng rènshi nǐ.",
+          "english": "Hello! Nice to meet you."
+        }
+      ],
+      "lesson": "L01",
+      "order": 1,
+      "unit": "Greetings & Politeness",
+      "tip": "你好 is written nǐ hǎo but spoken ní hǎo (two 3rd tones in a row: the first becomes 2nd tone)."
+    },
+    {
+      "id": 146,
+      "hanzi": "你",
+      "pinyin": "nǐ",
+      "pinyinNumeric": "ni3",
+      "pinyinPlain": "ni",
+      "partOfSpeech": "pronoun",
+      "english": "you",
+      "sentences": [
+        {
+          "hanzi": "你是谁？",
+          "pinyin": "Nǐ shì shuí?",
+          "english": "Who are you?"
+        },
+        {
+          "hanzi": "这是给你的。",
+          "pinyin": "Zhè shì gěi nǐ de.",
+          "english": "This is for you."
+        }
+      ],
+      "lesson": "L01",
+      "order": 2,
+      "unit": "Greetings & Politeness"
+    },
+    {
+      "id": 71,
+      "hanzi": "好",
+      "pinyin": "hǎo",
+      "pinyinNumeric": "hao3",
+      "pinyinPlain": "hao",
+      "partOfSpeech": "adjective / adverb / verb",
+      "english": "good; well",
+      "sentences": [
+        {
+          "hanzi": "这个很好。",
+          "pinyin": "Zhège hěn hǎo.",
+          "english": "This is good."
+        },
+        {
+          "hanzi": "今天天气很好。",
+          "pinyin": "Jīntiān tiānqì hěn hǎo.",
+          "english": "The weather is good today."
+        }
+      ],
+      "lesson": "L01",
+      "order": 3,
+      "unit": "Greetings & Politeness"
+    },
+    {
+      "id": 221,
+      "hanzi": "我",
+      "pinyin": "wǒ",
+      "pinyinNumeric": "wo3",
+      "pinyinPlain": "wo",
+      "partOfSpeech": "pronoun",
+      "english": "I, me",
+      "sentences": [
+        {
+          "hanzi": "我不是老师。",
+          "pinyin": "Wǒ bú shì lǎoshī.",
+          "english": "I am not a teacher."
+        },
+        {
+          "hanzi": "我喜欢这里。",
+          "pinyin": "Wǒ xǐhuan zhèlǐ.",
+          "english": "I like it here."
+        }
+      ],
+      "lesson": "L01",
+      "order": 4,
+      "unit": "Greetings & Politeness"
+    },
+    {
+      "id": 150,
+      "hanzi": "您",
+      "pinyin": "nín",
+      "pinyinNumeric": "nin2",
+      "pinyinPlain": "nin",
+      "partOfSpeech": "pronoun",
+      "english": "you (polite)",
+      "sentences": [
+        {
+          "hanzi": "您好！",
+          "pinyin": "Nín hǎo!",
+          "english": "Hello! (polite)"
+        },
+        {
+          "hanzi": "老师，您喝茶吗？",
+          "pinyin": "Lǎoshī, nín hē chá ma?",
+          "english": "Teacher, would you like some tea?"
+        }
+      ],
+      "lesson": "L01",
+      "order": 5,
+      "unit": "Greetings & Politeness",
+      "tip": "您 is the polite 'you'. Use it with elders and teachers."
+    },
+    {
+      "id": 148,
+      "hanzi": "你们",
+      "pinyin": "nǐmen",
+      "pinyinNumeric": "ni3 men5",
+      "pinyinPlain": "nimen",
+      "partOfSpeech": "pronoun",
+      "english": "you (plural)",
+      "sentences": [
+        {
+          "hanzi": "你们好！",
+          "pinyin": "Nǐmen hǎo!",
+          "english": "Hello, everyone!"
+        },
+        {
+          "hanzi": "你们是学生吗？",
+          "pinyin": "Nǐmen shì xuésheng ma?",
+          "english": "Are you students?"
+        }
+      ],
+      "lesson": "L01",
+      "order": 6,
+      "unit": "Greetings & Politeness"
+    },
+    {
+      "id": 115,
+      "hanzi": "吗",
+      "pinyin": "ma",
+      "pinyinNumeric": "ma5",
+      "pinyinPlain": "ma",
+      "partOfSpeech": "auxiliary",
+      "english": "question particle",
+      "sentences": [
+        {
+          "hanzi": "你好吗？",
+          "pinyin": "Nǐ hǎo ma?",
+          "english": "How are you?"
+        },
+        {
+          "hanzi": "你是学生吗？",
+          "pinyin": "Nǐ shì xuésheng ma?",
+          "english": "Are you a student?"
+        }
+      ],
+      "lesson": "L01",
+      "order": 7,
+      "unit": "Greetings & Politeness",
+      "tip": "吗 at the end of a sentence turns a statement into a yes/no question."
+    },
+    {
+      "id": 241,
+      "hanzi": "谢谢",
+      "pinyin": "xièxie",
+      "pinyinNumeric": "xie4 xie5",
+      "pinyinPlain": "xiexie",
+      "partOfSpeech": "verb",
+      "english": "to thank",
+      "sentences": [
+        {
+          "hanzi": "谢谢你！",
+          "pinyin": "Xièxie nǐ!",
+          "english": "Thank you!"
+        },
+        {
+          "hanzi": "谢谢老师。",
+          "pinyin": "Xièxie lǎoshī.",
+          "english": "Thanks, teacher."
+        }
+      ],
+      "lesson": "L01",
+      "order": 8,
+      "unit": "Greetings & Politeness"
+    },
+    {
+      "id": 14,
+      "hanzi": "不客气",
+      "pinyin": "bú kèqi",
+      "pinyinNumeric": "bu2 ke4 qi5",
+      "pinyinPlain": "bukeqi",
+      "partOfSpeech": "phrase",
+      "english": "you're welcome",
+      "sentences": [
+        {
+          "hanzi": "谢谢！不客气。",
+          "pinyin": "Xièxie! Bú kèqi.",
+          "english": "Thanks! You're welcome."
+        },
+        {
+          "hanzi": "不客气，请坐。",
+          "pinyin": "Bú kèqi, qǐng zuò.",
+          "english": "You're welcome, please sit down."
+        }
+      ],
+      "lesson": "L01",
+      "order": 9,
+      "unit": "Greetings & Politeness"
+    },
+    {
+      "id": 45,
+      "hanzi": "对不起",
+      "pinyin": "duìbuqǐ",
+      "pinyinNumeric": "dui4 bu5 qi3",
+      "pinyinPlain": "duibuqi",
+      "partOfSpeech": "verb",
+      "english": "sorry",
+      "sentences": [
+        {
+          "hanzi": "对不起，我来晚了。",
+          "pinyin": "Duìbuqǐ, wǒ lái wǎn le.",
+          "english": "Sorry, I am late."
+        },
+        {
+          "hanzi": "对不起，请再说一下。",
+          "pinyin": "Duìbuqǐ, qǐng zài shuō yíxià.",
+          "english": "Sorry, please say it again."
+        }
+      ],
+      "lesson": "L01",
+      "order": 10,
+      "unit": "Greetings & Politeness"
+    },
+    {
+      "id": 120,
+      "hanzi": "没关系",
+      "pinyin": "méi guānxi",
+      "pinyinNumeric": "mei2 guan1 xi5",
+      "pinyinPlain": "meiguanxi",
+      "partOfSpeech": "phrase",
+      "english": "never mind, it's okay",
+      "sentences": [
+        {
+          "hanzi": "对不起！没关系。",
+          "pinyin": "Duìbuqǐ! Méi guānxi.",
+          "english": "Sorry! It's okay."
+        },
+        {
+          "hanzi": "没关系，我不忙。",
+          "pinyin": "Méi guānxi, wǒ bù máng.",
+          "english": "No problem, I am not busy."
+        }
+      ],
+      "lesson": "L01",
+      "order": 11,
+      "unit": "Greetings & Politeness"
+    },
+    {
+      "id": 272,
+      "hanzi": "再见",
+      "pinyin": "zàijiàn",
+      "pinyinNumeric": "zai4 jian4",
+      "pinyinPlain": "zaijian",
+      "partOfSpeech": "verb",
+      "english": "goodbye",
+      "sentences": [
+        {
+          "hanzi": "老师，再见！",
+          "pinyin": "Lǎoshī, zàijiàn!",
+          "english": "Goodbye, teacher!"
+        },
+        {
+          "hanzi": "明天再见！",
+          "pinyin": "Míngtiān zàijiàn!",
+          "english": "See you again tomorrow!"
+        }
+      ],
+      "lesson": "L02",
+      "order": 12,
+      "unit": "Greetings & Politeness"
+    },
+    {
+      "id": 165,
+      "hanzi": "请",
+      "pinyin": "qǐng",
+      "pinyinNumeric": "qing3",
+      "pinyinPlain": "qing",
+      "partOfSpeech": "verb",
+      "english": "please",
+      "sentences": [
+        {
+          "hanzi": "请坐。",
+          "pinyin": "Qǐng zuò.",
+          "english": "Please sit."
+        },
+        {
+          "hanzi": "请喝茶。",
+          "pinyin": "Qǐng hē chá.",
+          "english": "Please have some tea."
+        }
+      ],
+      "lesson": "L02",
+      "order": 13,
+      "unit": "Greetings & Politeness",
+      "tip": "请 is 'please': put it at the start of a request."
+    },
+    {
+      "id": 166,
+      "hanzi": "请问",
+      "pinyin": "qǐngwèn",
+      "pinyinNumeric": "qing3 wen4",
+      "pinyinPlain": "qingwen",
+      "partOfSpeech": "verb",
+      "english": "may I ask",
+      "sentences": [
+        {
+          "hanzi": "请问，这是哪里？",
+          "pinyin": "Qǐngwèn, zhè shì nǎlǐ?",
+          "english": "Excuse me, where is this?"
+        },
+        {
+          "hanzi": "请问，现在几点？",
+          "pinyin": "Qǐngwèn, xiànzài jǐ diǎn?",
+          "english": "Excuse me, what time is it?"
+        }
+      ],
+      "lesson": "L02",
+      "order": 14,
+      "unit": "Greetings & Politeness",
+      "tip": "请问 is a polite way to start a question to a stranger."
+    },
+    {
+      "id": 121,
+      "hanzi": "没事",
+      "pinyin": "méishì",
+      "pinyinNumeric": "mei2 shi4",
+      "pinyinPlain": "meishi",
+      "partOfSpeech": "verb",
+      "english": "nothing; it doesn't matter",
+      "sentences": [
+        {
+          "hanzi": "你没事吧？",
+          "pinyin": "Nǐ méishì ba?",
+          "english": "Are you okay?"
+        },
+        {
+          "hanzi": "我没事，谢谢。",
+          "pinyin": "Wǒ méishì, xièxie.",
+          "english": "I'm fine, thank you."
+        }
+      ],
+      "lesson": "L02",
+      "order": 15,
+      "unit": "Greetings & Politeness"
+    },
+    {
+      "id": 218,
+      "hanzi": "喂",
+      "pinyin": "wèi",
+      "pinyinNumeric": "wei4",
+      "pinyinPlain": "wei",
+      "partOfSpeech": "interjection",
+      "english": "hello (used when answering the phone)",
+      "sentences": [
+        {
+          "hanzi": "喂，你好！",
+          "pinyin": "Wèi, nǐ hǎo!",
+          "english": "Hello!"
+        },
+        {
+          "hanzi": "喂，请问你是谁？",
+          "pinyin": "Wèi, qǐngwèn nǐ shì shuí?",
+          "english": "Hello, who is this?"
+        }
+      ],
+      "lesson": "L02",
+      "order": 16,
+      "unit": "Greetings & Politeness"
+    },
+    {
+      "id": 231,
+      "hanzi": "先生",
+      "pinyin": "xiānsheng",
+      "pinyinNumeric": "xian1 sheng5",
+      "pinyinPlain": "xiansheng",
+      "partOfSpeech": "noun",
+      "english": "Mr., husband",
+      "sentences": [
+        {
+          "hanzi": "王先生是医生。",
+          "pinyin": "Wáng xiānsheng shì yīshēng.",
+          "english": "Mr. Wang is a doctor."
+        },
+        {
+          "hanzi": "李先生，您好！",
+          "pinyin": "Lǐ xiānsheng, nín hǎo!",
+          "english": "Hello, Mr. Li!"
+        }
+      ],
+      "lesson": "L02",
+      "order": 17,
+      "unit": "Greetings & Politeness"
+    },
+    {
+      "id": 155,
+      "hanzi": "女士",
+      "pinyin": "nǚshì",
+      "pinyinNumeric": "nü3 shi4",
+      "pinyinPlain": "nüshi",
+      "partOfSpeech": "noun",
+      "english": "lady, Ms.",
+      "sentences": [
+        {
+          "hanzi": "女士们，先生们。",
+          "pinyin": "Nǚshì men, xiānsheng men.",
+          "english": "Ladies and gentlemen."
+        },
+        {
+          "hanzi": "王女士是我的老师。",
+          "pinyin": "Wáng nǚshì shì wǒ de lǎoshī.",
+          "english": "Ms. Wang is my teacher."
+        }
+      ],
+      "lesson": "L02",
+      "order": 18,
+      "unit": "Greetings & Politeness"
+    },
+    {
+      "id": 26,
+      "hanzi": "大家",
+      "pinyin": "dàjiā",
+      "pinyinNumeric": "da4 jia1",
+      "pinyinPlain": "dajia",
+      "partOfSpeech": "pronoun",
+      "english": "everyone",
+      "sentences": [
+        {
+          "hanzi": "大家好！",
+          "pinyin": "Dàjiā hǎo!",
+          "english": "Hello everyone!"
+        },
+        {
+          "hanzi": "大家都在学校。",
+          "pinyin": "Dàjiā dōu zài xuéxiào.",
+          "english": "Everyone is at school."
+        }
+      ],
+      "lesson": "L02",
+      "order": 19,
+      "unit": "Greetings & Politeness"
+    },
+    {
+      "id": 188,
+      "hanzi": "是",
+      "pinyin": "shì",
+      "pinyinNumeric": "shi4",
+      "pinyinPlain": "shi",
+      "partOfSpeech": "verb",
+      "english": "to be",
+      "sentences": [
+        {
+          "hanzi": "他是医生。",
+          "pinyin": "Tā shì yīshēng.",
+          "english": "He is a doctor."
+        },
+        {
+          "hanzi": "今天是星期一。",
+          "pinyin": "Jīntiān shì xīngqī yī.",
+          "english": "Today is Monday."
+        }
+      ],
+      "lesson": "L03",
+      "order": 20,
+      "unit": "Introductions",
+      "tip": "是 links two nouns (我是学生). Do not use it before adjectives; use 很 instead."
+    },
+    {
+      "id": 13,
+      "hanzi": "不",
+      "pinyin": "bù",
+      "pinyinNumeric": "bu4",
+      "pinyinPlain": "bu",
+      "partOfSpeech": "adverb",
+      "english": "not, no",
+      "sentences": [
+        {
+          "hanzi": "我不喝茶。",
+          "pinyin": "Wǒ bù hē chá.",
+          "english": "I don't drink tea."
+        },
+        {
+          "hanzi": "他不是老师。",
+          "pinyin": "Tā bú shì lǎoshī.",
+          "english": "He is not a teacher."
+        }
+      ],
+      "lesson": "L03",
+      "order": 21,
+      "unit": "Introductions",
+      "tip": "不 is bù, but before a 4th tone it becomes bú (bú shì, bú kèqi)."
+    },
+    {
+      "id": 91,
+      "hanzi": "叫",
+      "pinyin": "jiào",
+      "pinyinNumeric": "jiao4",
+      "pinyinPlain": "jiao",
+      "partOfSpeech": "verb / preposition",
+      "english": "to be called, to call",
+      "sentences": [
+        {
+          "hanzi": "我叫小明。",
+          "pinyin": "Wǒ jiào xiǎo míng.",
+          "english": "My name is Xiaoming."
+        },
+        {
+          "hanzi": "他叫王明，是我的同学。",
+          "pinyin": "Tā jiào wángmíng, shì wǒ de tóngxué.",
+          "english": "He is called Wang Ming, my classmate."
+        }
+      ],
+      "lesson": "L03",
+      "order": 22,
+      "unit": "Introductions"
+    },
+    {
+      "id": 130,
+      "hanzi": "名字",
+      "pinyin": "míngzi",
+      "pinyinNumeric": "ming2 zi5",
+      "pinyinPlain": "mingzi",
+      "partOfSpeech": "noun",
+      "english": "name",
+      "sentences": [
+        {
+          "hanzi": "你叫什么名字？",
+          "pinyin": "Nǐ jiào shénme míngzi?",
+          "english": "What is your name?"
+        },
+        {
+          "hanzi": "她的名字很好听。",
+          "pinyin": "Tā de míngzi hěn hǎotīng.",
+          "english": "Her name is pretty."
+        }
+      ],
+      "lesson": "L03",
+      "order": 23,
+      "unit": "Introductions"
+    },
+    {
+      "id": 182,
+      "hanzi": "什么",
+      "pinyin": "shénme",
+      "pinyinNumeric": "shen2 me5",
+      "pinyinPlain": "shenme",
+      "partOfSpeech": "pronoun",
+      "english": "what",
+      "sentences": [
+        {
+          "hanzi": "这是什么？",
+          "pinyin": "Zhè shì shénme?",
+          "english": "What is this?"
+        },
+        {
+          "hanzi": "你想吃什么？",
+          "pinyin": "Nǐ xiǎng chī shénme?",
+          "english": "What do you want to eat?"
+        }
+      ],
+      "lesson": "L03",
+      "order": 24,
+      "unit": "Introductions"
+    },
+    {
+      "id": 171,
+      "hanzi": "认识",
+      "pinyin": "rènshi",
+      "pinyinNumeric": "ren4 shi5",
+      "pinyinPlain": "renshi",
+      "partOfSpeech": "verb",
+      "english": "to know, to recognize",
+      "sentences": [
+        {
+          "hanzi": "我认识他。",
+          "pinyin": "Wǒ rènshi tā.",
+          "english": "I know him."
+        },
+        {
+          "hanzi": "我不认识这个人。",
+          "pinyin": "Wǒ bú rènshi zhège rén.",
+          "english": "I don't know this person."
+        }
+      ],
+      "lesson": "L03",
+      "order": 25,
+      "unit": "Introductions"
+    },
+    {
+      "id": 57,
+      "hanzi": "高兴",
+      "pinyin": "gāoxìng",
+      "pinyinNumeric": "gao1 xing4",
+      "pinyinPlain": "gaoxing",
+      "partOfSpeech": "adjective",
+      "english": "happy, glad",
+      "sentences": [
+        {
+          "hanzi": "认识你很高兴。",
+          "pinyin": "Rènshi nǐ hěn gāoxìng.",
+          "english": "Nice to meet you."
+        },
+        {
+          "hanzi": "我今天很高兴。",
+          "pinyin": "Wǒ jīntiān hěn gāoxìng.",
+          "english": "I am very happy today."
+        }
+      ],
+      "lesson": "L03",
+      "order": 26,
+      "unit": "Introductions"
+    },
+    {
+      "id": 181,
+      "hanzi": "谁",
+      "pinyin": "shuí",
+      "pinyinNumeric": "shui2",
+      "pinyinPlain": "shui",
+      "partOfSpeech": "pronoun",
+      "english": "who",
+      "sentences": [
+        {
+          "hanzi": "他是谁？",
+          "pinyin": "Tā shì shuí?",
+          "english": "Who is he?"
+        },
+        {
+          "hanzi": "谁是你的老师？",
+          "pinyin": "Shuí shì nǐ de lǎoshī?",
+          "english": "Who is your teacher?"
+        }
+      ],
+      "lesson": "L03",
+      "order": 27,
+      "unit": "Introductions"
+    },
+    {
+      "id": 170,
+      "hanzi": "人",
+      "pinyin": "rén",
+      "pinyinNumeric": "ren2",
+      "pinyinPlain": "ren",
+      "partOfSpeech": "noun",
+      "english": "person",
+      "sentences": [
+        {
+          "hanzi": "他是一个好人。",
+          "pinyin": "Tā shì yí gè hǎo rén.",
+          "english": "He is a good person."
+        },
+        {
+          "hanzi": "那个人是我的老师。",
+          "pinyin": "Nàge rén shì wǒ de lǎoshī.",
+          "english": "That person is my teacher."
+        }
+      ],
+      "lesson": "L03",
+      "order": 28,
+      "unit": "Introductions"
+    },
+    {
+      "id": 66,
+      "hanzi": "国",
+      "pinyin": "guó",
+      "pinyinNumeric": "guo2",
+      "pinyinPlain": "guo",
+      "partOfSpeech": "noun",
+      "english": "country",
+      "sentences": [
+        {
+          "hanzi": "你是哪国人？",
+          "pinyin": "Nǐ shì nǎ guó rén?",
+          "english": "Which country are you from?"
+        },
+        {
+          "hanzi": "他是中国人。",
+          "pinyin": "Tā shì Zhōngguó rén.",
+          "english": "He is Chinese."
+        }
+      ],
+      "lesson": "L03",
+      "order": 29,
+      "unit": "Introductions"
+    },
+    {
+      "id": 200,
+      "hanzi": "他",
+      "pinyin": "tā",
+      "pinyinNumeric": "ta1",
+      "pinyinPlain": "ta",
+      "partOfSpeech": "pronoun",
+      "english": "he, him",
+      "sentences": [
+        {
+          "hanzi": "他在哪儿？",
+          "pinyin": "Tā zài nǎr?",
+          "english": "Where is he?"
+        },
+        {
+          "hanzi": "他是老师。",
+          "pinyin": "Tā shì lǎoshī.",
+          "english": "He is a teacher."
+        }
+      ],
+      "lesson": "L04",
+      "order": 30,
+      "unit": "Introductions"
+    },
+    {
+      "id": 202,
+      "hanzi": "她",
+      "pinyin": "tā",
+      "pinyinNumeric": "ta1",
+      "pinyinPlain": "ta",
+      "partOfSpeech": "pronoun",
+      "english": "she, her",
+      "sentences": [
+        {
+          "hanzi": "她叫什么名字？",
+          "pinyin": "Tā jiào shénme míngzi?",
+          "english": "What is her name?"
+        },
+        {
+          "hanzi": "她今天很高兴。",
+          "pinyin": "Tā jīntiān hěn gāoxìng.",
+          "english": "She is happy today."
+        }
+      ],
+      "lesson": "L04",
+      "order": 31,
+      "unit": "Introductions"
+    },
+    {
+      "id": 201,
+      "hanzi": "它",
+      "pinyin": "tā",
+      "pinyinNumeric": "ta1",
+      "pinyinPlain": "ta",
+      "partOfSpeech": "pronoun",
+      "english": "it",
+      "sentences": [
+        {
+          "hanzi": "这是我的猫，它很小。",
+          "pinyin": "Zhè shì wǒ de māo, tā hěn xiǎo.",
+          "english": "This is my cat, it is small."
+        },
+        {
+          "hanzi": "它是什么？",
+          "pinyin": "Tā shì shénme?",
+          "english": "What is it?"
+        }
+      ],
+      "lesson": "L04",
+      "order": 32,
+      "unit": "Introductions"
+    },
+    {
+      "id": 222,
+      "hanzi": "我们",
+      "pinyin": "wǒmen",
+      "pinyinNumeric": "wo3 men5",
+      "pinyinPlain": "women",
+      "partOfSpeech": "pronoun",
+      "english": "we, us",
+      "sentences": [
+        {
+          "hanzi": "我们都在学校。",
+          "pinyin": "Wǒmen dōu zài xuéxiào.",
+          "english": "We are all at school."
+        },
+        {
+          "hanzi": "我们去吃饭吧。",
+          "pinyin": "Wǒmen qù chī fàn ba.",
+          "english": "Let's go eat."
+        }
+      ],
+      "lesson": "L04",
+      "order": 33,
+      "unit": "Introductions"
+    },
+    {
+      "id": 203,
+      "hanzi": "他们",
+      "pinyin": "tāmen",
+      "pinyinNumeric": "ta1 men5",
+      "pinyinPlain": "tamen",
+      "partOfSpeech": "pronoun",
+      "english": "they",
+      "sentences": [
+        {
+          "hanzi": "他们都是学生。",
+          "pinyin": "Tāmen dōu shì xuésheng.",
+          "english": "They are all students."
+        },
+        {
+          "hanzi": "他们在哪儿？",
+          "pinyin": "Tāmen zài nǎr?",
+          "english": "Where are they?"
+        }
+      ],
+      "lesson": "L04",
+      "order": 34,
+      "unit": "Introductions"
+    },
+    {
+      "id": 205,
+      "hanzi": "她们",
+      "pinyin": "tāmen",
+      "pinyinNumeric": "ta1 men5",
+      "pinyinPlain": "tamen",
+      "partOfSpeech": "pronoun",
+      "english": "they (women)",
+      "sentences": [
+        {
+          "hanzi": "她们是我的同学。",
+          "pinyin": "Tāmen shì wǒ de tóngxué.",
+          "english": "They are my classmates."
+        },
+        {
+          "hanzi": "她们都喜欢唱歌。",
+          "pinyin": "Tāmen dōu xǐhuan chàng gē.",
+          "english": "They all like singing."
+        }
+      ],
+      "lesson": "L04",
+      "order": 35,
+      "unit": "Introductions"
+    },
+    {
+      "id": 204,
+      "hanzi": "它们",
+      "pinyin": "tāmen",
+      "pinyinNumeric": "ta1 men5",
+      "pinyinPlain": "tamen",
+      "partOfSpeech": "pronoun",
+      "english": "they (things, animals)",
+      "sentences": [
+        {
+          "hanzi": "这些是猫，它们很小。",
+          "pinyin": "Zhèxiē shì māo, tāmen hěn xiǎo.",
+          "english": "These are cats, they are small."
+        },
+        {
+          "hanzi": "它们在桌子上。",
+          "pinyin": "Tāmen zài zhuōzi shàng.",
+          "english": "They are on the table."
+        }
+      ],
+      "lesson": "L04",
+      "order": 36,
+      "unit": "Introductions"
+    },
+    {
+      "id": 279,
+      "hanzi": "这",
+      "pinyin": "zhè",
+      "pinyinNumeric": "zhe4",
+      "pinyinPlain": "zhe",
+      "partOfSpeech": "pronoun",
+      "english": "this",
+      "sentences": [
+        {
+          "hanzi": "这是我的家。",
+          "pinyin": "Zhè shì wǒ de jiā.",
+          "english": "This is my home."
+        },
+        {
+          "hanzi": "这是你的书吗？",
+          "pinyin": "Zhè shì nǐ de shū ma?",
+          "english": "Is this your book?"
+        }
+      ],
+      "lesson": "L04",
+      "order": 37,
+      "unit": "Introductions"
+    },
+    {
+      "id": 136,
+      "hanzi": "那",
+      "pinyin": "nà",
+      "pinyinNumeric": "na4",
+      "pinyinPlain": "na",
+      "partOfSpeech": "pronoun / conjunction",
+      "english": "that; then",
+      "sentences": [
+        {
+          "hanzi": "那是我的书。",
+          "pinyin": "Nà shì wǒ de shū.",
+          "english": "That is my book."
+        },
+        {
+          "hanzi": "那是什么？",
+          "pinyin": "Nà shì shénme?",
+          "english": "What is that?"
+        }
+      ],
+      "lesson": "L04",
+      "order": 38,
+      "unit": "Introductions"
+    },
+    {
+      "id": 30,
+      "hanzi": "的",
+      "pinyin": "de",
+      "pinyinNumeric": "de5",
+      "pinyinPlain": "de",
+      "partOfSpeech": "auxiliary",
+      "english": "possessive or modifying particle",
+      "sentences": [
+        {
+          "hanzi": "这是我的书。",
+          "pinyin": "Zhè shì wǒ de shū.",
+          "english": "This is my book."
+        },
+        {
+          "hanzi": "她是我的朋友。",
+          "pinyin": "Tā shì wǒ de péngyou.",
+          "english": "She is my friend."
+        }
+      ],
+      "lesson": "L04",
+      "order": 39,
+      "unit": "Introductions",
+      "tip": "的 links a describer to a noun: 我的书 = my book."
+    },
+    {
+      "id": 281,
+      "hanzi": "这个",
+      "pinyin": "zhège",
+      "pinyinNumeric": "zhe4 ge5",
+      "pinyinPlain": "zhege",
+      "partOfSpeech": "pronoun",
+      "english": "this one",
+      "sentences": [
+        {
+          "hanzi": "这个很好吃。",
+          "pinyin": "Zhège hěn hǎochī.",
+          "english": "This is tasty."
+        },
+        {
+          "hanzi": "你喜欢这个吗？",
+          "pinyin": "Nǐ xǐhuan zhège ma?",
+          "english": "Do you like this one?"
+        }
+      ],
+      "lesson": "L05",
+      "order": 40,
+      "unit": "Introductions"
+    },
+    {
+      "id": 138,
+      "hanzi": "那个",
+      "pinyin": "nàge",
+      "pinyinNumeric": "na4 ge5",
+      "pinyinPlain": "nage",
+      "partOfSpeech": "pronoun",
+      "english": "that one",
+      "sentences": [
+        {
+          "hanzi": "我要那个。",
+          "pinyin": "Wǒ yào nàge.",
+          "english": "I want that one."
+        },
+        {
+          "hanzi": "那个人是谁？",
+          "pinyin": "Nàge rén shì shuí?",
+          "english": "Who is that person?"
+        }
+      ],
+      "lesson": "L05",
+      "order": 41,
+      "unit": "Introductions"
+    },
+    {
+      "id": 284,
+      "hanzi": "这些",
+      "pinyin": "zhèxiē",
+      "pinyinNumeric": "zhe4 xie1",
+      "pinyinPlain": "zhexie",
+      "partOfSpeech": "pronoun",
+      "english": "these",
+      "sentences": [
+        {
+          "hanzi": "这些苹果很大。",
+          "pinyin": "Zhèxiē píngguǒ hěn dà.",
+          "english": "These apples are big."
+        },
+        {
+          "hanzi": "你喜欢这些吗？",
+          "pinyin": "Nǐ xǐhuan zhèxiē ma?",
+          "english": "Do you like these?"
+        }
+      ],
+      "lesson": "L05",
+      "order": 42,
+      "unit": "Introductions"
+    },
+    {
+      "id": 141,
+      "hanzi": "那些",
+      "pinyin": "nàxiē",
+      "pinyinNumeric": "na4 xie1",
+      "pinyinPlain": "naxie",
+      "partOfSpeech": "pronoun",
+      "english": "those",
+      "sentences": [
+        {
+          "hanzi": "那些是我的书。",
+          "pinyin": "Nàxiē shì wǒ de shū.",
+          "english": "Those are my books."
+        },
+        {
+          "hanzi": "那些人都是学生。",
+          "pinyin": "Nàxiē rén dōu shì xuésheng.",
+          "english": "Those people are all students."
+        }
+      ],
+      "lesson": "L05",
+      "order": 43,
+      "unit": "Introductions"
+    },
+    {
+      "id": 282,
+      "hanzi": "这里",
+      "pinyin": "zhèlǐ",
+      "pinyinNumeric": "zhe4 li3",
+      "pinyinPlain": "zheli",
+      "partOfSpeech": "pronoun",
+      "english": "here",
+      "sentences": [
+        {
+          "hanzi": "我住在这里。",
+          "pinyin": "Wǒ zhù zài zhèlǐ.",
+          "english": "I live here."
+        },
+        {
+          "hanzi": "这里没有人。",
+          "pinyin": "Zhèlǐ méiyǒu rén.",
+          "english": "There is no one here."
+        }
+      ],
+      "lesson": "L05",
+      "order": 44,
+      "unit": "Introductions"
+    },
+    {
+      "id": 139,
+      "hanzi": "那里",
+      "pinyin": "nàlǐ",
+      "pinyinNumeric": "na4 li3",
+      "pinyinPlain": "nali",
+      "partOfSpeech": "pronoun",
+      "english": "there",
+      "sentences": [
+        {
+          "hanzi": "电影院在那里。",
+          "pinyin": "Diànyǐngyuàn zài nàlǐ.",
+          "english": "The cinema is there."
+        },
+        {
+          "hanzi": "我明天去那里。",
+          "pinyin": "Wǒ míngtiān qù nàlǐ.",
+          "english": "I am going there tomorrow."
+        }
+      ],
+      "lesson": "L05",
+      "order": 45,
+      "unit": "Introductions"
+    },
+    {
+      "id": 283,
+      "hanzi": "这儿",
+      "pinyin": "zhèr",
+      "pinyinNumeric": "zher4",
+      "pinyinPlain": "zher",
+      "partOfSpeech": "pronoun",
+      "english": "here",
+      "sentences": [
+        {
+          "hanzi": "你在这儿坐。",
+          "pinyin": "Nǐ zài zhèr zuò.",
+          "english": "You sit here."
+        },
+        {
+          "hanzi": "我的手机在这儿。",
+          "pinyin": "Wǒ de shǒujī zài zhèr.",
+          "english": "My phone is here."
+        }
+      ],
+      "lesson": "L05",
+      "order": 46,
+      "unit": "Introductions"
+    },
+    {
+      "id": 140,
+      "hanzi": "那儿",
+      "pinyin": "nàr",
+      "pinyinNumeric": "nar4",
+      "pinyinPlain": "nar",
+      "partOfSpeech": "pronoun",
+      "english": "there",
+      "sentences": [
+        {
+          "hanzi": "我的书在那儿。",
+          "pinyin": "Wǒ de shū zài nàr.",
+          "english": "My book is there."
+        },
+        {
+          "hanzi": "他在那儿工作。",
+          "pinyin": "Tā zài nàr gōngzuò.",
+          "english": "He works there."
+        }
+      ],
+      "lesson": "L05",
+      "order": 47,
+      "unit": "Introductions"
+    },
+    {
+      "id": 280,
+      "hanzi": "这边",
+      "pinyin": "zhèbiān",
+      "pinyinNumeric": "zhe4 bian1",
+      "pinyinPlain": "zhebian",
+      "partOfSpeech": "pronoun",
+      "english": "here",
+      "sentences": [
+        {
+          "hanzi": "请到这边来。",
+          "pinyin": "Qǐng dào zhèbiān lái.",
+          "english": "Please come over here."
+        },
+        {
+          "hanzi": "这边人很多。",
+          "pinyin": "Zhèbiān rén hěn duō.",
+          "english": "There are many people here."
+        }
+      ],
+      "lesson": "L05",
+      "order": 48,
+      "unit": "Introductions"
+    },
+    {
+      "id": 137,
+      "hanzi": "那边",
+      "pinyin": "nàbiān",
+      "pinyinNumeric": "na4 bian1",
+      "pinyinPlain": "nabian",
+      "partOfSpeech": "pronoun",
+      "english": "over there",
+      "sentences": [
+        {
+          "hanzi": "学校在那边。",
+          "pinyin": "Xuéxiào zài nàbiān.",
+          "english": "The school is over there."
+        },
+        {
+          "hanzi": "他在那边看书。",
+          "pinyin": "Tā zài nàbiān kàn shū.",
+          "english": "He is reading over there."
+        }
+      ],
+      "lesson": "L05",
+      "order": 49,
+      "unit": "Introductions"
+    },
+    {
+      "id": 134,
+      "hanzi": "哪儿",
+      "pinyin": "nǎr",
+      "pinyinNumeric": "nar3",
+      "pinyinPlain": "nar",
+      "partOfSpeech": "pronoun",
+      "english": "where",
+      "sentences": [
+        {
+          "hanzi": "你去哪儿？",
+          "pinyin": "Nǐ qù nǎr?",
+          "english": "Where are you going?"
+        },
+        {
+          "hanzi": "你的手机在哪儿？",
+          "pinyin": "Nǐ de shǒujī zài nǎr?",
+          "english": "Where is your phone?"
+        }
+      ],
+      "lesson": "L06",
+      "order": 50,
+      "unit": "Asking Questions",
+      "tip": "哪儿 and 哪里 both mean 'where'. 哪儿 is more common in northern spoken Chinese."
+    },
+    {
+      "id": 133,
+      "hanzi": "哪里",
+      "pinyin": "nǎlǐ",
+      "pinyinNumeric": "na3 li3",
+      "pinyinPlain": "nali",
+      "partOfSpeech": "pronoun",
+      "english": "where",
+      "sentences": [
+        {
+          "hanzi": "请问，饭店在哪里？",
+          "pinyin": "Qǐngwèn, fàndiàn zài nǎlǐ?",
+          "english": "Excuse me, where is the restaurant?"
+        },
+        {
+          "hanzi": "他去哪里了？",
+          "pinyin": "Tā qù nǎlǐ le?",
+          "english": "Where did he go?"
+        }
+      ],
+      "lesson": "L06",
+      "order": 51,
+      "unit": "Asking Questions"
+    },
+    {
+      "id": 131,
+      "hanzi": "哪",
+      "pinyin": "nǎ",
+      "pinyinNumeric": "na3",
+      "pinyinPlain": "na",
+      "partOfSpeech": "pronoun",
+      "english": "which",
+      "sentences": [
+        {
+          "hanzi": "你想买哪本书？",
+          "pinyin": "Nǐ xiǎng mǎi nǎ běn shū?",
+          "english": "Which book do you want to buy?"
+        },
+        {
+          "hanzi": "你哪天有时间？",
+          "pinyin": "Nǐ nǎ tiān yǒu shíjiān?",
+          "english": "Which day are you free?"
+        }
+      ],
+      "lesson": "L06",
+      "order": 52,
+      "unit": "Asking Questions"
+    },
+    {
+      "id": 132,
+      "hanzi": "哪个",
+      "pinyin": "nǎge",
+      "pinyinNumeric": "na3 ge5",
+      "pinyinPlain": "nage",
+      "partOfSpeech": "pronoun",
+      "english": "which one",
+      "sentences": [
+        {
+          "hanzi": "你喜欢哪个？",
+          "pinyin": "Nǐ xǐhuan nǎge?",
+          "english": "Which one do you like?"
+        },
+        {
+          "hanzi": "哪个是你的杯子？",
+          "pinyin": "Nǎge shì nǐ de bēizi?",
+          "english": "Which one is your cup?"
+        }
+      ],
+      "lesson": "L06",
+      "order": 53,
+      "unit": "Asking Questions"
+    },
+    {
+      "id": 135,
+      "hanzi": "哪些",
+      "pinyin": "nǎxiē",
+      "pinyinNumeric": "na3 xie1",
+      "pinyinPlain": "naxie",
+      "partOfSpeech": "pronoun",
+      "english": "which ones",
+      "sentences": [
+        {
+          "hanzi": "你要哪些？",
+          "pinyin": "Nǐ yào nǎxiē?",
+          "english": "Which ones do you want?"
+        },
+        {
+          "hanzi": "哪些人是你的同学？",
+          "pinyin": "Nǎxiē rén shì nǐ de tóngxué?",
+          "english": "Which people are your classmates?"
+        }
+      ],
+      "lesson": "L06",
+      "order": 54,
+      "unit": "Asking Questions"
+    },
+    {
+      "id": 85,
+      "hanzi": "几",
+      "pinyin": "jǐ",
+      "pinyinNumeric": "ji3",
+      "pinyinPlain": "ji",
+      "partOfSpeech": "pronoun / number",
+      "english": "how many, a few",
+      "sentences": [
+        {
+          "hanzi": "你有几本书？",
+          "pinyin": "Nǐ yǒu jǐ běn shū?",
+          "english": "How many books do you have?"
+        },
+        {
+          "hanzi": "你有几个孩子？",
+          "pinyin": "Nǐ yǒu jǐ gè háizi?",
+          "english": "How many children do you have?"
+        }
+      ],
+      "lesson": "L06",
+      "order": 55,
+      "unit": "Asking Questions"
+    },
+    {
+      "id": 47,
+      "hanzi": "多少",
+      "pinyin": "duōshao",
+      "pinyinNumeric": "duo1 shao5",
+      "pinyinPlain": "duoshao",
+      "partOfSpeech": "pronoun",
+      "english": "how many, how much",
+      "sentences": [
+        {
+          "hanzi": "这个多少钱？",
+          "pinyin": "Zhège duōshao qián?",
+          "english": "How much is this?"
+        },
+        {
+          "hanzi": "你们学校有多少学生？",
+          "pinyin": "Nǐmen xuéxiào yǒu duōshao xuésheng?",
+          "english": "How many students does your school have?"
+        }
+      ],
+      "lesson": "L06",
+      "order": 56,
+      "unit": "Asking Questions"
+    },
+    {
+      "id": 276,
+      "hanzi": "怎么",
+      "pinyin": "zěnme",
+      "pinyinNumeric": "zen3 me5",
+      "pinyinPlain": "zenme",
+      "partOfSpeech": "pronoun",
+      "english": "how",
+      "sentences": [
+        {
+          "hanzi": "你怎么去学校？",
+          "pinyin": "Nǐ zěnme qù xuéxiào?",
+          "english": "How do you get to school?"
+        },
+        {
+          "hanzi": "这个怎么做？",
+          "pinyin": "Zhège zěnme zuò?",
+          "english": "How do you make this?"
+        }
+      ],
+      "lesson": "L06",
+      "order": 57,
+      "unit": "Asking Questions"
+    },
+    {
+      "id": 277,
+      "hanzi": "怎么样",
+      "pinyin": "zěnmeyàng",
+      "pinyinNumeric": "zen3 me5 yang4",
+      "pinyinPlain": "zenmeyang",
+      "partOfSpeech": "pronoun",
+      "english": "how about, what do you think",
+      "sentences": [
+        {
+          "hanzi": "你的工作怎么样？",
+          "pinyin": "Nǐ de gōngzuò zěnmeyàng?",
+          "english": "How is your work?"
+        },
+        {
+          "hanzi": "我们去看电影，怎么样？",
+          "pinyin": "Wǒmen qù kàn diànyǐng, zěnmeyàng?",
+          "english": "Shall we go to the movies?"
+        }
+      ],
+      "lesson": "L06",
+      "order": 58,
+      "unit": "Asking Questions"
+    },
+    {
+      "id": 144,
+      "hanzi": "呢",
+      "pinyin": "ne",
+      "pinyinNumeric": "ne5",
+      "pinyinPlain": "ne",
+      "partOfSpeech": "auxiliary",
+      "english": "question or continuation particle",
+      "sentences": [
+        {
+          "hanzi": "你呢？",
+          "pinyin": "Nǐ ne?",
+          "english": "And you?"
+        },
+        {
+          "hanzi": "我在家，你呢？",
+          "pinyin": "Wǒ zài jiā, nǐ ne?",
+          "english": "I am at home, and you?"
+        }
+      ],
+      "lesson": "L06",
+      "order": 59,
+      "unit": "Asking Questions",
+      "tip": "呢 means 'and you?' or 'what about...?'"
+    },
+    {
+      "id": 254,
+      "hanzi": "一",
+      "pinyin": "yī",
+      "pinyinNumeric": "yi1",
+      "pinyinPlain": "yi",
+      "partOfSpeech": "number",
+      "english": "one",
+      "sentences": [
+        {
+          "hanzi": "今天是一月一日。",
+          "pinyin": "Jīntiān shì yī yuè yī rì.",
+          "english": "Today is January 1st."
+        },
+        {
+          "hanzi": "我吃了一个包子。",
+          "pinyin": "Wǒ chī le yí gè bāozi.",
+          "english": "I ate a baozi."
+        }
+      ],
+      "lesson": "L07",
+      "order": 60,
+      "unit": "Numbers & Money",
+      "tip": "一 changes: yī alone, yí before a 4th tone (yí gè), yì before 1st/2nd/3rd tone (yì bēi)."
+    },
+    {
+      "id": 49,
+      "hanzi": "二",
+      "pinyin": "èr",
+      "pinyinNumeric": "er4",
+      "pinyinPlain": "er",
+      "partOfSpeech": "number",
+      "english": "two",
+      "sentences": [
+        {
+          "hanzi": "我有二十块钱。",
+          "pinyin": "Wǒ yǒu èr shí kuài qián.",
+          "english": "I have twenty yuan."
+        },
+        {
+          "hanzi": "现在是二月。",
+          "pinyin": "Xiànzài shì èr yuè.",
+          "english": "It is February now."
+        }
+      ],
+      "lesson": "L07",
+      "order": 61,
+      "unit": "Numbers & Money",
+      "tip": "二 is used for counting and numbers (èr, shí'èr). Before a measure word use 两."
+    },
+    {
+      "id": 173,
+      "hanzi": "三",
+      "pinyin": "sān",
+      "pinyinNumeric": "san1",
+      "pinyinPlain": "san",
+      "partOfSpeech": "number",
+      "english": "three",
+      "sentences": [
+        {
+          "hanzi": "我喝三杯水。",
+          "pinyin": "Wǒ hē sān bēi shuǐ.",
+          "english": "I drink three glasses of water."
+        },
+        {
+          "hanzi": "三月我去中国。",
+          "pinyin": "Sān yuè wǒ qù Zhōngguó.",
+          "english": "In March I go to China."
+        }
+      ],
+      "lesson": "L07",
+      "order": 62,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 198,
+      "hanzi": "四",
+      "pinyin": "sì",
+      "pinyinNumeric": "si4",
+      "pinyinPlain": "si",
+      "partOfSpeech": "number",
+      "english": "four",
+      "sentences": [
+        {
+          "hanzi": "今天是四月四日。",
+          "pinyin": "Jīntiān shì sì yuè sì rì.",
+          "english": "Today is April 4th."
+        },
+        {
+          "hanzi": "我四点下课。",
+          "pinyin": "Wǒ sì diǎn xiàkè.",
+          "english": "I finish class at four."
+        }
+      ],
+      "lesson": "L07",
+      "order": 63,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 223,
+      "hanzi": "五",
+      "pinyin": "wǔ",
+      "pinyinNumeric": "wu3",
+      "pinyinPlain": "wu",
+      "partOfSpeech": "number",
+      "english": "five",
+      "sentences": [
+        {
+          "hanzi": "他有五本书。",
+          "pinyin": "Tā yǒu wǔ běn shū.",
+          "english": "He has five books."
+        },
+        {
+          "hanzi": "今天是五月五日。",
+          "pinyin": "Jīntiān shì wǔ yuè wǔ rì.",
+          "english": "Today is May 5th."
+        }
+      ],
+      "lesson": "L07",
+      "order": 64,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 113,
+      "hanzi": "六",
+      "pinyin": "liù",
+      "pinyinNumeric": "liu4",
+      "pinyinPlain": "liu",
+      "partOfSpeech": "number",
+      "english": "six",
+      "sentences": [
+        {
+          "hanzi": "他今年六岁。",
+          "pinyin": "Tā jīnnián liù suì.",
+          "english": "He is six years old this year."
+        },
+        {
+          "hanzi": "星期六我不上课。",
+          "pinyin": "Xīngqī liù wǒ bú shàngkè.",
+          "english": "I don't have class on Saturday."
+        }
+      ],
+      "lesson": "L07",
+      "order": 65,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 160,
+      "hanzi": "七",
+      "pinyin": "qī",
+      "pinyinNumeric": "qi1",
+      "pinyinPlain": "qi",
+      "partOfSpeech": "number",
+      "english": "seven",
+      "sentences": [
+        {
+          "hanzi": "我七点起床。",
+          "pinyin": "Wǒ qī diǎn qǐchuáng.",
+          "english": "I get up at seven."
+        },
+        {
+          "hanzi": "一个星期有七天。",
+          "pinyin": "Yī gè xīngqī yǒu qī tiān.",
+          "english": "A week has seven days."
+        }
+      ],
+      "lesson": "L07",
+      "order": 66,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 2,
+      "hanzi": "八",
+      "pinyin": "bā",
+      "pinyinNumeric": "ba1",
+      "pinyinPlain": "ba",
+      "partOfSpeech": "number",
+      "english": "eight",
+      "sentences": [
+        {
+          "hanzi": "我有八本书。",
+          "pinyin": "Wǒ yǒu bā běn shū.",
+          "english": "I have eight books."
+        },
+        {
+          "hanzi": "现在八点。",
+          "pinyin": "Xiànzài bā diǎn.",
+          "english": "It is eight o'clock now."
+        }
+      ],
+      "lesson": "L07",
+      "order": 67,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 95,
+      "hanzi": "九",
+      "pinyin": "jiǔ",
+      "pinyinNumeric": "jiu3",
+      "pinyinPlain": "jiu",
+      "partOfSpeech": "number",
+      "english": "nine",
+      "sentences": [
+        {
+          "hanzi": "我九点上课。",
+          "pinyin": "Wǒ jiǔ diǎn shàngkè.",
+          "english": "I have class at nine."
+        },
+        {
+          "hanzi": "我有九个朋友。",
+          "pinyin": "Wǒ yǒu jiǔ gè péngyou.",
+          "english": "I have nine friends."
+        }
+      ],
+      "lesson": "L07",
+      "order": 68,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 184,
+      "hanzi": "十",
+      "pinyin": "shí",
+      "pinyinNumeric": "shi2",
+      "pinyinPlain": "shi",
+      "partOfSpeech": "number",
+      "english": "ten",
+      "sentences": [
+        {
+          "hanzi": "我有十本书。",
+          "pinyin": "Wǒ yǒu shí běn shū.",
+          "english": "I have ten books."
+        },
+        {
+          "hanzi": "十月我去中国。",
+          "pinyin": "Shí yuè wǒ qù Zhōngguó.",
+          "english": "In October I go to China."
+        }
+      ],
+      "lesson": "L07",
+      "order": 69,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 6,
+      "hanzi": "百",
+      "pinyin": "bǎi",
+      "pinyinNumeric": "bai3",
+      "pinyinPlain": "bai",
+      "partOfSpeech": "number",
+      "english": "hundred",
+      "sentences": [
+        {
+          "hanzi": "这本书一百元。",
+          "pinyin": "Zhè běn shū yì bǎi yuán.",
+          "english": "This book is one hundred yuan."
+        },
+        {
+          "hanzi": "我有三百块钱。",
+          "pinyin": "Wǒ yǒu sān bǎi kuài qián.",
+          "english": "I have three hundred yuan."
+        }
+      ],
+      "lesson": "L08",
+      "order": 70,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 162,
+      "hanzi": "千",
+      "pinyin": "qiān",
+      "pinyinNumeric": "qian1",
+      "pinyinPlain": "qian",
+      "partOfSpeech": "number",
+      "english": "thousand",
+      "sentences": [
+        {
+          "hanzi": "这个电脑三千块。",
+          "pinyin": "Zhège diànnǎo sān qiān kuài.",
+          "english": "This computer is three thousand yuan."
+        },
+        {
+          "hanzi": "我有一千块钱。",
+          "pinyin": "Wǒ yǒu yì qiān kuài qián.",
+          "english": "I have one thousand yuan."
+        }
+      ],
+      "lesson": "L08",
+      "order": 71,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 112,
+      "hanzi": "零",
+      "pinyin": "líng",
+      "pinyinNumeric": "ling2",
+      "pinyinPlain": "ling",
+      "partOfSpeech": "number",
+      "english": "zero",
+      "sentences": [
+        {
+          "hanzi": "这个一百零五块。",
+          "pinyin": "Zhège yì bǎi líng wǔ kuài.",
+          "english": "This one is one hundred and five yuan."
+        },
+        {
+          "hanzi": "今年是二零二六年。",
+          "pinyin": "Jīnnián shì èr líng èr liù nián.",
+          "english": "This year is 2026."
+        }
+      ],
+      "lesson": "L08",
+      "order": 72,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 111,
+      "hanzi": "两",
+      "pinyin": "liǎng",
+      "pinyinNumeric": "liang3",
+      "pinyinPlain": "liang",
+      "partOfSpeech": "number",
+      "english": "two",
+      "sentences": [
+        {
+          "hanzi": "我喝了两杯茶。",
+          "pinyin": "Wǒ hē le liǎng bēi chá.",
+          "english": "I drank two cups of tea."
+        },
+        {
+          "hanzi": "现在两点。",
+          "pinyin": "Xiànzài liǎng diǎn.",
+          "english": "It is two o'clock now."
+        }
+      ],
+      "lesson": "L08",
+      "order": 73,
+      "unit": "Numbers & Money",
+      "tip": "Use 两 (liǎng) before measure words for 'two' things; use 二 (èr) when counting or in numbers."
+    },
+    {
+      "id": 60,
+      "hanzi": "个",
+      "pinyin": "gè",
+      "pinyinNumeric": "ge4",
+      "pinyinPlain": "ge",
+      "partOfSpeech": "classifier",
+      "english": "measure word for general objects",
+      "sentences": [
+        {
+          "hanzi": "我有一个朋友。",
+          "pinyin": "Wǒ yǒu yí gè péngyou.",
+          "english": "I have a friend."
+        },
+        {
+          "hanzi": "这里有三个人。",
+          "pinyin": "Zhèlǐ yǒu sān gè rén.",
+          "english": "There are three people here."
+        }
+      ],
+      "lesson": "L08",
+      "order": 74,
+      "unit": "Numbers & Money",
+      "tip": "个 is the most common measure word. Use it when you don't know the specific one."
+    },
+    {
+      "id": 105,
+      "hanzi": "块",
+      "pinyin": "kuài",
+      "pinyinNumeric": "kuai4",
+      "pinyinPlain": "kuai",
+      "partOfSpeech": "classifier",
+      "english": "measure word for pieces, money",
+      "sentences": [
+        {
+          "hanzi": "这个三块钱。",
+          "pinyin": "Zhège sān kuài qián.",
+          "english": "This is three yuan."
+        },
+        {
+          "hanzi": "我有五十块钱。",
+          "pinyin": "Wǒ yǒu wǔ shí kuài qián.",
+          "english": "I have fifty yuan."
+        }
+      ],
+      "lesson": "L08",
+      "order": 75,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 268,
+      "hanzi": "元",
+      "pinyin": "yuán",
+      "pinyinNumeric": "yuan2",
+      "pinyinPlain": "yuan",
+      "partOfSpeech": "classifier",
+      "english": "yuan",
+      "sentences": [
+        {
+          "hanzi": "这个苹果五元。",
+          "pinyin": "Zhège píngguǒ wǔ yuán.",
+          "english": "This apple is five yuan."
+        },
+        {
+          "hanzi": "这本书二十元。",
+          "pinyin": "Zhè běn shū èr shí yuán.",
+          "english": "This book is twenty yuan."
+        }
+      ],
+      "lesson": "L08",
+      "order": 76,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 164,
+      "hanzi": "钱",
+      "pinyin": "qián",
+      "pinyinNumeric": "qian2",
+      "pinyinPlain": "qian",
+      "partOfSpeech": "noun",
+      "english": "money",
+      "sentences": [
+        {
+          "hanzi": "我没有钱。",
+          "pinyin": "Wǒ méiyǒu qián.",
+          "english": "I have no money."
+        },
+        {
+          "hanzi": "他有很多钱。",
+          "pinyin": "Tā yǒu hěn duō qián.",
+          "english": "He has a lot of money."
+        }
+      ],
+      "lesson": "L08",
+      "order": 77,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 65,
+      "hanzi": "贵",
+      "pinyin": "guì",
+      "pinyinNumeric": "gui4",
+      "pinyinPlain": "gui",
+      "partOfSpeech": "adjective",
+      "english": "expensive",
+      "sentences": [
+        {
+          "hanzi": "这个很贵。",
+          "pinyin": "Zhège hěn guì.",
+          "english": "This is expensive."
+        },
+        {
+          "hanzi": "这个手机太贵了。",
+          "pinyin": "Zhège shǒujī tài guì le.",
+          "english": "This phone is too expensive."
+        }
+      ],
+      "lesson": "L08",
+      "order": 78,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 157,
+      "hanzi": "便宜",
+      "pinyin": "piányi",
+      "pinyinNumeric": "pian2 yi5",
+      "pinyinPlain": "pianyi",
+      "partOfSpeech": "adjective",
+      "english": "cheap",
+      "sentences": [
+        {
+          "hanzi": "这个很便宜。",
+          "pinyin": "Zhège hěn piányi.",
+          "english": "This is cheap."
+        },
+        {
+          "hanzi": "这个店的东西很便宜。",
+          "pinyin": "Zhège diàn de dōngxi hěn piányi.",
+          "english": "Things at this shop are cheap."
+        }
+      ],
+      "lesson": "L08",
+      "order": 79,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 10,
+      "hanzi": "本",
+      "pinyin": "běn",
+      "pinyinNumeric": "ben3",
+      "pinyinPlain": "ben",
+      "partOfSpeech": "classifier",
+      "english": "measure word for books",
+      "sentences": [
+        {
+          "hanzi": "我有两本书。",
+          "pinyin": "Wǒ yǒu liǎng běn shū.",
+          "english": "I have two books."
+        },
+        {
+          "hanzi": "这本书很好。",
+          "pinyin": "Zhè běn shū hěn hǎo.",
+          "english": "This book is good."
+        }
+      ],
+      "lesson": "L09",
+      "order": 80,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 89,
+      "hanzi": "件",
+      "pinyin": "jiàn",
+      "pinyinNumeric": "jian4",
+      "pinyinPlain": "jian",
+      "partOfSpeech": "classifier",
+      "english": "measure word for items, clothes",
+      "sentences": [
+        {
+          "hanzi": "我买了一件衣服。",
+          "pinyin": "Wǒ mǎi le yí jiàn yīfu.",
+          "english": "I bought a piece of clothing."
+        },
+        {
+          "hanzi": "这件衣服很漂亮。",
+          "pinyin": "Zhè jiàn yīfu hěn piàoliang.",
+          "english": "This piece of clothing is pretty."
+        }
+      ],
+      "lesson": "L09",
+      "order": 81,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 287,
+      "hanzi": "只",
+      "pinyin": "zhī",
+      "pinyinNumeric": "zhi1",
+      "pinyinPlain": "zhi",
+      "partOfSpeech": "classifier",
+      "english": "measure word for animals",
+      "sentences": [
+        {
+          "hanzi": "那只狗很大。",
+          "pinyin": "Nà zhī gǒu hěn dà.",
+          "english": "That dog is big."
+        },
+        {
+          "hanzi": "那里有三只狗。",
+          "pinyin": "Nàlǐ yǒu sān zhī gǒu.",
+          "english": "There are three dogs there."
+        }
+      ],
+      "lesson": "L09",
+      "order": 82,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 104,
+      "hanzi": "口",
+      "pinyin": "kǒu",
+      "pinyinNumeric": "kou3",
+      "pinyinPlain": "kou",
+      "partOfSpeech": "noun / classifier",
+      "english": "mouth; measure word for family members",
+      "sentences": [
+        {
+          "hanzi": "我家有五口人。",
+          "pinyin": "Wǒ jiā yǒu wǔ kǒu rén.",
+          "english": "There are five people in my family."
+        },
+        {
+          "hanzi": "他家有四口人。",
+          "pinyin": "Tā jiā yǒu sì kǒu rén.",
+          "english": "His family has four people."
+        }
+      ],
+      "lesson": "L09",
+      "order": 83,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 199,
+      "hanzi": "岁",
+      "pinyin": "suì",
+      "pinyinNumeric": "sui4",
+      "pinyinPlain": "sui",
+      "partOfSpeech": "classifier",
+      "english": "measure word for age",
+      "sentences": [
+        {
+          "hanzi": "你几岁了？",
+          "pinyin": "Nǐ jǐ suì le?",
+          "english": "How old are you?"
+        },
+        {
+          "hanzi": "我女儿五岁了。",
+          "pinyin": "Wǒ nǚér wǔ suì le.",
+          "english": "My daughter is five."
+        }
+      ],
+      "lesson": "L09",
+      "order": 84,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 239,
+      "hanzi": "些",
+      "pinyin": "xiē",
+      "pinyinNumeric": "xie1",
+      "pinyinPlain": "xie",
+      "partOfSpeech": "classifier",
+      "english": "measure word for an indefinite amount",
+      "sentences": [
+        {
+          "hanzi": "我想买些水果。",
+          "pinyin": "Wǒ xiǎng mǎi xiē shuǐguǒ.",
+          "english": "I want to buy some fruit."
+        },
+        {
+          "hanzi": "那些东西很贵。",
+          "pinyin": "Nàxiē dōngxi hěn guì.",
+          "english": "Those things are expensive."
+        }
+      ],
+      "lesson": "L09",
+      "order": 85,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 262,
+      "hanzi": "一些",
+      "pinyin": "yìxiē",
+      "pinyinNumeric": "yi4 xie1",
+      "pinyinPlain": "yixie",
+      "partOfSpeech": "number-classifier",
+      "english": "some, a few",
+      "sentences": [
+        {
+          "hanzi": "我有一些朋友。",
+          "pinyin": "Wǒ yǒu yìxiē péngyou.",
+          "english": "I have some friends."
+        },
+        {
+          "hanzi": "他买了一些苹果。",
+          "pinyin": "Tā mǎi le yìxiē píngguǒ.",
+          "english": "He bought some apples."
+        }
+      ],
+      "lesson": "L09",
+      "order": 86,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 261,
+      "hanzi": "一点儿",
+      "pinyin": "yìdiǎnr",
+      "pinyinNumeric": "yi4 dianr3",
+      "pinyinPlain": "yidianr",
+      "partOfSpeech": "number-classifier",
+      "english": "a little, a bit",
+      "sentences": [
+        {
+          "hanzi": "我会说一点儿汉语。",
+          "pinyin": "Wǒ huì shuō yìdiǎnr Hànyǔ.",
+          "english": "I can speak a little Chinese."
+        },
+        {
+          "hanzi": "请给我一点儿水。",
+          "pinyin": "Qǐng gěi wǒ yìdiǎnr shuǐ.",
+          "english": "Please give me a bit of water."
+        }
+      ],
+      "lesson": "L09",
+      "order": 87,
+      "unit": "Numbers & Money",
+      "tip": "一点儿 comes after adjectives or verbs, or before nouns: 请给我一点儿水."
+    },
+    {
+      "id": 265,
+      "hanzi": "有点儿",
+      "pinyin": "yǒudiǎnr",
+      "pinyinNumeric": "you3 dianr3",
+      "pinyinPlain": "youdianr",
+      "partOfSpeech": "adverb",
+      "english": "a little, slightly",
+      "sentences": [
+        {
+          "hanzi": "今天有点儿冷。",
+          "pinyin": "Jīntiān yǒudiǎnr lěng.",
+          "english": "It is a bit cold today."
+        },
+        {
+          "hanzi": "我有点儿忙。",
+          "pinyin": "Wǒ yǒudiǎnr máng.",
+          "english": "I am a bit busy."
+        }
+      ],
+      "lesson": "L09",
+      "order": 88,
+      "unit": "Numbers & Money",
+      "tip": "有点儿 comes before adjectives and usually means something slightly negative: 有点儿冷."
+    },
+    {
+      "id": 31,
+      "hanzi": "第",
+      "pinyin": "dì",
+      "pinyinNumeric": "di4",
+      "pinyinPlain": "di",
+      "partOfSpeech": "prefix",
+      "english": "prefix for ordinal numbers",
+      "sentences": [
+        {
+          "hanzi": "今天是第一天。",
+          "pinyin": "Jīntiān shì dì yī tiān.",
+          "english": "Today is the first day."
+        },
+        {
+          "hanzi": "她是第二个。",
+          "pinyin": "Tā shì dì èr gè.",
+          "english": "She is the second one."
+        }
+      ],
+      "lesson": "L09",
+      "order": 89,
+      "unit": "Numbers & Money"
+    },
+    {
+      "id": 86,
+      "hanzi": "家",
+      "pinyin": "jiā",
+      "pinyinNumeric": "jia1",
+      "pinyinPlain": "jia",
+      "partOfSpeech": "noun / classifier / suffix",
+      "english": "home, family",
+      "sentences": [
+        {
+          "hanzi": "我家有四个人。",
+          "pinyin": "Wǒ jiā yǒu sì gè rén.",
+          "english": "There are four people in my family."
+        },
+        {
+          "hanzi": "你家在哪儿？",
+          "pinyin": "Nǐ jiā zài nǎr?",
+          "english": "Where is your home?"
+        }
+      ],
+      "lesson": "L10",
+      "order": 90,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 87,
+      "hanzi": "家人",
+      "pinyin": "jiārén",
+      "pinyinNumeric": "jia1 ren2",
+      "pinyinPlain": "jiaren",
+      "partOfSpeech": "noun",
+      "english": "family member",
+      "sentences": [
+        {
+          "hanzi": "我爱我的家人。",
+          "pinyin": "Wǒ ài wǒ de jiārén.",
+          "english": "I love my family."
+        },
+        {
+          "hanzi": "我的家人都很好。",
+          "pinyin": "Wǒ de jiārén dōu hěn hǎo.",
+          "english": "My family are all well."
+        }
+      ],
+      "lesson": "L10",
+      "order": 91,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 3,
+      "hanzi": "爸爸",
+      "pinyin": "bàba",
+      "pinyinNumeric": "ba4 ba5",
+      "pinyinPlain": "baba",
+      "partOfSpeech": "noun",
+      "english": "dad",
+      "sentences": [
+        {
+          "hanzi": "我爸爸是医生。",
+          "pinyin": "Wǒ bàba shì yīshēng.",
+          "english": "My dad is a doctor."
+        },
+        {
+          "hanzi": "爸爸在家。",
+          "pinyin": "Bàba zài jiā.",
+          "english": "Dad is at home."
+        }
+      ],
+      "lesson": "L10",
+      "order": 92,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 114,
+      "hanzi": "妈妈",
+      "pinyin": "māma",
+      "pinyinNumeric": "ma1 ma5",
+      "pinyinPlain": "mama",
+      "partOfSpeech": "noun",
+      "english": "mom",
+      "sentences": [
+        {
+          "hanzi": "我妈妈做饭很好吃。",
+          "pinyin": "Wǒ māma zuòfàn hěn hǎochī.",
+          "english": "My mom's cooking is delicious."
+        },
+        {
+          "hanzi": "妈妈在家吗？",
+          "pinyin": "Māma zài jiā ma?",
+          "english": "Is Mom at home?"
+        }
+      ],
+      "lesson": "L10",
+      "order": 93,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 59,
+      "hanzi": "哥哥",
+      "pinyin": "gēge",
+      "pinyinNumeric": "ge1 ge5",
+      "pinyinPlain": "gege",
+      "partOfSpeech": "noun",
+      "english": "older brother",
+      "sentences": [
+        {
+          "hanzi": "我哥哥在中国工作。",
+          "pinyin": "Wǒ gēge zài Zhōngguó gōngzuò.",
+          "english": "My older brother works in China."
+        },
+        {
+          "hanzi": "哥哥是老师。",
+          "pinyin": "Gēge shì lǎoshī.",
+          "english": "My older brother is a teacher."
+        }
+      ],
+      "lesson": "L10",
+      "order": 94,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 92,
+      "hanzi": "姐姐",
+      "pinyin": "jiějie",
+      "pinyinNumeric": "jie3 jie5",
+      "pinyinPlain": "jiejie",
+      "partOfSpeech": "noun",
+      "english": "older sister",
+      "sentences": [
+        {
+          "hanzi": "我姐姐是学生。",
+          "pinyin": "Wǒ jiějie shì xuésheng.",
+          "english": "My older sister is a student."
+        },
+        {
+          "hanzi": "姐姐在家做饭。",
+          "pinyin": "Jiějie zài jiā zuòfàn.",
+          "english": "My older sister is cooking at home."
+        }
+      ],
+      "lesson": "L10",
+      "order": 95,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 32,
+      "hanzi": "弟弟",
+      "pinyin": "dìdi",
+      "pinyinNumeric": "di4 di5",
+      "pinyinPlain": "didi",
+      "partOfSpeech": "noun",
+      "english": "younger brother",
+      "sentences": [
+        {
+          "hanzi": "我弟弟是学生。",
+          "pinyin": "Wǒ dìdi shì xuésheng.",
+          "english": "My younger brother is a student."
+        },
+        {
+          "hanzi": "弟弟喜欢猫。",
+          "pinyin": "Dìdi xǐhuan māo.",
+          "english": "My younger brother likes cats."
+        }
+      ],
+      "lesson": "L10",
+      "order": 96,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 123,
+      "hanzi": "妹妹",
+      "pinyin": "mèimei",
+      "pinyinNumeric": "mei4 mei5",
+      "pinyinPlain": "meimei",
+      "partOfSpeech": "noun",
+      "english": "younger sister",
+      "sentences": [
+        {
+          "hanzi": "我妹妹喜欢唱歌。",
+          "pinyin": "Wǒ mèimei xǐhuan chàng gē.",
+          "english": "My younger sister likes singing."
+        },
+        {
+          "hanzi": "妹妹在看电视。",
+          "pinyin": "Mèimei zài kàn diànshì.",
+          "english": "My younger sister is watching TV."
+        }
+      ],
+      "lesson": "L10",
+      "order": 97,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 48,
+      "hanzi": "儿子",
+      "pinyin": "érzi",
+      "pinyinNumeric": "er2 zi5",
+      "pinyinPlain": "erzi",
+      "partOfSpeech": "noun",
+      "english": "son",
+      "sentences": [
+        {
+          "hanzi": "我有一个儿子。",
+          "pinyin": "Wǒ yǒu yí gè érzi.",
+          "english": "I have a son."
+        },
+        {
+          "hanzi": "他儿子在大学学习。",
+          "pinyin": "Tā érzi zài dàxué xuéxí.",
+          "english": "His son studies at university."
+        }
+      ],
+      "lesson": "L10",
+      "order": 98,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 153,
+      "hanzi": "女儿",
+      "pinyin": "nǚ'ér",
+      "pinyinNumeric": "nü3 er2",
+      "pinyinPlain": "nüer",
+      "partOfSpeech": "noun",
+      "english": "daughter",
+      "sentences": [
+        {
+          "hanzi": "我有一个女儿。",
+          "pinyin": "Wǒ yǒu yí gè nǚér.",
+          "english": "I have a daughter."
+        },
+        {
+          "hanzi": "他的女儿很漂亮。",
+          "pinyin": "Tā de nǚér hěn piàoliang.",
+          "english": "His daughter is pretty."
+        }
+      ],
+      "lesson": "L10",
+      "order": 99,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 68,
+      "hanzi": "孩子",
+      "pinyin": "háizi",
+      "pinyinNumeric": "hai2 zi5",
+      "pinyinPlain": "haizi",
+      "partOfSpeech": "noun",
+      "english": "child",
+      "sentences": [
+        {
+          "hanzi": "我有两个孩子。",
+          "pinyin": "Wǒ yǒu liǎng gè háizi.",
+          "english": "I have two children."
+        },
+        {
+          "hanzi": "这个孩子很高兴。",
+          "pinyin": "Zhège háizi hěn gāoxìng.",
+          "english": "This child is very happy."
+        }
+      ],
+      "lesson": "L11",
+      "order": 100,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 235,
+      "hanzi": "小朋友",
+      "pinyin": "xiǎopéngyou",
+      "pinyinNumeric": "xiao3 peng2 you5",
+      "pinyinPlain": "xiaopengyou",
+      "partOfSpeech": "noun",
+      "english": "little friend, child",
+      "sentences": [
+        {
+          "hanzi": "小朋友，你好！",
+          "pinyin": "Xiǎopéngyou, nǐ hǎo!",
+          "english": "Hello, kids!"
+        },
+        {
+          "hanzi": "这些小朋友很高兴。",
+          "pinyin": "Zhèxiē xiǎopéngyou hěn gāoxìng.",
+          "english": "These kids are happy."
+        }
+      ],
+      "lesson": "L11",
+      "order": 101,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 156,
+      "hanzi": "朋友",
+      "pinyin": "péngyou",
+      "pinyinNumeric": "peng2 you5",
+      "pinyinPlain": "pengyou",
+      "partOfSpeech": "noun",
+      "english": "friend",
+      "sentences": [
+        {
+          "hanzi": "他是我的朋友。",
+          "pinyin": "Tā shì wǒ de péngyou.",
+          "english": "He is my friend."
+        },
+        {
+          "hanzi": "我朋友很多。",
+          "pinyin": "Wǒ péngyou hěn duō.",
+          "english": "I have many friends."
+        }
+      ],
+      "lesson": "L11",
+      "order": 102,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 143,
+      "hanzi": "男朋友",
+      "pinyin": "nánpéngyou",
+      "pinyinNumeric": "nan2 peng2 you5",
+      "pinyinPlain": "nanpengyou",
+      "partOfSpeech": "noun",
+      "english": "boyfriend",
+      "sentences": [
+        {
+          "hanzi": "她有男朋友。",
+          "pinyin": "Tā yǒu nánpéngyou.",
+          "english": "She has a boyfriend."
+        },
+        {
+          "hanzi": "她的男朋友是医生。",
+          "pinyin": "Tā de nánpéngyou shì yīshēng.",
+          "english": "Her boyfriend is a doctor."
+        }
+      ],
+      "lesson": "L11",
+      "order": 103,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 154,
+      "hanzi": "女朋友",
+      "pinyin": "nǚpéngyou",
+      "pinyinNumeric": "nü3 peng2 you5",
+      "pinyinPlain": "nüpengyou",
+      "partOfSpeech": "noun",
+      "english": "girlfriend",
+      "sentences": [
+        {
+          "hanzi": "他有女朋友。",
+          "pinyin": "Tā yǒu nǚpéngyou.",
+          "english": "He has a girlfriend."
+        },
+        {
+          "hanzi": "我的女朋友喜欢猫。",
+          "pinyin": "Wǒ de nǚpéngyou xǐhuan māo.",
+          "english": "My girlfriend likes cats."
+        }
+      ],
+      "lesson": "L11",
+      "order": 104,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 142,
+      "hanzi": "男",
+      "pinyin": "nán",
+      "pinyinNumeric": "nan2",
+      "pinyinPlain": "nan",
+      "partOfSpeech": "adjective",
+      "english": "male",
+      "sentences": [
+        {
+          "hanzi": "他是男老师。",
+          "pinyin": "Tā shì nán lǎoshī.",
+          "english": "He is a male teacher."
+        },
+        {
+          "hanzi": "我有三个男同学。",
+          "pinyin": "Wǒ yǒu sān gè nán tóngxué.",
+          "english": "I have three male classmates."
+        }
+      ],
+      "lesson": "L11",
+      "order": 105,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 152,
+      "hanzi": "女",
+      "pinyin": "nǚ",
+      "pinyinNumeric": "nü3",
+      "pinyinPlain": "nü",
+      "partOfSpeech": "adjective",
+      "english": "female",
+      "sentences": [
+        {
+          "hanzi": "她是女老师。",
+          "pinyin": "Tā shì nǚ lǎoshī.",
+          "english": "She is a female teacher."
+        },
+        {
+          "hanzi": "我有两个女同学。",
+          "pinyin": "Wǒ yǒu liǎng gè nǚ tóngxué.",
+          "english": "I have two female classmates."
+        }
+      ],
+      "lesson": "L11",
+      "order": 106,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 263,
+      "hanzi": "有",
+      "pinyin": "yǒu",
+      "pinyinNumeric": "you3",
+      "pinyinPlain": "you",
+      "partOfSpeech": "verb",
+      "english": "to have, to exist",
+      "sentences": [
+        {
+          "hanzi": "我有一个手机。",
+          "pinyin": "Wǒ yǒu yí gè shǒujī.",
+          "english": "I have a phone."
+        },
+        {
+          "hanzi": "他有三个孩子。",
+          "pinyin": "Tā yǒu sān gè háizi.",
+          "english": "He has three children."
+        }
+      ],
+      "lesson": "L11",
+      "order": 107,
+      "unit": "Family & Friends",
+      "tip": "有 = have. Its negative is 没有, not 不有."
+    },
+    {
+      "id": 122,
+      "hanzi": "没有",
+      "pinyin": "méiyǒu",
+      "pinyinNumeric": "mei2 you3",
+      "pinyinPlain": "meiyou",
+      "partOfSpeech": "verb / adverb",
+      "english": "to not have; have not",
+      "sentences": [
+        {
+          "hanzi": "我家没有狗。",
+          "pinyin": "Wǒ jiā méiyǒu gǒu.",
+          "english": "We don't have a dog at home."
+        },
+        {
+          "hanzi": "他没有来。",
+          "pinyin": "Tā méiyǒu lái.",
+          "english": "He didn't come."
+        }
+      ],
+      "lesson": "L11",
+      "order": 108,
+      "unit": "Family & Friends",
+      "tip": "没有 is the negative of 有 and also negates past actions: 我没有去."
+    },
+    {
+      "id": 211,
+      "hanzi": "同学",
+      "pinyin": "tóngxué",
+      "pinyinNumeric": "tong2 xue2",
+      "pinyinPlain": "tongxue",
+      "partOfSpeech": "noun",
+      "english": "classmate",
+      "sentences": [
+        {
+          "hanzi": "他是我的同学。",
+          "pinyin": "Tā shì wǒ de tóngxué.",
+          "english": "He is my classmate."
+        },
+        {
+          "hanzi": "我的同学都很忙。",
+          "pinyin": "Wǒ de tóngxué dōu hěn máng.",
+          "english": "My classmates are all busy."
+        }
+      ],
+      "lesson": "L11",
+      "order": 109,
+      "unit": "Family & Friends"
+    },
+    {
+      "id": 108,
+      "hanzi": "了",
+      "pinyin": "le",
+      "pinyinNumeric": "le5",
+      "pinyinPlain": "le",
+      "partOfSpeech": "auxiliary",
+      "english": "particle for completed action or change of state",
+      "sentences": [
+        {
+          "hanzi": "我吃饭了。",
+          "pinyin": "Wǒ chī fàn le.",
+          "english": "I have eaten."
+        },
+        {
+          "hanzi": "他去学校了。",
+          "pinyin": "Tā qù xuéxiào le.",
+          "english": "He went to school."
+        }
+      ],
+      "lesson": "L12",
+      "order": 110,
+      "unit": "Core Grammar",
+      "tip": "了 shows a completed action or a change of state. It is placed after the verb or at the end."
+    },
+    {
+      "id": 78,
+      "hanzi": "和",
+      "pinyin": "hé",
+      "pinyinNumeric": "he2",
+      "pinyinPlain": "he",
+      "partOfSpeech": "preposition / conjunction",
+      "english": "and, with",
+      "sentences": [
+        {
+          "hanzi": "我和你都是学生。",
+          "pinyin": "Wǒ hé nǐ dōu shì xuésheng.",
+          "english": "You and I are both students."
+        },
+        {
+          "hanzi": "我和妈妈去商店。",
+          "pinyin": "Wǒ hé māma qù shāngdiàn.",
+          "english": "Mom and I go to the store."
+        }
+      ],
+      "lesson": "L12",
+      "order": 111,
+      "unit": "Core Grammar"
+    },
+    {
+      "id": 41,
+      "hanzi": "都",
+      "pinyin": "dōu",
+      "pinyinNumeric": "dou1",
+      "pinyinPlain": "dou",
+      "partOfSpeech": "adverb",
+      "english": "all, both",
+      "sentences": [
+        {
+          "hanzi": "我们都是学生。",
+          "pinyin": "Wǒmen dōu shì xuésheng.",
+          "english": "We are all students."
+        },
+        {
+          "hanzi": "他们都在家。",
+          "pinyin": "Tāmen dōu zài jiā.",
+          "english": "They are all at home."
+        }
+      ],
+      "lesson": "L12",
+      "order": 112,
+      "unit": "Core Grammar",
+      "tip": "都 goes before the verb: 我们都是学生."
+    },
+    {
+      "id": 253,
+      "hanzi": "也",
+      "pinyin": "yě",
+      "pinyinNumeric": "ye3",
+      "pinyinPlain": "ye",
+      "partOfSpeech": "adverb",
+      "english": "also, too",
+      "sentences": [
+        {
+          "hanzi": "我也是学生。",
+          "pinyin": "Wǒ yě shì xuésheng.",
+          "english": "I am also a student."
+        },
+        {
+          "hanzi": "她也喜欢喝茶。",
+          "pinyin": "Tā yě xǐhuan hē chá.",
+          "english": "She also likes tea."
+        }
+      ],
+      "lesson": "L12",
+      "order": 113,
+      "unit": "Core Grammar",
+      "tip": "也 goes before the verb: 我也是学生."
+    },
+    {
+      "id": 67,
+      "hanzi": "还",
+      "pinyin": "hái",
+      "pinyinNumeric": "hai2",
+      "pinyinPlain": "hai",
+      "partOfSpeech": "adverb",
+      "english": "still, also; quite",
+      "sentences": [
+        {
+          "hanzi": "我还在学校。",
+          "pinyin": "Wǒ hái zài xuéxiào.",
+          "english": "I am still at school."
+        },
+        {
+          "hanzi": "他还没有吃饭。",
+          "pinyin": "Tā hái méiyǒu chī fàn.",
+          "english": "He hasn't eaten yet."
+        }
+      ],
+      "lesson": "L12",
+      "order": 114,
+      "unit": "Core Grammar",
+      "tip": "还 can mean 'still' or 'also': 我还在学校."
+    },
+    {
+      "id": 79,
+      "hanzi": "很",
+      "pinyin": "hěn",
+      "pinyinNumeric": "hen3",
+      "pinyinPlain": "hen",
+      "partOfSpeech": "adverb",
+      "english": "very",
+      "sentences": [
+        {
+          "hanzi": "我很忙。",
+          "pinyin": "Wǒ hěn máng.",
+          "english": "I am very busy."
+        },
+        {
+          "hanzi": "她很漂亮。",
+          "pinyin": "Tā hěn piàoliang.",
+          "english": "She is very pretty."
+        }
+      ],
+      "lesson": "L12",
+      "order": 115,
+      "unit": "Core Grammar",
+      "tip": "很 is often used before adjectives even when it does not mean 'very': 我很忙."
+    },
+    {
+      "id": 206,
+      "hanzi": "太",
+      "pinyin": "tài",
+      "pinyinNumeric": "tai4",
+      "pinyinPlain": "tai",
+      "partOfSpeech": "adverb",
+      "english": "too, extremely",
+      "sentences": [
+        {
+          "hanzi": "这个太贵了。",
+          "pinyin": "Zhège tài guì le.",
+          "english": "This is too expensive."
+        },
+        {
+          "hanzi": "现在太晚了。",
+          "pinyin": "Xiànzài tài wǎn le.",
+          "english": "It is too late now."
+        }
+      ],
+      "lesson": "L12",
+      "order": 116,
+      "unit": "Core Grammar"
+    },
+    {
+      "id": 53,
+      "hanzi": "非常",
+      "pinyin": "fēicháng",
+      "pinyinNumeric": "fei1 chang2",
+      "pinyinPlain": "feichang",
+      "partOfSpeech": "adverb",
+      "english": "very, extremely",
+      "sentences": [
+        {
+          "hanzi": "这个菜非常好吃。",
+          "pinyin": "Zhège cài fēicháng hǎochī.",
+          "english": "This dish is extremely tasty."
+        },
+        {
+          "hanzi": "他非常忙。",
+          "pinyin": "Tā fēicháng máng.",
+          "english": "He is extremely busy."
+        }
+      ],
+      "lesson": "L12",
+      "order": 117,
+      "unit": "Core Grammar"
+    },
+    {
+      "id": 285,
+      "hanzi": "真",
+      "pinyin": "zhēn",
+      "pinyinNumeric": "zhen1",
+      "pinyinPlain": "zhen",
+      "partOfSpeech": "adverb / adjective",
+      "english": "really; true",
+      "sentences": [
+        {
+          "hanzi": "你真漂亮。",
+          "pinyin": "Nǐ zhēn piàoliang.",
+          "english": "You are really pretty."
+        },
+        {
+          "hanzi": "这个菜真好吃。",
+          "pinyin": "Zhège cài zhēn hǎochī.",
+          "english": "This dish is really tasty."
+        }
+      ],
+      "lesson": "L12",
+      "order": 118,
+      "unit": "Core Grammar"
+    },
+    {
+      "id": 270,
+      "hanzi": "再",
+      "pinyin": "zài",
+      "pinyinNumeric": "zai4",
+      "pinyinPlain": "zai",
+      "partOfSpeech": "adverb",
+      "english": "again, then",
+      "sentences": [
+        {
+          "hanzi": "明天再来。",
+          "pinyin": "Míngtiān zài lái.",
+          "english": "Come again tomorrow."
+        },
+        {
+          "hanzi": "我想再看一下。",
+          "pinyin": "Wǒ xiǎng zài kàn yíxià.",
+          "english": "I want to take another look."
+        }
+      ],
+      "lesson": "L12",
+      "order": 119,
+      "unit": "Core Grammar",
+      "tip": "再 means 'again' for future actions: 明天再来."
+    },
+    {
+      "id": 4,
+      "hanzi": "吧",
+      "pinyin": "ba",
+      "pinyinNumeric": "ba5",
+      "pinyinPlain": "ba",
+      "partOfSpeech": "auxiliary",
+      "english": "particle for suggestion or confirmation",
+      "sentences": [
+        {
+          "hanzi": "我们去吧。",
+          "pinyin": "Wǒmen qù ba.",
+          "english": "Let's go."
+        },
+        {
+          "hanzi": "你坐吧。",
+          "pinyin": "Nǐ zuò ba.",
+          "english": "Have a seat."
+        }
+      ],
+      "lesson": "L13",
+      "order": 120,
+      "unit": "Core Grammar",
+      "tip": "吧 softens a request or suggests an action: 我们走吧 = Let's go."
+    },
+    {
+      "id": 15,
+      "hanzi": "不要",
+      "pinyin": "búyào",
+      "pinyinNumeric": "bu2 yao4",
+      "pinyinPlain": "buyao",
+      "partOfSpeech": "adverb",
+      "english": "don't; do not want",
+      "sentences": [
+        {
+          "hanzi": "你不要去。",
+          "pinyin": "Nǐ búyào qù.",
+          "english": "Don't go."
+        },
+        {
+          "hanzi": "我不要茶，我要水。",
+          "pinyin": "Wǒ búyào chá, wǒ yào shuǐ.",
+          "english": "I don't want tea, I want water."
+        }
+      ],
+      "lesson": "L13",
+      "order": 121,
+      "unit": "Core Grammar"
+    },
+    {
+      "id": 44,
+      "hanzi": "对",
+      "pinyin": "duì",
+      "pinyinNumeric": "dui4",
+      "pinyinPlain": "dui",
+      "partOfSpeech": "adjective / preposition / verb / classifier",
+      "english": "correct, right; to, toward",
+      "sentences": [
+        {
+          "hanzi": "你说对了。",
+          "pinyin": "Nǐ shuō duì le.",
+          "english": "You are right."
+        },
+        {
+          "hanzi": "对，我是学生。",
+          "pinyin": "Duì, wǒ shì xuésheng.",
+          "english": "Yes, I am a student."
+        }
+      ],
+      "lesson": "L13",
+      "order": 122,
+      "unit": "Core Grammar"
+    },
+    {
+      "id": 187,
+      "hanzi": "事",
+      "pinyin": "shì",
+      "pinyinNumeric": "shi4",
+      "pinyinPlain": "shi",
+      "partOfSpeech": "noun",
+      "english": "matter, thing",
+      "sentences": [
+        {
+          "hanzi": "你有什么事？",
+          "pinyin": "Nǐ yǒu shénme shì?",
+          "english": "What's the matter?"
+        },
+        {
+          "hanzi": "我今天没有事。",
+          "pinyin": "Wǒ jīntiān méiyǒu shì.",
+          "english": "I have nothing on today."
+        }
+      ],
+      "lesson": "L13",
+      "order": 123,
+      "unit": "Core Grammar"
+    },
+    {
+      "id": 271,
+      "hanzi": "在",
+      "pinyin": "zài",
+      "pinyinNumeric": "zai4",
+      "pinyinPlain": "zai",
+      "partOfSpeech": "verb / preposition / adverb",
+      "english": "to be at; at",
+      "sentences": [
+        {
+          "hanzi": "他在学校。",
+          "pinyin": "Tā zài xuéxiào.",
+          "english": "He is at school."
+        },
+        {
+          "hanzi": "你在哪儿？",
+          "pinyin": "Nǐ zài nǎr?",
+          "english": "Where are you?"
+        }
+      ],
+      "lesson": "L13",
+      "order": 124,
+      "unit": "Core Grammar",
+      "tip": "在 means 'to be at' (他在家) or 'at' (在学校学习)."
+    },
+    {
+      "id": 286,
+      "hanzi": "正在",
+      "pinyin": "zhèngzài",
+      "pinyinNumeric": "zheng4 zai4",
+      "pinyinPlain": "zhengzai",
+      "partOfSpeech": "adverb",
+      "english": "in the process of",
+      "sentences": [
+        {
+          "hanzi": "我正在看电视。",
+          "pinyin": "Wǒ zhèngzài kàn diànshì.",
+          "english": "I am watching TV right now."
+        },
+        {
+          "hanzi": "他正在打电话。",
+          "pinyin": "Tā zhèngzài dǎ diànhuà.",
+          "english": "He is on the phone right now."
+        }
+      ],
+      "lesson": "L13",
+      "order": 125,
+      "unit": "Core Grammar"
+    },
+    {
+      "id": 264,
+      "hanzi": "有的",
+      "pinyin": "yǒude",
+      "pinyinNumeric": "you3 de5",
+      "pinyinPlain": "youde",
+      "partOfSpeech": "pronoun",
+      "english": "some of them",
+      "sentences": [
+        {
+          "hanzi": "有的人喜欢茶。",
+          "pinyin": "Yǒude rén xǐhuan chá.",
+          "english": "Some people like tea."
+        },
+        {
+          "hanzi": "有的学生在看书。",
+          "pinyin": "Yǒude xuésheng zài kàn shū.",
+          "english": "Some students are reading."
+        }
+      ],
+      "lesson": "L13",
+      "order": 126,
+      "unit": "Core Grammar"
+    },
+    {
+      "id": 266,
+      "hanzi": "有些",
+      "pinyin": "yǒuxiē",
+      "pinyinNumeric": "you3 xie1",
+      "pinyinPlain": "youxie",
+      "partOfSpeech": "pronoun / adverb",
+      "english": "some; somewhat",
+      "sentences": [
+        {
+          "hanzi": "有些人不喝茶。",
+          "pinyin": "Yǒuxiē rén bù hē chá.",
+          "english": "Some people don't drink tea."
+        },
+        {
+          "hanzi": "这个菜有些贵。",
+          "pinyin": "Zhège cài yǒuxiē guì.",
+          "english": "This dish is a bit expensive."
+        }
+      ],
+      "lesson": "L13",
+      "order": 127,
+      "unit": "Core Grammar"
+    },
+    {
+      "id": 124,
+      "hanzi": "们",
+      "pinyin": "men",
+      "pinyinNumeric": "men5",
+      "pinyinPlain": "men",
+      "partOfSpeech": "suffix",
+      "english": "plural suffix for pronouns and nouns",
+      "sentences": [
+        {
+          "hanzi": "同学们好！",
+          "pinyin": "Tóngxué men hǎo!",
+          "english": "Hello, classmates!"
+        },
+        {
+          "hanzi": "老师们都很忙。",
+          "pinyin": "Lǎoshī men dōu hěn máng.",
+          "english": "The teachers are all busy."
+        }
+      ],
+      "lesson": "L13",
+      "order": 128,
+      "unit": "Core Grammar",
+      "tip": "们 makes pronouns and people plural: 我们, 同学们."
+    },
+    {
+      "id": 94,
+      "hanzi": "今天",
+      "pinyin": "jīntiān",
+      "pinyinNumeric": "jin1 tian1",
+      "pinyinPlain": "jintian",
+      "partOfSpeech": "noun",
+      "english": "today",
+      "sentences": [
+        {
+          "hanzi": "今天我很忙。",
+          "pinyin": "Jīntiān wǒ hěn máng.",
+          "english": "I am busy today."
+        },
+        {
+          "hanzi": "今天我在家。",
+          "pinyin": "Jīntiān wǒ zài jiā.",
+          "english": "I am at home today."
+        }
+      ],
+      "lesson": "L14",
+      "order": 129,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 129,
+      "hanzi": "明天",
+      "pinyin": "míngtiān",
+      "pinyinNumeric": "ming2 tian1",
+      "pinyinPlain": "mingtian",
+      "partOfSpeech": "noun",
+      "english": "tomorrow",
+      "sentences": [
+        {
+          "hanzi": "明天你有课吗？",
+          "pinyin": "Míngtiān nǐ yǒu kè ma?",
+          "english": "Do you have class tomorrow?"
+        },
+        {
+          "hanzi": "明天我去买东西。",
+          "pinyin": "Míngtiān wǒ qù mǎi dōngxi.",
+          "english": "Tomorrow I go shopping."
+        }
+      ],
+      "lesson": "L14",
+      "order": 130,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 297,
+      "hanzi": "昨天",
+      "pinyin": "zuótiān",
+      "pinyinNumeric": "zuo2 tian1",
+      "pinyinPlain": "zuotian",
+      "partOfSpeech": "noun",
+      "english": "yesterday",
+      "sentences": [
+        {
+          "hanzi": "昨天我在家。",
+          "pinyin": "Zuótiān wǒ zài jiā.",
+          "english": "I was at home yesterday."
+        },
+        {
+          "hanzi": "昨天下雨了。",
+          "pinyin": "Zuótiān xiàyǔ le.",
+          "english": "It rained yesterday."
+        }
+      ],
+      "lesson": "L14",
+      "order": 131,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 93,
+      "hanzi": "今年",
+      "pinyin": "jīnnián",
+      "pinyinNumeric": "jin1 nian2",
+      "pinyinPlain": "jinnian",
+      "partOfSpeech": "noun",
+      "english": "this year",
+      "sentences": [
+        {
+          "hanzi": "今年我二十岁。",
+          "pinyin": "Jīnnián wǒ èr shí suì.",
+          "english": "I am twenty this year."
+        },
+        {
+          "hanzi": "今年很热。",
+          "pinyin": "Jīnnián hěn rè.",
+          "english": "This year is very hot."
+        }
+      ],
+      "lesson": "L14",
+      "order": 132,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 128,
+      "hanzi": "明年",
+      "pinyin": "míngnián",
+      "pinyinNumeric": "ming2 nian2",
+      "pinyinPlain": "mingnian",
+      "partOfSpeech": "noun",
+      "english": "next year",
+      "sentences": [
+        {
+          "hanzi": "明年我去中国。",
+          "pinyin": "Míngnián wǒ qù Zhōngguó.",
+          "english": "Next year I am going to China."
+        },
+        {
+          "hanzi": "他明年上大学。",
+          "pinyin": "Tā míngnián shàng dàxué.",
+          "english": "He will go to university next year."
+        }
+      ],
+      "lesson": "L14",
+      "order": 133,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 168,
+      "hanzi": "去年",
+      "pinyin": "qùnián",
+      "pinyinNumeric": "qu4 nian2",
+      "pinyinPlain": "qunian",
+      "partOfSpeech": "noun",
+      "english": "last year",
+      "sentences": [
+        {
+          "hanzi": "去年我在中国。",
+          "pinyin": "Qùnián wǒ zài Zhōngguó.",
+          "english": "Last year I was in China."
+        },
+        {
+          "hanzi": "他去年上大学。",
+          "pinyin": "Tā qùnián shàng dàxué.",
+          "english": "He went to university last year."
+        }
+      ],
+      "lesson": "L14",
+      "order": 134,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 149,
+      "hanzi": "年",
+      "pinyin": "nián",
+      "pinyinNumeric": "nian2",
+      "pinyinPlain": "nian",
+      "partOfSpeech": "noun / classifier",
+      "english": "year",
+      "sentences": [
+        {
+          "hanzi": "一年有十二个月。",
+          "pinyin": "Yī nián yǒu shí èr gè yuè.",
+          "english": "There are twelve months in a year."
+        },
+        {
+          "hanzi": "我学了两年汉语。",
+          "pinyin": "Wǒ xué le liǎng nián Hànyǔ.",
+          "english": "I studied Chinese for two years."
+        }
+      ],
+      "lesson": "L14",
+      "order": 135,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 269,
+      "hanzi": "月",
+      "pinyin": "yuè",
+      "pinyinNumeric": "yue4",
+      "pinyinPlain": "yue",
+      "partOfSpeech": "noun",
+      "english": "month; moon",
+      "sentences": [
+        {
+          "hanzi": "现在是十月。",
+          "pinyin": "Xiànzài shì shí yuè.",
+          "english": "It is October now."
+        },
+        {
+          "hanzi": "一个月有三十天。",
+          "pinyin": "Yī gè yuè yǒu sān shí tiān.",
+          "english": "A month has thirty days."
+        }
+      ],
+      "lesson": "L14",
+      "order": 136,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 172,
+      "hanzi": "日",
+      "pinyin": "rì",
+      "pinyinNumeric": "ri4",
+      "pinyinPlain": "ri",
+      "partOfSpeech": "classifier / noun",
+      "english": "measure word for days; sun",
+      "sentences": [
+        {
+          "hanzi": "今天是三月五日。",
+          "pinyin": "Jīntiān shì sān yuè wǔ rì.",
+          "english": "Today is March 5th."
+        },
+        {
+          "hanzi": "星期日我不上班。",
+          "pinyin": "Xīngqīrì wǒ bú shàngbān.",
+          "english": "I don't work on Sunday."
+        }
+      ],
+      "lesson": "L14",
+      "order": 137,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 76,
+      "hanzi": "号",
+      "pinyin": "hào",
+      "pinyinNumeric": "hao4",
+      "pinyinPlain": "hao",
+      "partOfSpeech": "noun / classifier",
+      "english": "number; day of the month",
+      "sentences": [
+        {
+          "hanzi": "今天几号？",
+          "pinyin": "Jīntiān jǐ hào?",
+          "english": "What is the date today?"
+        },
+        {
+          "hanzi": "今天是五号。",
+          "pinyin": "Jīntiān shì wǔ hào.",
+          "english": "Today is the fifth."
+        }
+      ],
+      "lesson": "L14",
+      "order": 138,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 243,
+      "hanzi": "星期",
+      "pinyin": "xīngqī",
+      "pinyinNumeric": "xing1 qi1",
+      "pinyinPlain": "xingqi",
+      "partOfSpeech": "noun",
+      "english": "week",
+      "sentences": [
+        {
+          "hanzi": "今天星期几？",
+          "pinyin": "Jīntiān xīngqī jǐ?",
+          "english": "What day of the week is it today?"
+        },
+        {
+          "hanzi": "下个星期我去中国。",
+          "pinyin": "Xià gè xīngqī wǒ qù Zhōngguó.",
+          "english": "Next week I go to China."
+        }
+      ],
+      "lesson": "L15",
+      "order": 139,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 244,
+      "hanzi": "星期日",
+      "pinyin": "xīngqīrì",
+      "pinyinNumeric": "xing1 qi1 ri4",
+      "pinyinPlain": "xingqiri",
+      "partOfSpeech": "noun",
+      "english": "Sunday",
+      "sentences": [
+        {
+          "hanzi": "星期日我在家休息。",
+          "pinyin": "Xīngqīrì wǒ zài jiā xiūxi.",
+          "english": "On Sunday I rest at home."
+        },
+        {
+          "hanzi": "星期日你有时间吗？",
+          "pinyin": "Xīngqīrì nǐ yǒu shíjiān ma?",
+          "english": "Are you free on Sunday?"
+        }
+      ],
+      "lesson": "L15",
+      "order": 140,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 245,
+      "hanzi": "星期天",
+      "pinyin": "xīngqītiān",
+      "pinyinNumeric": "xing1 qi1 tian1",
+      "pinyinPlain": "xingqitian",
+      "partOfSpeech": "noun",
+      "english": "Sunday",
+      "sentences": [
+        {
+          "hanzi": "星期天我去看电影。",
+          "pinyin": "Xīngqītiān wǒ qù kàn diànyǐng.",
+          "english": "On Sunday I go to the cinema."
+        },
+        {
+          "hanzi": "星期天商店人很多。",
+          "pinyin": "Xīngqītiān shāngdiàn rén hěn duō.",
+          "english": "The stores are crowded on Sunday."
+        }
+      ],
+      "lesson": "L15",
+      "order": 141,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 207,
+      "hanzi": "天",
+      "pinyin": "tiān",
+      "pinyinNumeric": "tian1",
+      "pinyinPlain": "tian",
+      "partOfSpeech": "noun / classifier",
+      "english": "day",
+      "sentences": [
+        {
+          "hanzi": "一天有二十四个小时。",
+          "pinyin": "Yī tiān yǒu èr shí sì gè xiǎoshí.",
+          "english": "There are twenty-four hours in a day."
+        },
+        {
+          "hanzi": "我学了三天汉语。",
+          "pinyin": "Wǒ xué le sān tiān Hànyǔ.",
+          "english": "I studied Chinese for three days."
+        }
+      ],
+      "lesson": "L15",
+      "order": 142,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 185,
+      "hanzi": "时候",
+      "pinyin": "shíhou",
+      "pinyinNumeric": "shi2 hou5",
+      "pinyinPlain": "shihou",
+      "partOfSpeech": "noun",
+      "english": "moment, time",
+      "sentences": [
+        {
+          "hanzi": "你什么时候来？",
+          "pinyin": "Nǐ shénme shíhou lái?",
+          "english": "When are you coming?"
+        },
+        {
+          "hanzi": "我小的时候住在中国。",
+          "pinyin": "Wǒ xiǎo de shíhou zhù zài Zhōngguó.",
+          "english": "When I was little, I lived in China."
+        }
+      ],
+      "lesson": "L15",
+      "order": 143,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 186,
+      "hanzi": "时间",
+      "pinyin": "shíjiān",
+      "pinyinNumeric": "shi2 jian1",
+      "pinyinPlain": "shijian",
+      "partOfSpeech": "noun",
+      "english": "time",
+      "sentences": [
+        {
+          "hanzi": "我没有时间。",
+          "pinyin": "Wǒ méiyǒu shíjiān.",
+          "english": "I don't have time."
+        },
+        {
+          "hanzi": "你明天有时间吗？",
+          "pinyin": "Nǐ míngtiān yǒu shíjiān ma?",
+          "english": "Do you have time tomorrow?"
+        }
+      ],
+      "lesson": "L15",
+      "order": 144,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 232,
+      "hanzi": "现在",
+      "pinyin": "xiànzài",
+      "pinyinNumeric": "xian4 zai4",
+      "pinyinPlain": "xianzai",
+      "partOfSpeech": "noun",
+      "english": "now",
+      "sentences": [
+        {
+          "hanzi": "现在我很忙。",
+          "pinyin": "Xiànzài wǒ hěn máng.",
+          "english": "I am busy now."
+        },
+        {
+          "hanzi": "你现在在哪儿？",
+          "pinyin": "Nǐ xiànzài zài nǎr?",
+          "english": "Where are you now?"
+        }
+      ],
+      "lesson": "L15",
+      "order": 145,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 33,
+      "hanzi": "点",
+      "pinyin": "diǎn",
+      "pinyinNumeric": "dian3",
+      "pinyinPlain": "dian",
+      "partOfSpeech": "classifier / noun",
+      "english": "o'clock; point, dot",
+      "sentences": [
+        {
+          "hanzi": "现在三点。",
+          "pinyin": "Xiànzài sān diǎn.",
+          "english": "It is three o'clock now."
+        },
+        {
+          "hanzi": "我六点起床。",
+          "pinyin": "Wǒ liù diǎn qǐchuáng.",
+          "english": "I get up at six."
+        }
+      ],
+      "lesson": "L15",
+      "order": 146,
+      "unit": "Time & Date",
+      "tip": "点 is used for o'clock: 三点 = three o'clock."
+    },
+    {
+      "id": 55,
+      "hanzi": "分",
+      "pinyin": "fēn",
+      "pinyinNumeric": "fen1",
+      "pinyinPlain": "fen",
+      "partOfSpeech": "classifier / verb / noun",
+      "english": "minute; to divide",
+      "sentences": [
+        {
+          "hanzi": "现在三点十分。",
+          "pinyin": "Xiànzài sān diǎn shí fēn.",
+          "english": "It is ten past three."
+        },
+        {
+          "hanzi": "我七点五十分起床。",
+          "pinyin": "Wǒ qī diǎn wǔ shí fēn qǐchuáng.",
+          "english": "I get up at ten to eight."
+        }
+      ],
+      "lesson": "L15",
+      "order": 147,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 56,
+      "hanzi": "分钟",
+      "pinyin": "fēnzhōng",
+      "pinyinNumeric": "fen1 zhong1",
+      "pinyinPlain": "fenzhong",
+      "partOfSpeech": "classifier",
+      "english": "minute",
+      "sentences": [
+        {
+          "hanzi": "我睡了五分钟。",
+          "pinyin": "Wǒ shuì le wǔ fēnzhōng.",
+          "english": "I slept for five minutes."
+        },
+        {
+          "hanzi": "他三十分钟后到。",
+          "pinyin": "Tā sān shí fēnzhōng hòu dào.",
+          "english": "He will arrive in thirty minutes."
+        }
+      ],
+      "lesson": "L15",
+      "order": 148,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 275,
+      "hanzi": "早上",
+      "pinyin": "zǎoshang",
+      "pinyinNumeric": "zao3 shang5",
+      "pinyinPlain": "zaoshang",
+      "partOfSpeech": "noun",
+      "english": "morning",
+      "sentences": [
+        {
+          "hanzi": "我早上六点起床。",
+          "pinyin": "Wǒ zǎoshang liù diǎn qǐchuáng.",
+          "english": "I get up at six in the morning."
+        },
+        {
+          "hanzi": "早上好！",
+          "pinyin": "Zǎoshang hǎo!",
+          "english": "Good morning!"
+        }
+      ],
+      "lesson": "L16",
+      "order": 149,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 178,
+      "hanzi": "上午",
+      "pinyin": "shàngwǔ",
+      "pinyinNumeric": "shang4 wu3",
+      "pinyinPlain": "shangwu",
+      "partOfSpeech": "noun",
+      "english": "morning",
+      "sentences": [
+        {
+          "hanzi": "我上午有课。",
+          "pinyin": "Wǒ shàngwǔ yǒu kè.",
+          "english": "I have class in the morning."
+        },
+        {
+          "hanzi": "上午我在公司。",
+          "pinyin": "Shàngwǔ wǒ zài gōngsī.",
+          "english": "In the morning I am at the company."
+        }
+      ],
+      "lesson": "L16",
+      "order": 150,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 291,
+      "hanzi": "中午",
+      "pinyin": "zhōngwǔ",
+      "pinyinNumeric": "zhong1 wu3",
+      "pinyinPlain": "zhongwu",
+      "partOfSpeech": "noun",
+      "english": "noon",
+      "sentences": [
+        {
+          "hanzi": "中午我们吃饭。",
+          "pinyin": "Zhōngwǔ wǒmen chī fàn.",
+          "english": "We eat at noon."
+        },
+        {
+          "hanzi": "我中午不睡觉。",
+          "pinyin": "Wǒ zhōngwǔ bú shuìjiào.",
+          "english": "I don't nap at noon."
+        }
+      ],
+      "lesson": "L16",
+      "order": 151,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 230,
+      "hanzi": "下午",
+      "pinyin": "xiàwǔ",
+      "pinyinNumeric": "xia4 wu3",
+      "pinyinPlain": "xiawu",
+      "partOfSpeech": "noun",
+      "english": "afternoon",
+      "sentences": [
+        {
+          "hanzi": "我下午去超市。",
+          "pinyin": "Wǒ xiàwǔ qù chāoshì.",
+          "english": "I go to the supermarket in the afternoon."
+        },
+        {
+          "hanzi": "下午你有课吗？",
+          "pinyin": "Xiàwǔ nǐ yǒu kè ma?",
+          "english": "Do you have class in the afternoon?"
+        }
+      ],
+      "lesson": "L16",
+      "order": 152,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 217,
+      "hanzi": "晚上",
+      "pinyin": "wǎnshang",
+      "pinyinNumeric": "wan3 shang5",
+      "pinyinPlain": "wanshang",
+      "partOfSpeech": "noun",
+      "english": "evening",
+      "sentences": [
+        {
+          "hanzi": "我晚上看电视。",
+          "pinyin": "Wǒ wǎnshang kàn diànshì.",
+          "english": "I watch TV in the evening."
+        },
+        {
+          "hanzi": "晚上你有时间吗？",
+          "pinyin": "Wǎnshang nǐ yǒu shíjiān ma?",
+          "english": "Are you free tonight?"
+        }
+      ],
+      "lesson": "L16",
+      "order": 153,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 5,
+      "hanzi": "白天",
+      "pinyin": "báitiān",
+      "pinyinNumeric": "bai2 tian1",
+      "pinyinPlain": "baitian",
+      "partOfSpeech": "noun",
+      "english": "daytime",
+      "sentences": [
+        {
+          "hanzi": "白天我上班。",
+          "pinyin": "Báitiān wǒ shàngbān.",
+          "english": "I work during the day."
+        },
+        {
+          "hanzi": "白天很热。",
+          "pinyin": "Báitiān hěn rè.",
+          "english": "It is hot during the day."
+        }
+      ],
+      "lesson": "L16",
+      "order": 154,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 236,
+      "hanzi": "小时",
+      "pinyin": "xiǎoshí",
+      "pinyinNumeric": "xiao3 shi2",
+      "pinyinPlain": "xiaoshi",
+      "partOfSpeech": "noun",
+      "english": "hour",
+      "sentences": [
+        {
+          "hanzi": "我学习两个小时。",
+          "pinyin": "Wǒ xuéxí liǎng gè xiǎoshí.",
+          "english": "I study for two hours."
+        },
+        {
+          "hanzi": "我看了一个小时电视。",
+          "pinyin": "Wǒ kàn le yí gè xiǎoshí diànshì.",
+          "english": "I watched TV for an hour."
+        }
+      ],
+      "lesson": "L16",
+      "order": 155,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 7,
+      "hanzi": "半",
+      "pinyin": "bàn",
+      "pinyinNumeric": "ban4",
+      "pinyinPlain": "ban",
+      "partOfSpeech": "number / adverb",
+      "english": "half",
+      "sentences": [
+        {
+          "hanzi": "现在八点半。",
+          "pinyin": "Xiànzài bā diǎn bàn.",
+          "english": "It is half past eight."
+        },
+        {
+          "hanzi": "我喝半杯水。",
+          "pinyin": "Wǒ hē bàn bēi shuǐ.",
+          "english": "I drink half a glass of water."
+        }
+      ],
+      "lesson": "L16",
+      "order": 156,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 258,
+      "hanzi": "一半",
+      "pinyin": "yíbàn",
+      "pinyinNumeric": "yi2 ban4",
+      "pinyinPlain": "yiban",
+      "partOfSpeech": "number",
+      "english": "half",
+      "sentences": [
+        {
+          "hanzi": "我吃了一半。",
+          "pinyin": "Wǒ chī le yíbàn.",
+          "english": "I ate half."
+        },
+        {
+          "hanzi": "一半的人是学生。",
+          "pinyin": "Yíbàn de rén shì xuésheng.",
+          "english": "Half of the people are students."
+        }
+      ],
+      "lesson": "L16",
+      "order": 157,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 273,
+      "hanzi": "早",
+      "pinyin": "zǎo",
+      "pinyinNumeric": "zao3",
+      "pinyinPlain": "zao",
+      "partOfSpeech": "adjective",
+      "english": "early",
+      "sentences": [
+        {
+          "hanzi": "现在还早。",
+          "pinyin": "Xiànzài hái zǎo.",
+          "english": "It is still early."
+        },
+        {
+          "hanzi": "早！你好！",
+          "pinyin": "Zǎo! Nǐ hǎo!",
+          "english": "Morning! Hello!"
+        }
+      ],
+      "lesson": "L16",
+      "order": 158,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 208,
+      "hanzi": "天气",
+      "pinyin": "tiānqì",
+      "pinyinNumeric": "tian1 qi4",
+      "pinyinPlain": "tianqi",
+      "partOfSpeech": "noun",
+      "english": "weather",
+      "sentences": [
+        {
+          "hanzi": "今天天气怎么样？",
+          "pinyin": "Jīntiān tiānqì zěnmeyàng?",
+          "english": "How is the weather today?"
+        },
+        {
+          "hanzi": "明天天气很冷。",
+          "pinyin": "Míngtiān tiānqì hěn lěng.",
+          "english": "The weather will be cold tomorrow."
+        }
+      ],
+      "lesson": "L17",
+      "order": 159,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 267,
+      "hanzi": "雨",
+      "pinyin": "yǔ",
+      "pinyinNumeric": "yu3",
+      "pinyinPlain": "yu",
+      "partOfSpeech": "noun",
+      "english": "rain",
+      "sentences": [
+        {
+          "hanzi": "雨很大。",
+          "pinyin": "Yǔ hěn dà.",
+          "english": "The rain is heavy."
+        },
+        {
+          "hanzi": "我喜欢雨。",
+          "pinyin": "Wǒ xǐhuan yǔ.",
+          "english": "I like rain."
+        }
+      ],
+      "lesson": "L17",
+      "order": 160,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 227,
+      "hanzi": "下雨",
+      "pinyin": "xiàyǔ",
+      "pinyinNumeric": "xia4 yu3",
+      "pinyinPlain": "xiayu",
+      "partOfSpeech": "verb",
+      "english": "to rain",
+      "sentences": [
+        {
+          "hanzi": "今天下雨了。",
+          "pinyin": "Jīntiān xiàyǔ le.",
+          "english": "It rained today."
+        },
+        {
+          "hanzi": "明天会下雨吗？",
+          "pinyin": "Míngtiān huì xiàyǔ ma?",
+          "english": "Will it rain tomorrow?"
+        }
+      ],
+      "lesson": "L17",
+      "order": 161,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 251,
+      "hanzi": "雪",
+      "pinyin": "xuě",
+      "pinyinNumeric": "xue3",
+      "pinyinPlain": "xue",
+      "partOfSpeech": "noun",
+      "english": "snow",
+      "sentences": [
+        {
+          "hanzi": "今天下雪了。",
+          "pinyin": "Jīntiān xià xuě le.",
+          "english": "It snowed today."
+        },
+        {
+          "hanzi": "雪很漂亮。",
+          "pinyin": "Xuě hěn piàoliang.",
+          "english": "The snow is beautiful."
+        }
+      ],
+      "lesson": "L17",
+      "order": 162,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 109,
+      "hanzi": "冷",
+      "pinyin": "lěng",
+      "pinyinNumeric": "leng3",
+      "pinyinPlain": "leng",
+      "partOfSpeech": "adjective",
+      "english": "cold",
+      "sentences": [
+        {
+          "hanzi": "今天太冷了。",
+          "pinyin": "Jīntiān tài lěng le.",
+          "english": "It is too cold today."
+        },
+        {
+          "hanzi": "我觉得很冷。",
+          "pinyin": "Wǒ juéde hěn lěng.",
+          "english": "I feel cold."
+        }
+      ],
+      "lesson": "L17",
+      "order": 163,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 169,
+      "hanzi": "热",
+      "pinyin": "rè",
+      "pinyinNumeric": "re4",
+      "pinyinPlain": "re",
+      "partOfSpeech": "adjective",
+      "english": "hot",
+      "sentences": [
+        {
+          "hanzi": "我觉得很热。",
+          "pinyin": "Wǒ juéde hěn rè.",
+          "english": "I feel hot."
+        },
+        {
+          "hanzi": "这个茶太热了。",
+          "pinyin": "Zhège chá tài rè le.",
+          "english": "This tea is too hot."
+        }
+      ],
+      "lesson": "L17",
+      "order": 164,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 215,
+      "hanzi": "晚",
+      "pinyin": "wǎn",
+      "pinyinNumeric": "wan3",
+      "pinyinPlain": "wan",
+      "partOfSpeech": "adjective",
+      "english": "late",
+      "sentences": [
+        {
+          "hanzi": "今天我起床晚了。",
+          "pinyin": "Jīntiān wǒ qǐchuáng wǎn le.",
+          "english": "I got up late today."
+        },
+        {
+          "hanzi": "他今天来晚了。",
+          "pinyin": "Tā jīntiān lái wǎn le.",
+          "english": "He came late today."
+        }
+      ],
+      "lesson": "L17",
+      "order": 165,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 80,
+      "hanzi": "后",
+      "pinyin": "hòu",
+      "pinyinNumeric": "hou4",
+      "pinyinPlain": "hou",
+      "partOfSpeech": "noun",
+      "english": "behind, later",
+      "sentences": [
+        {
+          "hanzi": "我下班后看电视。",
+          "pinyin": "Wǒ xiàbān hòu kàn diànshì.",
+          "english": "I watch TV after work."
+        },
+        {
+          "hanzi": "我家在学校后边。",
+          "pinyin": "Wǒ jiā zài xuéxiào hòu biān.",
+          "english": "My home is behind the school."
+        }
+      ],
+      "lesson": "L17",
+      "order": 166,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 163,
+      "hanzi": "前",
+      "pinyin": "qián",
+      "pinyinNumeric": "qian2",
+      "pinyinPlain": "qian",
+      "partOfSpeech": "noun",
+      "english": "front, before",
+      "sentences": [
+        {
+          "hanzi": "学校前有一个商店。",
+          "pinyin": "Xuéxiào qián yǒu yí gè shāngdiàn.",
+          "english": "There is a shop in front of the school."
+        },
+        {
+          "hanzi": "吃饭前，我喝水。",
+          "pinyin": "Chī fàn qián, wǒ hē shuǐ.",
+          "english": "Before eating, I drink water."
+        }
+      ],
+      "lesson": "L17",
+      "order": 167,
+      "unit": "Time & Date"
+    },
+    {
+      "id": 21,
+      "hanzi": "吃",
+      "pinyin": "chī",
+      "pinyinNumeric": "chi1",
+      "pinyinPlain": "chi",
+      "partOfSpeech": "verb",
+      "english": "to eat",
+      "sentences": [
+        {
+          "hanzi": "你吃饭了吗？",
+          "pinyin": "Nǐ chī fàn le ma?",
+          "english": "Have you eaten?"
+        },
+        {
+          "hanzi": "我想吃面包。",
+          "pinyin": "Wǒ xiǎng chī miànbāo.",
+          "english": "I want to eat bread."
+        }
+      ],
+      "lesson": "L18",
+      "order": 168,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 77,
+      "hanzi": "喝",
+      "pinyin": "hē",
+      "pinyinNumeric": "he1",
+      "pinyinPlain": "he",
+      "partOfSpeech": "verb",
+      "english": "to drink",
+      "sentences": [
+        {
+          "hanzi": "我喝水。",
+          "pinyin": "Wǒ hē shuǐ.",
+          "english": "I drink water."
+        },
+        {
+          "hanzi": "你想喝什么？",
+          "pinyin": "Nǐ xiǎng hē shénme?",
+          "english": "What do you want to drink?"
+        }
+      ],
+      "lesson": "L18",
+      "order": 169,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 192,
+      "hanzi": "水",
+      "pinyin": "shuǐ",
+      "pinyinNumeric": "shui3",
+      "pinyinPlain": "shui",
+      "partOfSpeech": "noun",
+      "english": "water",
+      "sentences": [
+        {
+          "hanzi": "请给我一杯水。",
+          "pinyin": "Qǐng gěi wǒ yì bēi shuǐ.",
+          "english": "Please give me a glass of water."
+        },
+        {
+          "hanzi": "水很冷。",
+          "pinyin": "Shuǐ hěn lěng.",
+          "english": "The water is cold."
+        }
+      ],
+      "lesson": "L18",
+      "order": 170,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 17,
+      "hanzi": "茶",
+      "pinyin": "chá",
+      "pinyinNumeric": "cha2",
+      "pinyinPlain": "cha",
+      "partOfSpeech": "noun",
+      "english": "tea",
+      "sentences": [
+        {
+          "hanzi": "你喝茶吗？",
+          "pinyin": "Nǐ hē chá ma?",
+          "english": "Do you drink tea?"
+        },
+        {
+          "hanzi": "我想喝一杯茶。",
+          "pinyin": "Wǒ xiǎng hē yì bēi chá.",
+          "english": "I'd like a cup of tea."
+        }
+      ],
+      "lesson": "L18",
+      "order": 171,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 151,
+      "hanzi": "牛奶",
+      "pinyin": "niúnǎi",
+      "pinyinNumeric": "niu2 nai3",
+      "pinyinPlain": "niunai",
+      "partOfSpeech": "noun",
+      "english": "milk",
+      "sentences": [
+        {
+          "hanzi": "我早上喝牛奶。",
+          "pinyin": "Wǒ zǎoshang hē niúnǎi.",
+          "english": "I drink milk in the morning."
+        },
+        {
+          "hanzi": "你想喝牛奶吗？",
+          "pinyin": "Nǐ xiǎng hē niúnǎi ma?",
+          "english": "Do you want some milk?"
+        }
+      ],
+      "lesson": "L18",
+      "order": 172,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 50,
+      "hanzi": "饭",
+      "pinyin": "fàn",
+      "pinyinNumeric": "fan4",
+      "pinyinPlain": "fan",
+      "partOfSpeech": "noun",
+      "english": "cooked rice, meal",
+      "sentences": [
+        {
+          "hanzi": "我在家吃饭。",
+          "pinyin": "Wǒ zài jiā chī fàn.",
+          "english": "I eat at home."
+        },
+        {
+          "hanzi": "饭很好吃。",
+          "pinyin": "Fàn hěn hǎochī.",
+          "english": "The meal is delicious."
+        }
+      ],
+      "lesson": "L18",
+      "order": 173,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 125,
+      "hanzi": "米饭",
+      "pinyin": "mǐfàn",
+      "pinyinNumeric": "mi3 fan4",
+      "pinyinPlain": "mifan",
+      "partOfSpeech": "noun",
+      "english": "cooked rice",
+      "sentences": [
+        {
+          "hanzi": "我想吃米饭。",
+          "pinyin": "Wǒ xiǎng chī mǐfàn.",
+          "english": "I want to eat rice."
+        },
+        {
+          "hanzi": "我午饭吃米饭。",
+          "pinyin": "Wǒ wǔfàn chī mǐfàn.",
+          "english": "I eat rice for lunch."
+        }
+      ],
+      "lesson": "L18",
+      "order": 174,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 126,
+      "hanzi": "面包",
+      "pinyin": "miànbāo",
+      "pinyinNumeric": "mian4 bao1",
+      "pinyinPlain": "mianbao",
+      "partOfSpeech": "noun",
+      "english": "bread",
+      "sentences": [
+        {
+          "hanzi": "我想买面包。",
+          "pinyin": "Wǒ xiǎng mǎi miànbāo.",
+          "english": "I want to buy bread."
+        },
+        {
+          "hanzi": "这个面包很大。",
+          "pinyin": "Zhège miànbāo hěn dà.",
+          "english": "This bread is big."
+        }
+      ],
+      "lesson": "L18",
+      "order": 175,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 127,
+      "hanzi": "面条儿",
+      "pinyin": "miàntiáor",
+      "pinyinNumeric": "mian4 tiaor2",
+      "pinyinPlain": "miantiaor",
+      "partOfSpeech": "noun",
+      "english": "noodles",
+      "sentences": [
+        {
+          "hanzi": "我爱吃面条儿。",
+          "pinyin": "Wǒ ài chī miàntiáor.",
+          "english": "I love eating noodles."
+        },
+        {
+          "hanzi": "他中午吃面条儿。",
+          "pinyin": "Tā zhōngwǔ chī miàntiáor.",
+          "english": "He eats noodles at noon."
+        }
+      ],
+      "lesson": "L18",
+      "order": 176,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 84,
+      "hanzi": "鸡蛋",
+      "pinyin": "jīdàn",
+      "pinyinNumeric": "ji1 dan4",
+      "pinyinPlain": "jidan",
+      "partOfSpeech": "noun",
+      "english": "egg",
+      "sentences": [
+        {
+          "hanzi": "我早上吃鸡蛋。",
+          "pinyin": "Wǒ zǎoshang chī jīdàn.",
+          "english": "I eat eggs in the morning."
+        },
+        {
+          "hanzi": "这个鸡蛋很大。",
+          "pinyin": "Zhège jīdàn hěn dà.",
+          "english": "This egg is big."
+        }
+      ],
+      "lesson": "L18",
+      "order": 177,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 8,
+      "hanzi": "包子",
+      "pinyin": "bāozi",
+      "pinyinNumeric": "bao1 zi5",
+      "pinyinPlain": "baozi",
+      "partOfSpeech": "noun",
+      "english": "steamed stuffed bun",
+      "sentences": [
+        {
+          "hanzi": "我喜欢吃包子。",
+          "pinyin": "Wǒ xǐhuan chī bāozi.",
+          "english": "I like eating baozi."
+        },
+        {
+          "hanzi": "这个包子很好吃。",
+          "pinyin": "Zhège bāozi hěn hǎochī.",
+          "english": "This baozi is delicious."
+        }
+      ],
+      "lesson": "L19",
+      "order": 178,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 90,
+      "hanzi": "饺子",
+      "pinyin": "jiǎozi",
+      "pinyinNumeric": "jiao3 zi5",
+      "pinyinPlain": "jiaozi",
+      "partOfSpeech": "noun",
+      "english": "dumpling",
+      "sentences": [
+        {
+          "hanzi": "我爱吃饺子。",
+          "pinyin": "Wǒ ài chī jiǎozi.",
+          "english": "I love eating dumplings."
+        },
+        {
+          "hanzi": "妈妈做的饺子很好吃。",
+          "pinyin": "Māma zuò de jiǎozi hěn hǎochī.",
+          "english": "The dumplings Mom makes are delicious."
+        }
+      ],
+      "lesson": "L19",
+      "order": 179,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 159,
+      "hanzi": "苹果",
+      "pinyin": "píngguǒ",
+      "pinyinNumeric": "ping2 guo3",
+      "pinyinPlain": "pingguo",
+      "partOfSpeech": "noun",
+      "english": "apple",
+      "sentences": [
+        {
+          "hanzi": "苹果多少钱？",
+          "pinyin": "Píngguǒ duōshao qián?",
+          "english": "How much are apples?"
+        },
+        {
+          "hanzi": "我买了五个苹果。",
+          "pinyin": "Wǒ mǎi le wǔ gè píngguǒ.",
+          "english": "I bought five apples."
+        }
+      ],
+      "lesson": "L19",
+      "order": 180,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 193,
+      "hanzi": "水果",
+      "pinyin": "shuǐguǒ",
+      "pinyinNumeric": "shui3 guo3",
+      "pinyinPlain": "shuiguo",
+      "partOfSpeech": "noun",
+      "english": "fruit",
+      "sentences": [
+        {
+          "hanzi": "我喜欢吃水果。",
+          "pinyin": "Wǒ xǐhuan chī shuǐguǒ.",
+          "english": "I like eating fruit."
+        },
+        {
+          "hanzi": "超市里有很多水果。",
+          "pinyin": "Chāoshì lǐ yǒu hěn duō shuǐguǒ.",
+          "english": "There is a lot of fruit in the supermarket."
+        }
+      ],
+      "lesson": "L19",
+      "order": 181,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 16,
+      "hanzi": "菜",
+      "pinyin": "cài",
+      "pinyinNumeric": "cai4",
+      "pinyinPlain": "cai",
+      "partOfSpeech": "noun",
+      "english": "vegetable, dish",
+      "sentences": [
+        {
+          "hanzi": "我喜欢吃菜。",
+          "pinyin": "Wǒ xǐhuan chī cài.",
+          "english": "I like eating vegetables."
+        },
+        {
+          "hanzi": "这个菜很好吃。",
+          "pinyin": "Zhège cài hěn hǎochī.",
+          "english": "This dish is delicious."
+        }
+      ],
+      "lesson": "L19",
+      "order": 182,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 9,
+      "hanzi": "杯子",
+      "pinyin": "bēizi",
+      "pinyinNumeric": "bei1 zi5",
+      "pinyinPlain": "beizi",
+      "partOfSpeech": "noun",
+      "english": "cup, glass",
+      "sentences": [
+        {
+          "hanzi": "桌子上有一个杯子。",
+          "pinyin": "Zhuōzi shàng yǒu yí gè bēizi.",
+          "english": "There is a cup on the table."
+        },
+        {
+          "hanzi": "这个杯子很漂亮。",
+          "pinyin": "Zhège bēizi hěn piàoliang.",
+          "english": "This cup is pretty."
+        }
+      ],
+      "lesson": "L19",
+      "order": 183,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 72,
+      "hanzi": "好吃",
+      "pinyin": "hǎochī",
+      "pinyinNumeric": "hao3 chi1",
+      "pinyinPlain": "haochi",
+      "partOfSpeech": "adjective",
+      "english": "delicious, tasty",
+      "sentences": [
+        {
+          "hanzi": "这个饭很好吃。",
+          "pinyin": "Zhège fàn hěn hǎochī.",
+          "english": "This meal is delicious."
+        },
+        {
+          "hanzi": "苹果很好吃。",
+          "pinyin": "Píngguǒ hěn hǎochī.",
+          "english": "The apples are tasty."
+        }
+      ],
+      "lesson": "L19",
+      "order": 184,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 274,
+      "hanzi": "早饭",
+      "pinyin": "zǎofàn",
+      "pinyinNumeric": "zao3 fan4",
+      "pinyinPlain": "zaofan",
+      "partOfSpeech": "noun",
+      "english": "breakfast",
+      "sentences": [
+        {
+          "hanzi": "你吃早饭了吗？",
+          "pinyin": "Nǐ chī zǎofàn le ma?",
+          "english": "Have you had breakfast?"
+        },
+        {
+          "hanzi": "妈妈做早饭。",
+          "pinyin": "Māma zuò zǎofàn.",
+          "english": "Mom makes breakfast."
+        }
+      ],
+      "lesson": "L19",
+      "order": 185,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 224,
+      "hanzi": "午饭",
+      "pinyin": "wǔfàn",
+      "pinyinNumeric": "wu3 fan4",
+      "pinyinPlain": "wufan",
+      "partOfSpeech": "noun",
+      "english": "lunch",
+      "sentences": [
+        {
+          "hanzi": "我们十二点吃午饭。",
+          "pinyin": "Wǒmen shí èr diǎn chī wǔfàn.",
+          "english": "We eat lunch at twelve."
+        },
+        {
+          "hanzi": "你午饭想吃什么？",
+          "pinyin": "Nǐ wǔfàn xiǎng chī shénme?",
+          "english": "What do you want for lunch?"
+        }
+      ],
+      "lesson": "L19",
+      "order": 186,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 216,
+      "hanzi": "晚饭",
+      "pinyin": "wǎnfàn",
+      "pinyinNumeric": "wan3 fan4",
+      "pinyinPlain": "wanfan",
+      "partOfSpeech": "noun",
+      "english": "dinner",
+      "sentences": [
+        {
+          "hanzi": "我们七点吃晚饭。",
+          "pinyin": "Wǒmen qī diǎn chī wǎnfàn.",
+          "english": "We eat dinner at seven."
+        },
+        {
+          "hanzi": "晚饭我想吃面条儿。",
+          "pinyin": "Wǎnfàn wǒ xiǎng chī miàntiáor.",
+          "english": "I want noodles for dinner."
+        }
+      ],
+      "lesson": "L19",
+      "order": 187,
+      "unit": "Food & Drink"
+    },
+    {
+      "id": 233,
+      "hanzi": "想",
+      "pinyin": "xiǎng",
+      "pinyinNumeric": "xiang3",
+      "pinyinPlain": "xiang",
+      "partOfSpeech": "verb",
+      "english": "to think; to want",
+      "sentences": [
+        {
+          "hanzi": "我想买一个电脑。",
+          "pinyin": "Wǒ xiǎng mǎi yí gè diànnǎo.",
+          "english": "I want to buy a computer."
+        },
+        {
+          "hanzi": "你想不想看电影？",
+          "pinyin": "Nǐ xiǎng bù xiǎng kàn diànyǐng?",
+          "english": "Do you want to watch a movie?"
+        }
+      ],
+      "lesson": "L20",
+      "order": 188,
+      "unit": "Daily Actions",
+      "tip": "想 = want to / think. 想 is softer than 要."
+    },
+    {
+      "id": 252,
+      "hanzi": "要",
+      "pinyin": "yào",
+      "pinyinNumeric": "yao4",
+      "pinyinPlain": "yao",
+      "partOfSpeech": "verb",
+      "english": "to want, to need",
+      "sentences": [
+        {
+          "hanzi": "我要一杯水。",
+          "pinyin": "Wǒ yào yì bēi shuǐ.",
+          "english": "I want a glass of water."
+        },
+        {
+          "hanzi": "你要什么？",
+          "pinyin": "Nǐ yào shénme?",
+          "english": "What do you want?"
+        }
+      ],
+      "lesson": "L20",
+      "order": 189,
+      "unit": "Daily Actions",
+      "tip": "要 = want / need. It is stronger than 想."
+    },
+    {
+      "id": 225,
+      "hanzi": "喜欢",
+      "pinyin": "xǐhuan",
+      "pinyinNumeric": "xi3 huan5",
+      "pinyinPlain": "xihuan",
+      "partOfSpeech": "verb",
+      "english": "to like",
+      "sentences": [
+        {
+          "hanzi": "他喜欢看电影。",
+          "pinyin": "Tā xǐhuan kàn diànyǐng.",
+          "english": "He likes watching movies."
+        },
+        {
+          "hanzi": "你喜欢什么？",
+          "pinyin": "Nǐ xǐhuan shénme?",
+          "english": "What do you like?"
+        }
+      ],
+      "lesson": "L20",
+      "order": 190,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 1,
+      "hanzi": "爱",
+      "pinyin": "ài",
+      "pinyinNumeric": "ai4",
+      "pinyinPlain": "ai",
+      "partOfSpeech": "verb",
+      "english": "to love",
+      "sentences": [
+        {
+          "hanzi": "我爱我的家。",
+          "pinyin": "Wǒ ài wǒ de jiā.",
+          "english": "I love my home."
+        },
+        {
+          "hanzi": "她爱喝茶。",
+          "pinyin": "Tā ài hē chá.",
+          "english": "She loves drinking tea."
+        }
+      ],
+      "lesson": "L20",
+      "order": 191,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 102,
+      "hanzi": "可以",
+      "pinyin": "kěyǐ",
+      "pinyinNumeric": "ke3 yi3",
+      "pinyinPlain": "keyi",
+      "partOfSpeech": "verb / adjective",
+      "english": "can, may; okay",
+      "sentences": [
+        {
+          "hanzi": "我可以坐这里吗？",
+          "pinyin": "Wǒ kěyǐ zuò zhèlǐ ma?",
+          "english": "May I sit here?"
+        },
+        {
+          "hanzi": "你可以说汉语。",
+          "pinyin": "Nǐ kěyǐ shuō Hànyǔ.",
+          "english": "You can speak Chinese."
+        }
+      ],
+      "lesson": "L20",
+      "order": 192,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 82,
+      "hanzi": "会",
+      "pinyin": "huì",
+      "pinyinNumeric": "hui4",
+      "pinyinPlain": "hui",
+      "partOfSpeech": "verb",
+      "english": "can, to be able to",
+      "sentences": [
+        {
+          "hanzi": "我会开车。",
+          "pinyin": "Wǒ huì kāichē.",
+          "english": "I can drive."
+        },
+        {
+          "hanzi": "你会做饭吗？",
+          "pinyin": "Nǐ huì zuòfàn ma?",
+          "english": "Can you cook?"
+        }
+      ],
+      "lesson": "L20",
+      "order": 193,
+      "unit": "Daily Actions",
+      "tip": "会 means can (learned skill): 我会说汉语. 能 means can (ability or permission now)."
+    },
+    {
+      "id": 145,
+      "hanzi": "能",
+      "pinyin": "néng",
+      "pinyinNumeric": "neng2",
+      "pinyinPlain": "neng",
+      "partOfSpeech": "verb",
+      "english": "can, be able to",
+      "sentences": [
+        {
+          "hanzi": "你能来吗？",
+          "pinyin": "Nǐ néng lái ma?",
+          "english": "Can you come?"
+        },
+        {
+          "hanzi": "我不能喝茶。",
+          "pinyin": "Wǒ bù néng hē chá.",
+          "english": "I can't drink tea."
+        }
+      ],
+      "lesson": "L20",
+      "order": 194,
+      "unit": "Daily Actions",
+      "tip": "能 = can (able or allowed at this moment). 会 = can (a learned skill)."
+    },
+    {
+      "id": 96,
+      "hanzi": "觉得",
+      "pinyin": "juéde",
+      "pinyinNumeric": "jue2 de5",
+      "pinyinPlain": "juede",
+      "partOfSpeech": "verb",
+      "english": "to feel, to think",
+      "sentences": [
+        {
+          "hanzi": "我觉得很好。",
+          "pinyin": "Wǒ juéde hěn hǎo.",
+          "english": "I think it is good."
+        },
+        {
+          "hanzi": "我觉得有点儿冷。",
+          "pinyin": "Wǒ juéde yǒudiǎnr lěng.",
+          "english": "I feel a bit cold."
+        }
+      ],
+      "lesson": "L20",
+      "order": 195,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 288,
+      "hanzi": "知道",
+      "pinyin": "zhīdào",
+      "pinyinNumeric": "zhi1 dao4",
+      "pinyinPlain": "zhidao",
+      "partOfSpeech": "verb",
+      "english": "to know",
+      "sentences": [
+        {
+          "hanzi": "我知道。",
+          "pinyin": "Wǒ zhīdào.",
+          "english": "I know."
+        },
+        {
+          "hanzi": "你知道他的名字吗？",
+          "pinyin": "Nǐ zhīdào tā de míngzi ma?",
+          "english": "Do you know his name?"
+        }
+      ],
+      "lesson": "L20",
+      "order": 196,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 278,
+      "hanzi": "找",
+      "pinyin": "zhǎo",
+      "pinyinNumeric": "zhao3",
+      "pinyinPlain": "zhao",
+      "partOfSpeech": "verb",
+      "english": "to look for",
+      "sentences": [
+        {
+          "hanzi": "我在找我的手机。",
+          "pinyin": "Wǒ zài zhǎo wǒ de shǒujī.",
+          "english": "I am looking for my phone."
+        },
+        {
+          "hanzi": "你找谁？",
+          "pinyin": "Nǐ zhǎo shuí?",
+          "english": "Who are you looking for?"
+        }
+      ],
+      "lesson": "L20",
+      "order": 197,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 167,
+      "hanzi": "去",
+      "pinyin": "qù",
+      "pinyinNumeric": "qu4",
+      "pinyinPlain": "qu",
+      "partOfSpeech": "verb",
+      "english": "to go",
+      "sentences": [
+        {
+          "hanzi": "我去学校。",
+          "pinyin": "Wǒ qù xuéxiào.",
+          "english": "I go to school."
+        },
+        {
+          "hanzi": "你想去哪儿？",
+          "pinyin": "Nǐ xiǎng qù nǎr?",
+          "english": "Where do you want to go?"
+        }
+      ],
+      "lesson": "L21",
+      "order": 198,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 106,
+      "hanzi": "来",
+      "pinyin": "lái",
+      "pinyinNumeric": "lai2",
+      "pinyinPlain": "lai",
+      "partOfSpeech": "verb",
+      "english": "to come",
+      "sentences": [
+        {
+          "hanzi": "你来我家吧。",
+          "pinyin": "Nǐ lái wǒ jiā ba.",
+          "english": "Come to my home."
+        },
+        {
+          "hanzi": "他明天来学校。",
+          "pinyin": "Tā míngtiān lái xuéxiào.",
+          "english": "He comes to school tomorrow."
+        }
+      ],
+      "lesson": "L21",
+      "order": 199,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 81,
+      "hanzi": "回",
+      "pinyin": "huí",
+      "pinyinNumeric": "hui2",
+      "pinyinPlain": "hui",
+      "partOfSpeech": "verb / classifier",
+      "english": "to return",
+      "sentences": [
+        {
+          "hanzi": "我六点回家。",
+          "pinyin": "Wǒ liù diǎn huí jiā.",
+          "english": "I go home at six."
+        },
+        {
+          "hanzi": "他回中国了。",
+          "pinyin": "Tā huí Zhōngguó le.",
+          "english": "He went back to China."
+        }
+      ],
+      "lesson": "L21",
+      "order": 200,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 29,
+      "hanzi": "到",
+      "pinyin": "dào",
+      "pinyinNumeric": "dao4",
+      "pinyinPlain": "dao",
+      "partOfSpeech": "verb",
+      "english": "to arrive",
+      "sentences": [
+        {
+          "hanzi": "我八点到学校。",
+          "pinyin": "Wǒ bā diǎn dào xuéxiào.",
+          "english": "I arrive at school at eight."
+        },
+        {
+          "hanzi": "你什么时候到？",
+          "pinyin": "Nǐ shénme shíhou dào?",
+          "english": "When do you arrive?"
+        }
+      ],
+      "lesson": "L21",
+      "order": 201,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 298,
+      "hanzi": "坐",
+      "pinyin": "zuò",
+      "pinyinNumeric": "zuo4",
+      "pinyinPlain": "zuo",
+      "partOfSpeech": "verb",
+      "english": "to sit; to take (transport)",
+      "sentences": [
+        {
+          "hanzi": "请坐这里。",
+          "pinyin": "Qǐng zuò zhèlǐ.",
+          "english": "Please sit here."
+        },
+        {
+          "hanzi": "我坐在椅子上。",
+          "pinyin": "Wǒ zuò zài yǐzi shàng.",
+          "english": "I sit on a chair."
+        }
+      ],
+      "lesson": "L21",
+      "order": 202,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 175,
+      "hanzi": "上",
+      "pinyin": "shàng",
+      "pinyinNumeric": "shang4",
+      "pinyinPlain": "shang",
+      "partOfSpeech": "noun / verb",
+      "english": "up, above; to go up",
+      "sentences": [
+        {
+          "hanzi": "书在桌子上。",
+          "pinyin": "Shū zài zhuōzi shàng.",
+          "english": "The book is on the table."
+        },
+        {
+          "hanzi": "我在车上。",
+          "pinyin": "Wǒ zài chē shàng.",
+          "english": "I am in the car."
+        }
+      ],
+      "lesson": "L21",
+      "order": 203,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 226,
+      "hanzi": "下",
+      "pinyin": "xià",
+      "pinyinNumeric": "xia4",
+      "pinyinPlain": "xia",
+      "partOfSpeech": "noun / verb / classifier",
+      "english": "down, below; to go down",
+      "sentences": [
+        {
+          "hanzi": "书在桌子下。",
+          "pinyin": "Shū zài zhuōzi xià.",
+          "english": "The book is under the table."
+        },
+        {
+          "hanzi": "我下车了。",
+          "pinyin": "Wǒ xià chē le.",
+          "english": "I got off the car."
+        }
+      ],
+      "lesson": "L21",
+      "order": 204,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 98,
+      "hanzi": "开车",
+      "pinyin": "kāichē",
+      "pinyinNumeric": "kai1 che1",
+      "pinyinPlain": "kaiche",
+      "partOfSpeech": "verb",
+      "english": "to drive",
+      "sentences": [
+        {
+          "hanzi": "我爸爸开车去公司。",
+          "pinyin": "Wǒ bàba kāichē qù gōngsī.",
+          "english": "My dad drives to the company."
+        },
+        {
+          "hanzi": "你会开车吗？",
+          "pinyin": "Nǐ huì kāichē ma?",
+          "english": "Can you drive?"
+        }
+      ],
+      "lesson": "L21",
+      "order": 205,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 97,
+      "hanzi": "开",
+      "pinyin": "kāi",
+      "pinyinNumeric": "kai1",
+      "pinyinPlain": "kai",
+      "partOfSpeech": "verb",
+      "english": "to open",
+      "sentences": [
+        {
+          "hanzi": "商店几点开？",
+          "pinyin": "Shāngdiàn jǐ diǎn kāi?",
+          "english": "What time does the store open?"
+        },
+        {
+          "hanzi": "请开电视。",
+          "pinyin": "Qǐng kāi diànshì.",
+          "english": "Please turn on the TV."
+        }
+      ],
+      "lesson": "L21",
+      "order": 206,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 161,
+      "hanzi": "起床",
+      "pinyin": "qǐchuáng",
+      "pinyinNumeric": "qi3 chuang2",
+      "pinyinPlain": "qichuang",
+      "partOfSpeech": "verb",
+      "english": "to get up",
+      "sentences": [
+        {
+          "hanzi": "你几点起床？",
+          "pinyin": "Nǐ jǐ diǎn qǐchuáng?",
+          "english": "What time do you get up?"
+        },
+        {
+          "hanzi": "他起床了吗？",
+          "pinyin": "Tā qǐchuáng le ma?",
+          "english": "Has he gotten up?"
+        }
+      ],
+      "lesson": "L21",
+      "order": 207,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 99,
+      "hanzi": "看",
+      "pinyin": "kàn",
+      "pinyinNumeric": "kan4",
+      "pinyinPlain": "kan",
+      "partOfSpeech": "verb",
+      "english": "to see, to look",
+      "sentences": [
+        {
+          "hanzi": "我在看书。",
+          "pinyin": "Wǒ zài kàn shū.",
+          "english": "I am reading a book."
+        },
+        {
+          "hanzi": "你看，那是我的家。",
+          "pinyin": "Nǐ kàn, nà shì wǒ de jiā.",
+          "english": "Look, that is my home."
+        }
+      ],
+      "lesson": "L22",
+      "order": 208,
+      "unit": "Daily Actions",
+      "tip": "看 is a general word for look, watch and read: 看书, 看电视, 看电影."
+    },
+    {
+      "id": 101,
+      "hanzi": "看见",
+      "pinyin": "kànjiàn",
+      "pinyinNumeric": "kan4 jian4",
+      "pinyinPlain": "kanjian",
+      "partOfSpeech": "verb",
+      "english": "to see",
+      "sentences": [
+        {
+          "hanzi": "我看见他了。",
+          "pinyin": "Wǒ kànjiàn tā le.",
+          "english": "I saw him."
+        },
+        {
+          "hanzi": "你看见我的手机了吗？",
+          "pinyin": "Nǐ kànjiàn wǒ de shǒujī le ma?",
+          "english": "Did you see my phone?"
+        }
+      ],
+      "lesson": "L22",
+      "order": 209,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 88,
+      "hanzi": "见",
+      "pinyin": "jiàn",
+      "pinyinNumeric": "jian4",
+      "pinyinPlain": "jian",
+      "partOfSpeech": "verb",
+      "english": "to see",
+      "sentences": [
+        {
+          "hanzi": "明天见！",
+          "pinyin": "Míngtiān jiàn!",
+          "english": "See you tomorrow!"
+        },
+        {
+          "hanzi": "很高兴见到你。",
+          "pinyin": "Hěn gāoxìng jiàn dào nǐ.",
+          "english": "Nice to see you."
+        }
+      ],
+      "lesson": "L22",
+      "order": 210,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 209,
+      "hanzi": "听",
+      "pinyin": "tīng",
+      "pinyinNumeric": "ting1",
+      "pinyinPlain": "ting",
+      "partOfSpeech": "verb",
+      "english": "to listen",
+      "sentences": [
+        {
+          "hanzi": "我喜欢听歌。",
+          "pinyin": "Wǒ xǐhuan tīng gē.",
+          "english": "I like listening to songs."
+        },
+        {
+          "hanzi": "请听我说。",
+          "pinyin": "Qǐng tīng wǒ shuō.",
+          "english": "Please listen to me."
+        }
+      ],
+      "lesson": "L22",
+      "order": 211,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 210,
+      "hanzi": "听见",
+      "pinyin": "tīngjiàn",
+      "pinyinNumeric": "ting1 jian4",
+      "pinyinPlain": "tingjian",
+      "partOfSpeech": "verb",
+      "english": "to hear",
+      "sentences": [
+        {
+          "hanzi": "我听见他说话了。",
+          "pinyin": "Wǒ tīngjiàn tā shuōhuà le.",
+          "english": "I heard him talking."
+        },
+        {
+          "hanzi": "你听见了吗？",
+          "pinyin": "Nǐ tīngjiàn le ma?",
+          "english": "Did you hear?"
+        }
+      ],
+      "lesson": "L22",
+      "order": 212,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 196,
+      "hanzi": "说",
+      "pinyin": "shuō",
+      "pinyinNumeric": "shuo1",
+      "pinyinPlain": "shuo",
+      "partOfSpeech": "verb",
+      "english": "to speak, to say",
+      "sentences": [
+        {
+          "hanzi": "你说什么？",
+          "pinyin": "Nǐ shuō shénme?",
+          "english": "What did you say?"
+        },
+        {
+          "hanzi": "请说汉语。",
+          "pinyin": "Qǐng shuō Hànyǔ.",
+          "english": "Please speak Chinese."
+        }
+      ],
+      "lesson": "L22",
+      "order": 213,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 197,
+      "hanzi": "说话",
+      "pinyin": "shuōhuà",
+      "pinyinNumeric": "shuo1 hua4",
+      "pinyinPlain": "shuohua",
+      "partOfSpeech": "verb",
+      "english": "to talk",
+      "sentences": [
+        {
+          "hanzi": "他在说话。",
+          "pinyin": "Tā zài shuōhuà.",
+          "english": "He is talking."
+        },
+        {
+          "hanzi": "孩子们在说话。",
+          "pinyin": "Háizi men zài shuōhuà.",
+          "english": "The children are talking."
+        }
+      ],
+      "lesson": "L22",
+      "order": 214,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 219,
+      "hanzi": "问",
+      "pinyin": "wèn",
+      "pinyinNumeric": "wen4",
+      "pinyinPlain": "wen",
+      "partOfSpeech": "verb",
+      "english": "to ask",
+      "sentences": [
+        {
+          "hanzi": "我想问你一个问题。",
+          "pinyin": "Wǒ xiǎng wèn nǐ yí gè wèntí.",
+          "english": "I want to ask you a question."
+        },
+        {
+          "hanzi": "你问老师吧。",
+          "pinyin": "Nǐ wèn lǎoshī ba.",
+          "english": "Ask the teacher."
+        }
+      ],
+      "lesson": "L22",
+      "order": 215,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 240,
+      "hanzi": "写",
+      "pinyin": "xiě",
+      "pinyinNumeric": "xie3",
+      "pinyinPlain": "xie",
+      "partOfSpeech": "verb",
+      "english": "to write",
+      "sentences": [
+        {
+          "hanzi": "请写你的名字。",
+          "pinyin": "Qǐng xiě nǐ de míngzi.",
+          "english": "Please write your name."
+        },
+        {
+          "hanzi": "他在写汉字。",
+          "pinyin": "Tā zài xiě Hànzì.",
+          "english": "He is writing characters."
+        }
+      ],
+      "lesson": "L22",
+      "order": 216,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 42,
+      "hanzi": "读",
+      "pinyin": "dú",
+      "pinyinNumeric": "du2",
+      "pinyinPlain": "du",
+      "partOfSpeech": "verb",
+      "english": "to read",
+      "sentences": [
+        {
+          "hanzi": "我读汉语书。",
+          "pinyin": "Wǒ dú Hànyǔ shū.",
+          "english": "I read a Chinese book."
+        },
+        {
+          "hanzi": "请你读一下。",
+          "pinyin": "Qǐng nǐ dú yíxià.",
+          "english": "Please read it."
+        }
+      ],
+      "lesson": "L22",
+      "order": 217,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 194,
+      "hanzi": "睡",
+      "pinyin": "shuì",
+      "pinyinNumeric": "shui4",
+      "pinyinPlain": "shui",
+      "partOfSpeech": "verb",
+      "english": "to sleep",
+      "sentences": [
+        {
+          "hanzi": "我想睡。",
+          "pinyin": "Wǒ xiǎng shuì.",
+          "english": "I want to sleep."
+        },
+        {
+          "hanzi": "他睡了八个小时。",
+          "pinyin": "Tā shuì le bā gè xiǎoshí.",
+          "english": "He slept for eight hours."
+        }
+      ],
+      "lesson": "L23",
+      "order": 218,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 195,
+      "hanzi": "睡觉",
+      "pinyin": "shuìjiào",
+      "pinyinNumeric": "shui4 jiao4",
+      "pinyinPlain": "shuijiao",
+      "partOfSpeech": "verb",
+      "english": "to sleep",
+      "sentences": [
+        {
+          "hanzi": "我晚上十点睡觉。",
+          "pinyin": "Wǒ wǎnshang shí diǎn shuìjiào.",
+          "english": "I go to bed at ten at night."
+        },
+        {
+          "hanzi": "孩子在房间里睡觉。",
+          "pinyin": "Háizi zài fángjiān lǐ shuìjiào.",
+          "english": "The child is sleeping in the room."
+        }
+      ],
+      "lesson": "L23",
+      "order": 219,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 246,
+      "hanzi": "休息",
+      "pinyin": "xiūxi",
+      "pinyinNumeric": "xiu1 xi5",
+      "pinyinPlain": "xiuxi",
+      "partOfSpeech": "verb",
+      "english": "to rest",
+      "sentences": [
+        {
+          "hanzi": "我想休息一下。",
+          "pinyin": "Wǒ xiǎng xiūxi yíxià.",
+          "english": "I want to rest a bit."
+        },
+        {
+          "hanzi": "你今天休息吗？",
+          "pinyin": "Nǐ jīntiān xiūxi ma?",
+          "english": "Do you have a day off today?"
+        }
+      ],
+      "lesson": "L23",
+      "order": 220,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 214,
+      "hanzi": "玩",
+      "pinyin": "wán",
+      "pinyinNumeric": "wan2",
+      "pinyinPlain": "wan",
+      "partOfSpeech": "verb",
+      "english": "to play",
+      "sentences": [
+        {
+          "hanzi": "孩子们在玩。",
+          "pinyin": "Háizi men zài wán.",
+          "english": "The children are playing."
+        },
+        {
+          "hanzi": "明天我们去玩吧。",
+          "pinyin": "Míngtiān wǒmen qù wán ba.",
+          "english": "Let's go have fun tomorrow."
+        }
+      ],
+      "lesson": "L23",
+      "order": 221,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 18,
+      "hanzi": "唱",
+      "pinyin": "chàng",
+      "pinyinNumeric": "chang4",
+      "pinyinPlain": "chang",
+      "partOfSpeech": "verb",
+      "english": "to sing",
+      "sentences": [
+        {
+          "hanzi": "你会唱歌吗？",
+          "pinyin": "Nǐ huì chàng gē ma?",
+          "english": "Can you sing?"
+        },
+        {
+          "hanzi": "我喜欢唱歌。",
+          "pinyin": "Wǒ xǐhuan chàng gē.",
+          "english": "I like singing."
+        }
+      ],
+      "lesson": "L23",
+      "order": 222,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 58,
+      "hanzi": "歌",
+      "pinyin": "gē",
+      "pinyinNumeric": "ge1",
+      "pinyinPlain": "ge",
+      "partOfSpeech": "noun",
+      "english": "song",
+      "sentences": [
+        {
+          "hanzi": "这个歌你会唱吗？",
+          "pinyin": "Zhège gē nǐ huì chàng ma?",
+          "english": "Can you sing this song?"
+        },
+        {
+          "hanzi": "她有很多歌。",
+          "pinyin": "Tā yǒu hěn duō gē.",
+          "english": "She has many songs."
+        }
+      ],
+      "lesson": "L23",
+      "order": 223,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 23,
+      "hanzi": "穿",
+      "pinyin": "chuān",
+      "pinyinNumeric": "chuan1",
+      "pinyinPlain": "chuan",
+      "partOfSpeech": "verb",
+      "english": "to wear",
+      "sentences": [
+        {
+          "hanzi": "我穿新衣服。",
+          "pinyin": "Wǒ chuān xīn yīfu.",
+          "english": "I wear new clothes."
+        },
+        {
+          "hanzi": "今天很冷，你多穿衣服。",
+          "pinyin": "Jīntiān hěn lěng, nǐ duō chuān yīfu.",
+          "english": "It is cold today, wear more clothes."
+        }
+      ],
+      "lesson": "L23",
+      "order": 224,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 255,
+      "hanzi": "衣服",
+      "pinyin": "yīfu",
+      "pinyinNumeric": "yi1 fu5",
+      "pinyinPlain": "yifu",
+      "partOfSpeech": "noun",
+      "english": "clothes",
+      "sentences": [
+        {
+          "hanzi": "衣服在房间里。",
+          "pinyin": "Yīfu zài fángjiān lǐ.",
+          "english": "The clothes are in the room."
+        },
+        {
+          "hanzi": "这些衣服很便宜。",
+          "pinyin": "Zhèxiē yīfu hěn piányi.",
+          "english": "These clothes are cheap."
+        }
+      ],
+      "lesson": "L23",
+      "order": 225,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 299,
+      "hanzi": "做",
+      "pinyin": "zuò",
+      "pinyinNumeric": "zuo4",
+      "pinyinPlain": "zuo",
+      "partOfSpeech": "verb",
+      "english": "to do, to make",
+      "sentences": [
+        {
+          "hanzi": "你做什么？",
+          "pinyin": "Nǐ zuò shénme?",
+          "english": "What are you doing?"
+        },
+        {
+          "hanzi": "他做了很多事。",
+          "pinyin": "Tā zuò le hěn duō shì.",
+          "english": "He did many things."
+        }
+      ],
+      "lesson": "L24",
+      "order": 226,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 300,
+      "hanzi": "做饭",
+      "pinyin": "zuòfàn",
+      "pinyinNumeric": "zuo4 fan4",
+      "pinyinPlain": "zuofan",
+      "partOfSpeech": "verb",
+      "english": "to cook",
+      "sentences": [
+        {
+          "hanzi": "妈妈在家做饭。",
+          "pinyin": "Māma zài jiā zuòfàn.",
+          "english": "Mom cooks at home."
+        },
+        {
+          "hanzi": "你喜欢做饭吗？",
+          "pinyin": "Nǐ xǐhuan zuòfàn ma?",
+          "english": "Do you like cooking?"
+        }
+      ],
+      "lesson": "L24",
+      "order": 227,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 294,
+      "hanzi": "住",
+      "pinyin": "zhù",
+      "pinyinNumeric": "zhu4",
+      "pinyinPlain": "zhu",
+      "partOfSpeech": "verb",
+      "english": "to live, to reside",
+      "sentences": [
+        {
+          "hanzi": "我住在中国。",
+          "pinyin": "Wǒ zhù zài Zhōngguó.",
+          "english": "I live in China."
+        },
+        {
+          "hanzi": "你住哪儿？",
+          "pinyin": "Nǐ zhù nǎr?",
+          "english": "Where do you live?"
+        }
+      ],
+      "lesson": "L24",
+      "order": 228,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 259,
+      "hanzi": "一下",
+      "pinyin": "yíxià",
+      "pinyinNumeric": "yi2 xia4",
+      "pinyinPlain": "yixia",
+      "partOfSpeech": "number-classifier / adverb",
+      "english": "once, a little; in a short while",
+      "sentences": [
+        {
+          "hanzi": "请看一下。",
+          "pinyin": "Qǐng kàn yíxià.",
+          "english": "Please take a look."
+        },
+        {
+          "hanzi": "你来一下。",
+          "pinyin": "Nǐ lái yíxià.",
+          "english": "Come here for a moment."
+        }
+      ],
+      "lesson": "L24",
+      "order": 229,
+      "unit": "Daily Actions",
+      "tip": "一下 after a verb makes it softer, 'a little bit': 请看一下."
+    },
+    {
+      "id": 116,
+      "hanzi": "买",
+      "pinyin": "mǎi",
+      "pinyinNumeric": "mai3",
+      "pinyinPlain": "mai",
+      "partOfSpeech": "verb",
+      "english": "to buy",
+      "sentences": [
+        {
+          "hanzi": "我想买一个手机。",
+          "pinyin": "Wǒ xiǎng mǎi yí gè shǒujī.",
+          "english": "I want to buy a phone."
+        },
+        {
+          "hanzi": "他在商店买衣服。",
+          "pinyin": "Tā zài shāngdiàn mǎi yīfu.",
+          "english": "He buys clothes at the store."
+        }
+      ],
+      "lesson": "L24",
+      "order": 230,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 117,
+      "hanzi": "卖",
+      "pinyin": "mài",
+      "pinyinNumeric": "mai4",
+      "pinyinPlain": "mai",
+      "partOfSpeech": "verb",
+      "english": "to sell",
+      "sentences": [
+        {
+          "hanzi": "这个店卖水果。",
+          "pinyin": "Zhège diàn mài shuǐguǒ.",
+          "english": "This shop sells fruit."
+        },
+        {
+          "hanzi": "他们卖电脑。",
+          "pinyin": "Tāmen mài diànnǎo.",
+          "english": "They sell computers."
+        }
+      ],
+      "lesson": "L24",
+      "order": 231,
+      "unit": "Daily Actions"
+    },
+    {
+      "id": 35,
+      "hanzi": "电话",
+      "pinyin": "diànhuà",
+      "pinyinNumeric": "dian4 hua4",
+      "pinyinPlain": "dianhua",
+      "partOfSpeech": "noun",
+      "english": "telephone, phone call",
+      "sentences": [
+        {
+          "hanzi": "这是我的电话。",
+          "pinyin": "Zhè shì wǒ de diànhuà.",
+          "english": "This is my phone."
+        },
+        {
+          "hanzi": "他的电话在桌子上。",
+          "pinyin": "Tā de diànhuà zài zhuōzi shàng.",
+          "english": "His phone is on the table."
+        }
+      ],
+      "lesson": "L25",
+      "order": 232,
+      "unit": "Tech & Fun"
+    },
+    {
+      "id": 24,
+      "hanzi": "打电话",
+      "pinyin": "dǎ diànhuà",
+      "pinyinNumeric": "da3 dian4 hua4",
+      "pinyinPlain": "dadianhua",
+      "partOfSpeech": "phrase",
+      "english": "to make a phone call",
+      "sentences": [
+        {
+          "hanzi": "我给妈妈打电话。",
+          "pinyin": "Wǒ gěi māma dǎ diànhuà.",
+          "english": "I call my mom."
+        },
+        {
+          "hanzi": "他在打电话。",
+          "pinyin": "Tā zài dǎ diànhuà.",
+          "english": "He is making a phone call."
+        }
+      ],
+      "lesson": "L25",
+      "order": 233,
+      "unit": "Tech & Fun"
+    },
+    {
+      "id": 189,
+      "hanzi": "手机",
+      "pinyin": "shǒujī",
+      "pinyinNumeric": "shou3 ji1",
+      "pinyinPlain": "shouji",
+      "partOfSpeech": "noun",
+      "english": "cell phone",
+      "sentences": [
+        {
+          "hanzi": "我的手机在桌子上。",
+          "pinyin": "Wǒ de shǒujī zài zhuōzi shàng.",
+          "english": "My phone is on the table."
+        },
+        {
+          "hanzi": "你有手机吗？",
+          "pinyin": "Nǐ yǒu shǒujī ma?",
+          "english": "Do you have a mobile phone?"
+        }
+      ],
+      "lesson": "L25",
+      "order": 234,
+      "unit": "Tech & Fun"
+    },
+    {
+      "id": 36,
+      "hanzi": "电脑",
+      "pinyin": "diànnǎo",
+      "pinyinNumeric": "dian4 nao3",
+      "pinyinPlain": "diannao",
+      "partOfSpeech": "noun",
+      "english": "computer",
+      "sentences": [
+        {
+          "hanzi": "我有一个新电脑。",
+          "pinyin": "Wǒ yǒu yí gè xīn diànnǎo.",
+          "english": "I have a new computer."
+        },
+        {
+          "hanzi": "他在看电脑。",
+          "pinyin": "Tā zài kàn diànnǎo.",
+          "english": "He is looking at the computer."
+        }
+      ],
+      "lesson": "L25",
+      "order": 235,
+      "unit": "Tech & Fun"
+    },
+    {
+      "id": 37,
+      "hanzi": "电视",
+      "pinyin": "diànshì",
+      "pinyinNumeric": "dian4 shi4",
+      "pinyinPlain": "dianshi",
+      "partOfSpeech": "noun",
+      "english": "television",
+      "sentences": [
+        {
+          "hanzi": "我在看电视。",
+          "pinyin": "Wǒ zài kàn diànshì.",
+          "english": "I am watching TV."
+        },
+        {
+          "hanzi": "电视很大。",
+          "pinyin": "Diànshì hěn dà.",
+          "english": "The TV is big."
+        }
+      ],
+      "lesson": "L25",
+      "order": 236,
+      "unit": "Tech & Fun"
+    },
+    {
+      "id": 38,
+      "hanzi": "电影",
+      "pinyin": "diànyǐng",
+      "pinyinNumeric": "dian4 ying3",
+      "pinyinPlain": "dianying",
+      "partOfSpeech": "noun",
+      "english": "movie, film",
+      "sentences": [
+        {
+          "hanzi": "我们去看电影吧。",
+          "pinyin": "Wǒmen qù kàn diànyǐng ba.",
+          "english": "Let's go watch a movie."
+        },
+        {
+          "hanzi": "这个电影很好看。",
+          "pinyin": "Zhège diànyǐng hěn hǎokàn.",
+          "english": "This movie is good."
+        }
+      ],
+      "lesson": "L25",
+      "order": 237,
+      "unit": "Tech & Fun"
+    },
+    {
+      "id": 39,
+      "hanzi": "电影院",
+      "pinyin": "diànyǐngyuàn",
+      "pinyinNumeric": "dian4 ying3 yuan4",
+      "pinyinPlain": "dianyingyuan",
+      "partOfSpeech": "noun",
+      "english": "cinema",
+      "sentences": [
+        {
+          "hanzi": "电影院很大。",
+          "pinyin": "Diànyǐngyuàn hěn dà.",
+          "english": "The cinema is big."
+        },
+        {
+          "hanzi": "我在电影院看电影。",
+          "pinyin": "Wǒ zài diànyǐngyuàn kàn diànyǐng.",
+          "english": "I watch movies at the cinema."
+        }
+      ],
+      "lesson": "L25",
+      "order": 238,
+      "unit": "Tech & Fun"
+    },
+    {
+      "id": 61,
+      "hanzi": "给",
+      "pinyin": "gěi",
+      "pinyinNumeric": "gei3",
+      "pinyinPlain": "gei",
+      "partOfSpeech": "verb / preposition",
+      "english": "to give; to, for",
+      "sentences": [
+        {
+          "hanzi": "我给你一本书。",
+          "pinyin": "Wǒ gěi nǐ yì běn shū.",
+          "english": "I give you a book."
+        },
+        {
+          "hanzi": "他给妈妈打电话。",
+          "pinyin": "Tā gěi māma dǎ diànhuà.",
+          "english": "He calls his mom."
+        }
+      ],
+      "lesson": "L25",
+      "order": 239,
+      "unit": "Tech & Fun"
+    },
+    {
+      "id": 74,
+      "hanzi": "好听",
+      "pinyin": "hǎotīng",
+      "pinyinNumeric": "hao3 ting1",
+      "pinyinPlain": "haoting",
+      "partOfSpeech": "adjective",
+      "english": "pleasant to listen to",
+      "sentences": [
+        {
+          "hanzi": "这个歌很好听。",
+          "pinyin": "Zhège gē hěn hǎotīng.",
+          "english": "This song sounds nice."
+        },
+        {
+          "hanzi": "她说话很好听。",
+          "pinyin": "Tā shuōhuà hěn hǎotīng.",
+          "english": "She speaks pleasantly."
+        }
+      ],
+      "lesson": "L25",
+      "order": 240,
+      "unit": "Tech & Fun"
+    },
+    {
+      "id": 73,
+      "hanzi": "好看",
+      "pinyin": "hǎokàn",
+      "pinyinNumeric": "hao3 kan4",
+      "pinyinPlain": "haokan",
+      "partOfSpeech": "adjective",
+      "english": "good-looking",
+      "sentences": [
+        {
+          "hanzi": "她很好看。",
+          "pinyin": "Tā hěn hǎokàn.",
+          "english": "She is good-looking."
+        },
+        {
+          "hanzi": "这件衣服很好看。",
+          "pinyin": "Zhè jiàn yīfu hěn hǎokàn.",
+          "english": "This piece of clothing looks nice."
+        }
+      ],
+      "lesson": "L25",
+      "order": 241,
+      "unit": "Tech & Fun"
+    },
+    {
+      "id": 250,
+      "hanzi": "学校",
+      "pinyin": "xuéxiào",
+      "pinyinNumeric": "xue2 xiao4",
+      "pinyinPlain": "xuexiao",
+      "partOfSpeech": "noun",
+      "english": "school",
+      "sentences": [
+        {
+          "hanzi": "我的学校很大。",
+          "pinyin": "Wǒ de xuéxiào hěn dà.",
+          "english": "My school is big."
+        },
+        {
+          "hanzi": "学校在哪儿？",
+          "pinyin": "Xuéxiào zài nǎr?",
+          "english": "Where is the school?"
+        }
+      ],
+      "lesson": "L26",
+      "order": 242,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 19,
+      "hanzi": "超市",
+      "pinyin": "chāoshì",
+      "pinyinNumeric": "chao1 shi4",
+      "pinyinPlain": "chaoshi",
+      "partOfSpeech": "noun",
+      "english": "supermarket",
+      "sentences": [
+        {
+          "hanzi": "我在超市买水果。",
+          "pinyin": "Wǒ zài chāoshì mǎi shuǐguǒ.",
+          "english": "I buy fruit at the supermarket."
+        },
+        {
+          "hanzi": "超市里有很多东西。",
+          "pinyin": "Chāoshì lǐ yǒu hěn duō dōngxi.",
+          "english": "There are many things in the supermarket."
+        }
+      ],
+      "lesson": "L26",
+      "order": 243,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 34,
+      "hanzi": "店",
+      "pinyin": "diàn",
+      "pinyinNumeric": "dian4",
+      "pinyinPlain": "dian",
+      "partOfSpeech": "noun",
+      "english": "shop, store",
+      "sentences": [
+        {
+          "hanzi": "这个店很大。",
+          "pinyin": "Zhège diàn hěn dà.",
+          "english": "This shop is big."
+        },
+        {
+          "hanzi": "我去那个店买东西。",
+          "pinyin": "Wǒ qù nàge diàn mǎi dōngxi.",
+          "english": "I go to that shop to buy things."
+        }
+      ],
+      "lesson": "L26",
+      "order": 244,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 174,
+      "hanzi": "商店",
+      "pinyin": "shāngdiàn",
+      "pinyinNumeric": "shang1 dian4",
+      "pinyinPlain": "shangdian",
+      "partOfSpeech": "noun",
+      "english": "store, shop",
+      "sentences": [
+        {
+          "hanzi": "这个商店很大。",
+          "pinyin": "Zhège shāngdiàn hěn dà.",
+          "english": "This store is big."
+        },
+        {
+          "hanzi": "商店里的东西很多。",
+          "pinyin": "Shāngdiàn lǐ de dōngxi hěn duō.",
+          "english": "There are many things in the store."
+        }
+      ],
+      "lesson": "L26",
+      "order": 245,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 51,
+      "hanzi": "饭店",
+      "pinyin": "fàndiàn",
+      "pinyinNumeric": "fan4 dian4",
+      "pinyinPlain": "fandian",
+      "partOfSpeech": "noun",
+      "english": "restaurant",
+      "sentences": [
+        {
+          "hanzi": "这个饭店很大。",
+          "pinyin": "Zhège fàndiàn hěn dà.",
+          "english": "This restaurant is big."
+        },
+        {
+          "hanzi": "我们在饭店吃饭。",
+          "pinyin": "Wǒmen zài fàndiàn chī fàn.",
+          "english": "We eat at the restaurant."
+        }
+      ],
+      "lesson": "L26",
+      "order": 246,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 52,
+      "hanzi": "房间",
+      "pinyin": "fángjiān",
+      "pinyinNumeric": "fang2 jian1",
+      "pinyinPlain": "fangjian",
+      "partOfSpeech": "noun",
+      "english": "room",
+      "sentences": [
+        {
+          "hanzi": "这个房间很大。",
+          "pinyin": "Zhège fángjiān hěn dà.",
+          "english": "This room is big."
+        },
+        {
+          "hanzi": "他在房间里。",
+          "pinyin": "Tā zài fángjiān lǐ.",
+          "english": "He is in the room."
+        }
+      ],
+      "lesson": "L26",
+      "order": 247,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 257,
+      "hanzi": "医院",
+      "pinyin": "yīyuàn",
+      "pinyinNumeric": "yi1 yuan4",
+      "pinyinPlain": "yiyuan",
+      "partOfSpeech": "noun",
+      "english": "hospital",
+      "sentences": [
+        {
+          "hanzi": "他在医院工作。",
+          "pinyin": "Tā zài yīyuàn gōngzuò.",
+          "english": "He works at the hospital."
+        },
+        {
+          "hanzi": "医院很大。",
+          "pinyin": "Yīyuàn hěn dà.",
+          "english": "The hospital is big."
+        }
+      ],
+      "lesson": "L26",
+      "order": 248,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 191,
+      "hanzi": "书店",
+      "pinyin": "shūdiàn",
+      "pinyinNumeric": "shu1 dian4",
+      "pinyinPlain": "shudian",
+      "partOfSpeech": "noun",
+      "english": "bookstore",
+      "sentences": [
+        {
+          "hanzi": "我去书店买书。",
+          "pinyin": "Wǒ qù shūdiàn mǎi shū.",
+          "english": "I go to the bookstore to buy books."
+        },
+        {
+          "hanzi": "书店在学校前边。",
+          "pinyin": "Shūdiàn zài xuéxiào qián biān.",
+          "english": "The bookstore is in front of the school."
+        }
+      ],
+      "lesson": "L26",
+      "order": 249,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 295,
+      "hanzi": "桌子",
+      "pinyin": "zhuōzi",
+      "pinyinNumeric": "zhuo1 zi5",
+      "pinyinPlain": "zhuozi",
+      "partOfSpeech": "noun",
+      "english": "table, desk",
+      "sentences": [
+        {
+          "hanzi": "桌子很大。",
+          "pinyin": "Zhuōzi hěn dà.",
+          "english": "The table is big."
+        },
+        {
+          "hanzi": "桌子在房间里。",
+          "pinyin": "Zhuōzi zài fángjiān lǐ.",
+          "english": "The table is in the room."
+        }
+      ],
+      "lesson": "L26",
+      "order": 250,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 260,
+      "hanzi": "椅子",
+      "pinyin": "yǐzi",
+      "pinyinNumeric": "yi3 zi5",
+      "pinyinPlain": "yizi",
+      "partOfSpeech": "noun",
+      "english": "chair",
+      "sentences": [
+        {
+          "hanzi": "椅子在桌子下。",
+          "pinyin": "Yǐzi zài zhuōzi xià.",
+          "english": "The chair is under the table."
+        },
+        {
+          "hanzi": "这个椅子很大。",
+          "pinyin": "Zhège yǐzi hěn dà.",
+          "english": "This chair is big."
+        }
+      ],
+      "lesson": "L26",
+      "order": 251,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 110,
+      "hanzi": "里",
+      "pinyin": "lǐ",
+      "pinyinNumeric": "li3",
+      "pinyinPlain": "li",
+      "partOfSpeech": "noun",
+      "english": "inside, in",
+      "sentences": [
+        {
+          "hanzi": "水在杯子里。",
+          "pinyin": "Shuǐ zài bēizi lǐ.",
+          "english": "The water is in the cup."
+        },
+        {
+          "hanzi": "书在房间里。",
+          "pinyin": "Shū zài fángjiān lǐ.",
+          "english": "The book is in the room."
+        }
+      ],
+      "lesson": "L27",
+      "order": 252,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 212,
+      "hanzi": "外",
+      "pinyin": "wài",
+      "pinyinNumeric": "wai4",
+      "pinyinPlain": "wai",
+      "partOfSpeech": "noun",
+      "english": "outside, exterior",
+      "sentences": [
+        {
+          "hanzi": "超市在学校外。",
+          "pinyin": "Chāoshì zài xuéxiào wài.",
+          "english": "The supermarket is outside the school."
+        },
+        {
+          "hanzi": "房间外有一个人。",
+          "pinyin": "Fángjiān wài yǒu yí gè rén.",
+          "english": "There is a person outside the room."
+        }
+      ],
+      "lesson": "L27",
+      "order": 253,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 213,
+      "hanzi": "外边",
+      "pinyin": "wàibian",
+      "pinyinNumeric": "wai4 bian5",
+      "pinyinPlain": "waibian",
+      "partOfSpeech": "noun",
+      "english": "outside",
+      "sentences": [
+        {
+          "hanzi": "外边很冷。",
+          "pinyin": "Wàibian hěn lěng.",
+          "english": "It is cold outside."
+        },
+        {
+          "hanzi": "他在外边打电话。",
+          "pinyin": "Tā zài wàibian dǎ diànhuà.",
+          "english": "He is making a call outside."
+        }
+      ],
+      "lesson": "L27",
+      "order": 254,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 11,
+      "hanzi": "边",
+      "pinyin": "biān",
+      "pinyinNumeric": "bian1",
+      "pinyinPlain": "bian",
+      "partOfSpeech": "noun / suffix",
+      "english": "side; suffix indicating direction",
+      "sentences": [
+        {
+          "hanzi": "我的书在这边。",
+          "pinyin": "Wǒ de shū zài zhèbiān.",
+          "english": "My book is over here."
+        },
+        {
+          "hanzi": "你坐那边。",
+          "pinyin": "Nǐ zuò nàbiān.",
+          "english": "You sit over there."
+        }
+      ],
+      "lesson": "L27",
+      "order": 255,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 40,
+      "hanzi": "东西",
+      "pinyin": "dōngxi",
+      "pinyinNumeric": "dong1 xi5",
+      "pinyinPlain": "dongxi",
+      "partOfSpeech": "noun",
+      "english": "thing, object",
+      "sentences": [
+        {
+          "hanzi": "我想买东西。",
+          "pinyin": "Wǒ xiǎng mǎi dōngxi.",
+          "english": "I want to buy things."
+        },
+        {
+          "hanzi": "这是什么东西？",
+          "pinyin": "Zhè shì shénme dōngxi?",
+          "english": "What is this thing?"
+        }
+      ],
+      "lesson": "L27",
+      "order": 256,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 190,
+      "hanzi": "书",
+      "pinyin": "shū",
+      "pinyinNumeric": "shu1",
+      "pinyinPlain": "shu",
+      "partOfSpeech": "noun",
+      "english": "book",
+      "sentences": [
+        {
+          "hanzi": "我喜欢看书。",
+          "pinyin": "Wǒ xǐhuan kàn shū.",
+          "english": "I like reading books."
+        },
+        {
+          "hanzi": "他有很多书。",
+          "pinyin": "Tā yǒu hěn duō shū.",
+          "english": "He has many books."
+        }
+      ],
+      "lesson": "L27",
+      "order": 257,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 20,
+      "hanzi": "车",
+      "pinyin": "chē",
+      "pinyinNumeric": "che1",
+      "pinyinPlain": "che",
+      "partOfSpeech": "noun",
+      "english": "vehicle, car",
+      "sentences": [
+        {
+          "hanzi": "他开车去学校。",
+          "pinyin": "Tā kāichē qù xuéxiào.",
+          "english": "He drives to school."
+        },
+        {
+          "hanzi": "这个车很贵。",
+          "pinyin": "Zhège chē hěn guì.",
+          "english": "This car is expensive."
+        }
+      ],
+      "lesson": "L27",
+      "order": 258,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 22,
+      "hanzi": "出租车",
+      "pinyin": "chūzūchē",
+      "pinyinNumeric": "chu1 zu1 che1",
+      "pinyinPlain": "chuzuche",
+      "partOfSpeech": "noun",
+      "english": "taxi",
+      "sentences": [
+        {
+          "hanzi": "我坐出租车去学校。",
+          "pinyin": "Wǒ zuò chūzūchē qù xuéxiào.",
+          "english": "I take a taxi to school."
+        },
+        {
+          "hanzi": "出租车很贵。",
+          "pinyin": "Chūzūchē hěn guì.",
+          "english": "Taxis are expensive."
+        }
+      ],
+      "lesson": "L27",
+      "order": 259,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 83,
+      "hanzi": "火车",
+      "pinyin": "huǒchē",
+      "pinyinNumeric": "huo3 che1",
+      "pinyinPlain": "huoche",
+      "partOfSpeech": "noun",
+      "english": "train",
+      "sentences": [
+        {
+          "hanzi": "他坐火车回家。",
+          "pinyin": "Tā zuò huǒchē huí jiā.",
+          "english": "He takes the train home."
+        },
+        {
+          "hanzi": "火车几点到？",
+          "pinyin": "Huǒchē jǐ diǎn dào?",
+          "english": "What time does the train arrive?"
+        }
+      ],
+      "lesson": "L27",
+      "order": 260,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 54,
+      "hanzi": "飞机",
+      "pinyin": "fēijī",
+      "pinyinNumeric": "fei1 ji1",
+      "pinyinPlain": "feiji",
+      "partOfSpeech": "noun",
+      "english": "airplane",
+      "sentences": [
+        {
+          "hanzi": "我坐飞机去中国。",
+          "pinyin": "Wǒ zuò fēijī qù Zhōngguó.",
+          "english": "I take a plane to China."
+        },
+        {
+          "hanzi": "飞机很大。",
+          "pinyin": "Fēijī hěn dà.",
+          "english": "The plane is big."
+        }
+      ],
+      "lesson": "L27",
+      "order": 261,
+      "unit": "Places & Things"
+    },
+    {
+      "id": 64,
+      "hanzi": "狗",
+      "pinyin": "gǒu",
+      "pinyinNumeric": "gou3",
+      "pinyinPlain": "gou",
+      "partOfSpeech": "noun",
+      "english": "dog",
+      "sentences": [
+        {
+          "hanzi": "我有一只狗。",
+          "pinyin": "Wǒ yǒu yì zhī gǒu.",
+          "english": "I have a dog."
+        },
+        {
+          "hanzi": "这只狗很小。",
+          "pinyin": "Zhè zhī gǒu hěn xiǎo.",
+          "english": "This dog is small."
+        }
+      ],
+      "lesson": "L28",
+      "order": 262,
+      "unit": "School & Language"
+    },
+    {
+      "id": 119,
+      "hanzi": "猫",
+      "pinyin": "māo",
+      "pinyinNumeric": "mao1",
+      "pinyinPlain": "mao",
+      "partOfSpeech": "noun",
+      "english": "cat",
+      "sentences": [
+        {
+          "hanzi": "我有一只猫。",
+          "pinyin": "Wǒ yǒu yì zhī māo.",
+          "english": "I have a cat."
+        },
+        {
+          "hanzi": "猫在桌子上。",
+          "pinyin": "Māo zài zhuōzi shàng.",
+          "english": "The cat is on the table."
+        }
+      ],
+      "lesson": "L28",
+      "order": 263,
+      "unit": "School & Language"
+    },
+    {
+      "id": 289,
+      "hanzi": "中国",
+      "pinyin": "Zhōngguó",
+      "pinyinNumeric": "zhong1 guo2",
+      "pinyinPlain": "zhongguo",
+      "partOfSpeech": "noun",
+      "english": "China",
+      "sentences": [
+        {
+          "hanzi": "中国很大。",
+          "pinyin": "Zhōngguó hěn dà.",
+          "english": "China is big."
+        },
+        {
+          "hanzi": "他在中国工作。",
+          "pinyin": "Tā zài Zhōngguó gōngzuò.",
+          "english": "He works in China."
+        }
+      ],
+      "lesson": "L28",
+      "order": 264,
+      "unit": "School & Language",
+      "tip": "中国 = China. 国 alone means country."
+    },
+    {
+      "id": 69,
+      "hanzi": "汉语",
+      "pinyin": "Hànyǔ",
+      "pinyinNumeric": "han4 yu3",
+      "pinyinPlain": "hanyu",
+      "partOfSpeech": "noun",
+      "english": "Chinese language",
+      "sentences": [
+        {
+          "hanzi": "我学习汉语。",
+          "pinyin": "Wǒ xuéxí Hànyǔ.",
+          "english": "I study Chinese."
+        },
+        {
+          "hanzi": "你的汉语很好。",
+          "pinyin": "Nǐ de Hànyǔ hěn hǎo.",
+          "english": "Your Chinese is very good."
+        }
+      ],
+      "lesson": "L28",
+      "order": 265,
+      "unit": "School & Language"
+    },
+    {
+      "id": 290,
+      "hanzi": "中文",
+      "pinyin": "Zhōngwén",
+      "pinyinNumeric": "zhong1 wen2",
+      "pinyinPlain": "zhongwen",
+      "partOfSpeech": "noun",
+      "english": "Chinese language",
+      "sentences": [
+        {
+          "hanzi": "你会说中文吗？",
+          "pinyin": "Nǐ huì shuō Zhōngwén ma?",
+          "english": "Can you speak Chinese?"
+        },
+        {
+          "hanzi": "我的中文老师很好。",
+          "pinyin": "Wǒ de Zhōngwén lǎoshī hěn hǎo.",
+          "english": "My Chinese teacher is very good."
+        }
+      ],
+      "lesson": "L28",
+      "order": 266,
+      "unit": "School & Language"
+    },
+    {
+      "id": 70,
+      "hanzi": "汉字",
+      "pinyin": "Hànzì",
+      "pinyinNumeric": "han4 zi4",
+      "pinyinPlain": "hanzi",
+      "partOfSpeech": "noun",
+      "english": "Chinese character",
+      "sentences": [
+        {
+          "hanzi": "这个汉字是什么？",
+          "pinyin": "Zhège Hànzì shì shénme?",
+          "english": "What is this character?"
+        },
+        {
+          "hanzi": "我在学习汉字。",
+          "pinyin": "Wǒ zài xuéxí Hànzì.",
+          "english": "I am studying Chinese characters."
+        }
+      ],
+      "lesson": "L28",
+      "order": 267,
+      "unit": "School & Language",
+      "tip": "汉字 means Chinese characters. 汉语 and 中文 both mean the Chinese language."
+    },
+    {
+      "id": 296,
+      "hanzi": "字",
+      "pinyin": "zì",
+      "pinyinNumeric": "zi4",
+      "pinyinPlain": "zi",
+      "partOfSpeech": "noun",
+      "english": "character, script",
+      "sentences": [
+        {
+          "hanzi": "你会写这个字吗？",
+          "pinyin": "Nǐ huì xiě zhège zì ma?",
+          "english": "Can you write this character?"
+        },
+        {
+          "hanzi": "他的字很好看。",
+          "pinyin": "Tā de zì hěn hǎokàn.",
+          "english": "His handwriting is nice."
+        }
+      ],
+      "lesson": "L28",
+      "order": 268,
+      "unit": "School & Language"
+    },
+    {
+      "id": 247,
+      "hanzi": "学",
+      "pinyin": "xué",
+      "pinyinNumeric": "xue2",
+      "pinyinPlain": "xue",
+      "partOfSpeech": "verb",
+      "english": "to learn, to study",
+      "sentences": [
+        {
+          "hanzi": "我学汉语。",
+          "pinyin": "Wǒ xué Hànyǔ.",
+          "english": "I am learning Chinese."
+        },
+        {
+          "hanzi": "你学了几年？",
+          "pinyin": "Nǐ xué le jǐ nián?",
+          "english": "How many years have you studied?"
+        }
+      ],
+      "lesson": "L28",
+      "order": 269,
+      "unit": "School & Language"
+    },
+    {
+      "id": 249,
+      "hanzi": "学习",
+      "pinyin": "xuéxí",
+      "pinyinNumeric": "xue2 xi2",
+      "pinyinPlain": "xuexi",
+      "partOfSpeech": "verb",
+      "english": "to study",
+      "sentences": [
+        {
+          "hanzi": "我在学习。",
+          "pinyin": "Wǒ zài xuéxí.",
+          "english": "I am studying."
+        },
+        {
+          "hanzi": "你在哪儿学习？",
+          "pinyin": "Nǐ zài nǎr xuéxí?",
+          "english": "Where do you study?"
+        }
+      ],
+      "lesson": "L28",
+      "order": 270,
+      "unit": "School & Language"
+    },
+    {
+      "id": 103,
+      "hanzi": "课",
+      "pinyin": "kè",
+      "pinyinNumeric": "ke4",
+      "pinyinPlain": "ke",
+      "partOfSpeech": "noun",
+      "english": "class, lesson",
+      "sentences": [
+        {
+          "hanzi": "这是第三课。",
+          "pinyin": "Zhè shì dì sān kè.",
+          "english": "This is lesson three."
+        },
+        {
+          "hanzi": "我喜欢汉语课。",
+          "pinyin": "Wǒ xǐhuan Hànyǔ kè.",
+          "english": "I like Chinese class."
+        }
+      ],
+      "lesson": "L28",
+      "order": 271,
+      "unit": "School & Language"
+    },
+    {
+      "id": 248,
+      "hanzi": "学生",
+      "pinyin": "xuésheng",
+      "pinyinNumeric": "xue2 sheng5",
+      "pinyinPlain": "xuesheng",
+      "partOfSpeech": "noun",
+      "english": "student",
+      "sentences": [
+        {
+          "hanzi": "学校里有很多学生。",
+          "pinyin": "Xuéxiào lǐ yǒu hěn duō xuésheng.",
+          "english": "There are many students at school."
+        },
+        {
+          "hanzi": "他是我的学生。",
+          "pinyin": "Tā shì wǒ de xuésheng.",
+          "english": "He is my student."
+        }
+      ],
+      "lesson": "L29",
+      "order": 272,
+      "unit": "School & Language"
+    },
+    {
+      "id": 107,
+      "hanzi": "老师",
+      "pinyin": "lǎoshī",
+      "pinyinNumeric": "lao3 shi1",
+      "pinyinPlain": "laoshi",
+      "partOfSpeech": "noun",
+      "english": "teacher",
+      "sentences": [
+        {
+          "hanzi": "她是我的老师。",
+          "pinyin": "Tā shì wǒ de lǎoshī.",
+          "english": "She is my teacher."
+        },
+        {
+          "hanzi": "老师好！",
+          "pinyin": "Lǎoshī hǎo!",
+          "english": "Hello, teacher!"
+        }
+      ],
+      "lesson": "L29",
+      "order": 273,
+      "unit": "School & Language"
+    },
+    {
+      "id": 27,
+      "hanzi": "大学",
+      "pinyin": "dàxué",
+      "pinyinNumeric": "da4 xue2",
+      "pinyinPlain": "daxue",
+      "partOfSpeech": "noun",
+      "english": "university",
+      "sentences": [
+        {
+          "hanzi": "我在大学学习汉语。",
+          "pinyin": "Wǒ zài dàxué xuéxí Hànyǔ.",
+          "english": "I study Chinese at university."
+        },
+        {
+          "hanzi": "他的大学很大。",
+          "pinyin": "Tā de dàxué hěn dà.",
+          "english": "His university is big."
+        }
+      ],
+      "lesson": "L29",
+      "order": 274,
+      "unit": "School & Language"
+    },
+    {
+      "id": 28,
+      "hanzi": "大学生",
+      "pinyin": "dàxuéshēng",
+      "pinyinNumeric": "da4 xue2 sheng1",
+      "pinyinPlain": "daxuesheng",
+      "partOfSpeech": "noun",
+      "english": "university student",
+      "sentences": [
+        {
+          "hanzi": "我是大学生。",
+          "pinyin": "Wǒ shì dàxuéshēng.",
+          "english": "I am a university student."
+        },
+        {
+          "hanzi": "他是大学生，不是老师。",
+          "pinyin": "Tā shì dàxuéshēng, bú shì lǎoshī.",
+          "english": "He is a university student, not a teacher."
+        }
+      ],
+      "lesson": "L29",
+      "order": 275,
+      "unit": "School & Language"
+    },
+    {
+      "id": 237,
+      "hanzi": "小学",
+      "pinyin": "xiǎoxué",
+      "pinyinNumeric": "xiao3 xue2",
+      "pinyinPlain": "xiaoxue",
+      "partOfSpeech": "noun",
+      "english": "primary school",
+      "sentences": [
+        {
+          "hanzi": "我弟弟上小学。",
+          "pinyin": "Wǒ dìdi shàng xiǎoxué.",
+          "english": "My younger brother attends primary school."
+        },
+        {
+          "hanzi": "这个小学很大。",
+          "pinyin": "Zhège xiǎoxué hěn dà.",
+          "english": "This primary school is big."
+        }
+      ],
+      "lesson": "L29",
+      "order": 276,
+      "unit": "School & Language"
+    },
+    {
+      "id": 238,
+      "hanzi": "小学生",
+      "pinyin": "xiǎoxuéshēng",
+      "pinyinNumeric": "xiao3 xue2 sheng1",
+      "pinyinPlain": "xiaoxuesheng",
+      "partOfSpeech": "noun",
+      "english": "primary school student",
+      "sentences": [
+        {
+          "hanzi": "他是小学生。",
+          "pinyin": "Tā shì xiǎoxuéshēng.",
+          "english": "He is a primary school student."
+        },
+        {
+          "hanzi": "小学生们在唱歌。",
+          "pinyin": "Xiǎoxuéshēng men zài chàng gē.",
+          "english": "The pupils are singing."
+        }
+      ],
+      "lesson": "L29",
+      "order": 277,
+      "unit": "School & Language"
+    },
+    {
+      "id": 292,
+      "hanzi": "中学",
+      "pinyin": "zhōngxué",
+      "pinyinNumeric": "zhong1 xue2",
+      "pinyinPlain": "zhongxue",
+      "partOfSpeech": "noun",
+      "english": "middle school",
+      "sentences": [
+        {
+          "hanzi": "我哥哥上中学。",
+          "pinyin": "Wǒ gēge shàng zhōngxué.",
+          "english": "My older brother goes to middle school."
+        },
+        {
+          "hanzi": "我在中学学习汉语。",
+          "pinyin": "Wǒ zài zhōngxué xuéxí Hànyǔ.",
+          "english": "I study Chinese in middle school."
+        }
+      ],
+      "lesson": "L29",
+      "order": 278,
+      "unit": "School & Language"
+    },
+    {
+      "id": 293,
+      "hanzi": "中学生",
+      "pinyin": "zhōngxuéshēng",
+      "pinyinNumeric": "zhong1 xue2 sheng1",
+      "pinyinPlain": "zhongxuesheng",
+      "partOfSpeech": "noun",
+      "english": "middle school student",
+      "sentences": [
+        {
+          "hanzi": "他是中学生。",
+          "pinyin": "Tā shì zhōngxuéshēng.",
+          "english": "He is a middle school student."
+        },
+        {
+          "hanzi": "中学生们都在学校。",
+          "pinyin": "Zhōngxuéshēng men dōu zài xuéxiào.",
+          "english": "The middle school students are all at school."
+        }
+      ],
+      "lesson": "L29",
+      "order": 279,
+      "unit": "School & Language"
+    },
+    {
+      "id": 43,
+      "hanzi": "读书",
+      "pinyin": "dúshū",
+      "pinyinNumeric": "du2 shu1",
+      "pinyinPlain": "dushu",
+      "partOfSpeech": "verb",
+      "english": "to read a book; to study",
+      "sentences": [
+        {
+          "hanzi": "我喜欢读书。",
+          "pinyin": "Wǒ xǐhuan dúshū.",
+          "english": "I like reading."
+        },
+        {
+          "hanzi": "他在家读书。",
+          "pinyin": "Tā zài jiā dúshū.",
+          "english": "He studies at home."
+        }
+      ],
+      "lesson": "L29",
+      "order": 280,
+      "unit": "School & Language"
+    },
+    {
+      "id": 179,
+      "hanzi": "上学",
+      "pinyin": "shàngxué",
+      "pinyinNumeric": "shang4 xue2",
+      "pinyinPlain": "shangxue",
+      "partOfSpeech": "verb",
+      "english": "to go to school",
+      "sentences": [
+        {
+          "hanzi": "孩子们去上学了。",
+          "pinyin": "Háizi men qù shàngxué le.",
+          "english": "The children went to school."
+        },
+        {
+          "hanzi": "我弟弟明年上学。",
+          "pinyin": "Wǒ dìdi míngnián shàngxué.",
+          "english": "My younger brother starts school next year."
+        }
+      ],
+      "lesson": "L29",
+      "order": 281,
+      "unit": "School & Language"
+    },
+    {
+      "id": 177,
+      "hanzi": "上课",
+      "pinyin": "shàngkè",
+      "pinyinNumeric": "shang4 ke4",
+      "pinyinPlain": "shangke",
+      "partOfSpeech": "verb",
+      "english": "to attend class",
+      "sentences": [
+        {
+          "hanzi": "我们九点上课。",
+          "pinyin": "Wǒmen jiǔ diǎn shàngkè.",
+          "english": "We have class at nine."
+        },
+        {
+          "hanzi": "今天老师不上课。",
+          "pinyin": "Jīntiān lǎoshī bú shàngkè.",
+          "english": "The teacher doesn't teach today."
+        }
+      ],
+      "lesson": "L30",
+      "order": 282,
+      "unit": "Work & Health"
+    },
+    {
+      "id": 229,
+      "hanzi": "下课",
+      "pinyin": "xiàkè",
+      "pinyinNumeric": "xia4 ke4",
+      "pinyinPlain": "xiake",
+      "partOfSpeech": "verb",
+      "english": "to finish class",
+      "sentences": [
+        {
+          "hanzi": "我们四点下课。",
+          "pinyin": "Wǒmen sì diǎn xiàkè.",
+          "english": "We finish class at four."
+        },
+        {
+          "hanzi": "下课了，大家回家吧。",
+          "pinyin": "Xiàkè le, dàjiā huí jiā ba.",
+          "english": "Class is over, everyone go home."
+        }
+      ],
+      "lesson": "L30",
+      "order": 283,
+      "unit": "Work & Health"
+    },
+    {
+      "id": 220,
+      "hanzi": "问题",
+      "pinyin": "wèntí",
+      "pinyinNumeric": "wen4 ti2",
+      "pinyinPlain": "wenti",
+      "partOfSpeech": "noun",
+      "english": "question, problem",
+      "sentences": [
+        {
+          "hanzi": "你有问题吗？",
+          "pinyin": "Nǐ yǒu wèntí ma?",
+          "english": "Do you have a question?"
+        },
+        {
+          "hanzi": "这个问题很好。",
+          "pinyin": "Zhège wèntí hěn hǎo.",
+          "english": "This is a good question."
+        }
+      ],
+      "lesson": "L30",
+      "order": 284,
+      "unit": "Work & Health"
+    },
+    {
+      "id": 176,
+      "hanzi": "上班",
+      "pinyin": "shàngbān",
+      "pinyinNumeric": "shang4 ban1",
+      "pinyinPlain": "shangban",
+      "partOfSpeech": "verb",
+      "english": "to go to work",
+      "sentences": [
+        {
+          "hanzi": "我八点上班。",
+          "pinyin": "Wǒ bā diǎn shàngbān.",
+          "english": "I go to work at eight."
+        },
+        {
+          "hanzi": "你几点上班？",
+          "pinyin": "Nǐ jǐ diǎn shàngbān?",
+          "english": "What time do you go to work?"
+        }
+      ],
+      "lesson": "L30",
+      "order": 285,
+      "unit": "Work & Health"
+    },
+    {
+      "id": 228,
+      "hanzi": "下班",
+      "pinyin": "xiàbān",
+      "pinyinNumeric": "xia4 ban1",
+      "pinyinPlain": "xiaban",
+      "partOfSpeech": "verb",
+      "english": "to get off work",
+      "sentences": [
+        {
+          "hanzi": "他六点下班。",
+          "pinyin": "Tā liù diǎn xiàbān.",
+          "english": "He gets off work at six."
+        },
+        {
+          "hanzi": "你几点下班？",
+          "pinyin": "Nǐ jǐ diǎn xiàbān?",
+          "english": "What time do you get off work?"
+        }
+      ],
+      "lesson": "L30",
+      "order": 286,
+      "unit": "Work & Health"
+    },
+    {
+      "id": 62,
+      "hanzi": "公司",
+      "pinyin": "gōngsī",
+      "pinyinNumeric": "gong1 si1",
+      "pinyinPlain": "gongsi",
+      "partOfSpeech": "noun",
+      "english": "company",
+      "sentences": [
+        {
+          "hanzi": "我在公司工作。",
+          "pinyin": "Wǒ zài gōngsī gōngzuò.",
+          "english": "I work at a company."
+        },
+        {
+          "hanzi": "他的公司很大。",
+          "pinyin": "Tā de gōngsī hěn dà.",
+          "english": "His company is big."
+        }
+      ],
+      "lesson": "L30",
+      "order": 287,
+      "unit": "Work & Health"
+    },
+    {
+      "id": 63,
+      "hanzi": "工作",
+      "pinyin": "gōngzuò",
+      "pinyinNumeric": "gong1 zuo4",
+      "pinyinPlain": "gongzuo",
+      "partOfSpeech": "verb / noun",
+      "english": "to work; job",
+      "sentences": [
+        {
+          "hanzi": "你在哪儿工作？",
+          "pinyin": "Nǐ zài nǎr gōngzuò?",
+          "english": "Where do you work?"
+        },
+        {
+          "hanzi": "我的工作很忙。",
+          "pinyin": "Wǒ de gōngzuò hěn máng.",
+          "english": "My work is busy."
+        }
+      ],
+      "lesson": "L30",
+      "order": 288,
+      "unit": "Work & Health"
+    },
+    {
+      "id": 256,
+      "hanzi": "医生",
+      "pinyin": "yīshēng",
+      "pinyinNumeric": "yi1 sheng1",
+      "pinyinPlain": "yisheng",
+      "partOfSpeech": "noun",
+      "english": "doctor",
+      "sentences": [
+        {
+          "hanzi": "医生在医院工作。",
+          "pinyin": "Yīshēng zài yīyuàn gōngzuò.",
+          "english": "Doctors work at hospitals."
+        },
+        {
+          "hanzi": "我想看医生。",
+          "pinyin": "Wǒ xiǎng kàn yīshēng.",
+          "english": "I want to see a doctor."
+        }
+      ],
+      "lesson": "L30",
+      "order": 289,
+      "unit": "Work & Health"
+    },
+    {
+      "id": 100,
+      "hanzi": "看病",
+      "pinyin": "kànbìng",
+      "pinyinNumeric": "kan4 bing4",
+      "pinyinPlain": "kanbing",
+      "partOfSpeech": "verb",
+      "english": "to see a doctor",
+      "sentences": [
+        {
+          "hanzi": "我去医院看病。",
+          "pinyin": "Wǒ qù yīyuàn kànbìng.",
+          "english": "I go to the hospital to see a doctor."
+        },
+        {
+          "hanzi": "他今天去看病。",
+          "pinyin": "Tā jīntiān qù kànbìng.",
+          "english": "He is going to see a doctor today."
+        }
+      ],
+      "lesson": "L30",
+      "order": 290,
+      "unit": "Work & Health"
+    },
+    {
+      "id": 183,
+      "hanzi": "生病",
+      "pinyin": "shēngbìng",
+      "pinyinNumeric": "sheng1 bing4",
+      "pinyinPlain": "shengbing",
+      "partOfSpeech": "verb",
+      "english": "to get sick",
+      "sentences": [
+        {
+          "hanzi": "我妈妈生病了。",
+          "pinyin": "Wǒ māma shēngbìng le.",
+          "english": "My mom got sick."
+        },
+        {
+          "hanzi": "他生病了，不能上班。",
+          "pinyin": "Tā shēngbìng le, bù néng shàngbān.",
+          "english": "He is sick and can't go to work."
+        }
+      ],
+      "lesson": "L30",
+      "order": 291,
+      "unit": "Work & Health"
+    },
+    {
+      "id": 25,
+      "hanzi": "大",
+      "pinyin": "dà",
+      "pinyinNumeric": "da4",
+      "pinyinPlain": "da",
+      "partOfSpeech": "adjective",
+      "english": "big",
+      "sentences": [
+        {
+          "hanzi": "我家很大。",
+          "pinyin": "Wǒ jiā hěn dà.",
+          "english": "My home is big."
+        },
+        {
+          "hanzi": "这个电脑很大。",
+          "pinyin": "Zhège diànnǎo hěn dà.",
+          "english": "This computer is big."
+        }
+      ],
+      "lesson": "L31",
+      "order": 292,
+      "unit": "Describing Things"
+    },
+    {
+      "id": 234,
+      "hanzi": "小",
+      "pinyin": "xiǎo",
+      "pinyinNumeric": "xiao3",
+      "pinyinPlain": "xiao",
+      "partOfSpeech": "adjective / prefix",
+      "english": "small",
+      "sentences": [
+        {
+          "hanzi": "这个杯子很小。",
+          "pinyin": "Zhège bēizi hěn xiǎo.",
+          "english": "This cup is small."
+        },
+        {
+          "hanzi": "他的手机很小。",
+          "pinyin": "Tā de shǒujī hěn xiǎo.",
+          "english": "His phone is small."
+        }
+      ],
+      "lesson": "L31",
+      "order": 293,
+      "unit": "Describing Things"
+    },
+    {
+      "id": 46,
+      "hanzi": "多",
+      "pinyin": "duō",
+      "pinyinNumeric": "duo1",
+      "pinyinPlain": "duo",
+      "partOfSpeech": "adjective / verb / pronoun / number / adverb",
+      "english": "many, much; more",
+      "sentences": [
+        {
+          "hanzi": "我有很多书。",
+          "pinyin": "Wǒ yǒu hěn duō shū.",
+          "english": "I have many books."
+        },
+        {
+          "hanzi": "这里人很多。",
+          "pinyin": "Zhèlǐ rén hěn duō.",
+          "english": "There are many people here."
+        }
+      ],
+      "lesson": "L31",
+      "order": 294,
+      "unit": "Describing Things"
+    },
+    {
+      "id": 180,
+      "hanzi": "少",
+      "pinyin": "shǎo",
+      "pinyinNumeric": "shao3",
+      "pinyinPlain": "shao",
+      "partOfSpeech": "adjective / verb",
+      "english": "few, little; to lack",
+      "sentences": [
+        {
+          "hanzi": "这里人很少。",
+          "pinyin": "Zhèlǐ rén hěn shǎo.",
+          "english": "There are few people here."
+        },
+        {
+          "hanzi": "我的钱很少。",
+          "pinyin": "Wǒ de qián hěn shǎo.",
+          "english": "I have little money."
+        }
+      ],
+      "lesson": "L31",
+      "order": 295,
+      "unit": "Describing Things"
+    },
+    {
+      "id": 242,
+      "hanzi": "新",
+      "pinyin": "xīn",
+      "pinyinNumeric": "xin1",
+      "pinyinPlain": "xin",
+      "partOfSpeech": "adjective",
+      "english": "new",
+      "sentences": [
+        {
+          "hanzi": "我有一个新手机。",
+          "pinyin": "Wǒ yǒu yí gè xīn shǒujī.",
+          "english": "I have a new phone."
+        },
+        {
+          "hanzi": "这是新书。",
+          "pinyin": "Zhè shì xīn shū.",
+          "english": "This is a new book."
+        }
+      ],
+      "lesson": "L31",
+      "order": 296,
+      "unit": "Describing Things"
+    },
+    {
+      "id": 158,
+      "hanzi": "漂亮",
+      "pinyin": "piàoliang",
+      "pinyinNumeric": "piao4 liang5",
+      "pinyinPlain": "piaoliang",
+      "partOfSpeech": "adjective",
+      "english": "beautiful, pretty",
+      "sentences": [
+        {
+          "hanzi": "你的家很漂亮。",
+          "pinyin": "Nǐ de jiā hěn piàoliang.",
+          "english": "Your home is beautiful."
+        },
+        {
+          "hanzi": "你的衣服很漂亮。",
+          "pinyin": "Nǐ de yīfu hěn piàoliang.",
+          "english": "Your clothes are pretty."
+        }
+      ],
+      "lesson": "L31",
+      "order": 297,
+      "unit": "Describing Things"
+    },
+    {
+      "id": 75,
+      "hanzi": "好玩儿",
+      "pinyin": "hǎowánr",
+      "pinyinNumeric": "hao3 wanr2",
+      "pinyinPlain": "haowanr",
+      "partOfSpeech": "adjective",
+      "english": "fun, amusing",
+      "sentences": [
+        {
+          "hanzi": "这个很好玩儿。",
+          "pinyin": "Zhège hěn hǎowánr.",
+          "english": "This is fun."
+        },
+        {
+          "hanzi": "这里很好玩儿。",
+          "pinyin": "Zhèlǐ hěn hǎowánr.",
+          "english": "It is fun here."
+        }
+      ],
+      "lesson": "L31",
+      "order": 298,
+      "unit": "Describing Things",
+      "tip": "Words ending in 儿 (erhua) are pronounced with an 'r' sound at the end: wánr."
+    },
+    {
+      "id": 118,
+      "hanzi": "忙",
+      "pinyin": "máng",
+      "pinyinNumeric": "mang2",
+      "pinyinPlain": "mang",
+      "partOfSpeech": "adjective / verb",
+      "english": "busy; to be busy",
+      "sentences": [
+        {
+          "hanzi": "你忙吗？",
+          "pinyin": "Nǐ máng ma?",
+          "english": "Are you busy?"
+        },
+        {
+          "hanzi": "我今天不忙。",
+          "pinyin": "Wǒ jīntiān bù máng.",
+          "english": "I am not busy today."
+        }
+      ],
+      "lesson": "L31",
+      "order": 299,
+      "unit": "Describing Things"
+    },
+    {
+      "id": 12,
+      "hanzi": "病",
+      "pinyin": "bìng",
+      "pinyinNumeric": "bing4",
+      "pinyinPlain": "bing",
+      "partOfSpeech": "noun / verb",
+      "english": "illness; to be ill",
+      "sentences": [
+        {
+          "hanzi": "我的狗病了。",
+          "pinyin": "Wǒ de gǒu bìng le.",
+          "english": "My dog is ill."
+        },
+        {
+          "hanzi": "他的病好了。",
+          "pinyin": "Tā de bìng hǎo le.",
+          "english": "His illness is better."
+        }
+      ],
+      "lesson": "L31",
+      "order": 300,
+      "unit": "Describing Things"
+    }
+  ]
+}

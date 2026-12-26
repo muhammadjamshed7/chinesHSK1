@@ -1,0 +1,6 @@
+{
+  "name": "Jimi",
+  "description": "Personal HSK 1 Mandarin Chinese learning app with flashcards, quizzes, spaced repetition, tone practice, and an AI tutor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
