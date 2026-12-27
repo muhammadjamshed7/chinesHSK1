@@ -34,3 +34,9 @@ Thumbs.db
 debug.keystore
 *.jks
 *.keystore
+
+# Local Firebase / emulator tooling
+node_modules/
+.firebase/
+firebase-debug.log
+firestore-debug.log

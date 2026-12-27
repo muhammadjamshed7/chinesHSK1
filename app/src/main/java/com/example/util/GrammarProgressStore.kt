@@ -12,9 +12,9 @@ private const val KEY_COMPLETED_IDS = "completed_topic_ids"
  * Lightweight offline store for completed beginner grammar guide IDs.
  * Kept separate from StorageManager so existing user progress storage schema stays untouched.
  */
-class GrammarProgressStore(context: Context) {
+class GrammarProgressStore(context: Context, uid: String? = null) {
     private val prefs = try {
-        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        context.applicationContext.getSharedPreferences(AccountStorage.scopedName(PREFS_NAME, uid), Context.MODE_PRIVATE)
     } catch (e: Exception) {
         Log.e(TAG, "Failed to open grammar SharedPreferences", e)
         null

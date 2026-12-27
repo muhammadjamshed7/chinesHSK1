@@ -84,10 +84,15 @@ fun ProfileScreen(
     syncStatusText: String? = null,
     isSyncing: Boolean = false,
     onSyncNow: (() -> Unit)? = null,
-    onSignOut: (() -> Unit)? = null
+    onSignOut: (() -> Unit)? = null,
+    onSignIn: (() -> Unit)? = null,
+    onImportGuest: (() -> Unit)? = null,
+    onDeleteAccount: (() -> Unit)? = null
 ) {
     var nameDraft by remember(progress.name) { mutableStateOf(progress.name) }
     var nameSavedMessage by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
+    var showImportDialog by remember { mutableStateOf(false) }
     var showResetDialog by remember { mutableStateOf(false) }
     var clearBookmarksOnReset by remember { mutableStateOf(false) }
     var resetDoneMessage by remember { mutableStateOf(false) }
@@ -103,6 +108,30 @@ fun ProfileScreen(
         } else {
             "System notifications permission denied. Reminder remains off."
         }
+    }
+
+    if (showDeleteDialog && onDeleteAccount != null) {
+        AlertDialog(
+            onDismissRequest = { showDeleteDialog = false },
+            title = { Text(stringResource(R.string.delete_account_title)) },
+            text = { Text(stringResource(R.string.delete_account_body)) },
+            confirmButton = {
+                TextButton(onClick = { showDeleteDialog = false; onDeleteAccount() }) { Text(stringResource(R.string.delete_account_title)) }
+            },
+            dismissButton = { TextButton(onClick = { showDeleteDialog = false }) { Text("Cancel") } }
+        )
+    }
+
+    if (showImportDialog && onImportGuest != null) {
+        AlertDialog(
+            onDismissRequest = { showImportDialog = false },
+            title = { Text(stringResource(R.string.import_guest_title)) },
+            text = { Text(stringResource(R.string.import_guest_body)) },
+            confirmButton = {
+                TextButton(onClick = { showImportDialog = false; onImportGuest() }) { Text(stringResource(R.string.import_guest_title)) }
+            },
+            dismissButton = { TextButton(onClick = { showImportDialog = false }) { Text("Cancel") } }
+        )
     }
 
     if (showResetDialog) {
@@ -493,7 +522,7 @@ fun ProfileScreen(
             }
 
             // Cloud Backup & Sync Card
-            if (accountEmail != null || onSyncNow != null || onSignOut != null) {
+            if (accountEmail != null || onSyncNow != null || onSignOut != null || onSignIn != null) {
                 item(key = "cloud_sync_card") {
                     JimiCard(modifier = Modifier.fillMaxWidth()) {
                         Row(
@@ -535,6 +564,14 @@ fun ProfileScreen(
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
+                            if (onSignIn != null) {
+                                JimiPrimaryButton(
+                                    text = stringResource(R.string.auth_sign_in),
+                                    onClick = onSignIn,
+                                    testTagName = "cloud_sign_in_button",
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
                             if (onSyncNow != null) {
                                 JimiPrimaryButton(
                                     text = if (isSyncing) "Syncing..." else stringResource(R.string.cloud_sync_now),
@@ -560,6 +597,16 @@ fun ProfileScreen(
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(stringResource(R.string.cloud_sign_out))
                                 }
+                            }
+                        }
+                        if (onDeleteAccount != null) {
+                            TextButton(enabled = !isSyncing, onClick = { showDeleteDialog = true }) {
+                                Text(stringResource(R.string.delete_account_title), color = MaterialTheme.colorScheme.error)
+                            }
+                        }
+                        if (onImportGuest != null) {
+                            TextButton(onClick = { showImportDialog = true }) {
+                                Text(stringResource(R.string.import_guest_title))
                             }
                         }
                     }

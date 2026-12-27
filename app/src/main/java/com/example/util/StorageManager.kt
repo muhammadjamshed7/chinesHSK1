@@ -44,12 +44,15 @@ data class UserProgress(
     val streak: Int = 0,
     val studyDates: List<String> = emptyList(), // ISO yyyy-MM-dd
     val srsMap: Map<Int, SrsCardState> = emptyMap(),
-    val history: List<StudyHistoryEntry> = emptyList()
+    val history: List<StudyHistoryEntry> = emptyList(),
+    val studySecondsByDate: Map<String, Long> = emptyMap(),
+    val resetId: String = "",
+    val resetClearBookmarks: Boolean = false
 )
 
-class StorageManager(context: Context) {
+class StorageManager(context: Context, uid: String? = null) {
     private val prefs = try {
-        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        context.applicationContext.getSharedPreferences(AccountStorage.scopedName(PREFS_NAME, uid), Context.MODE_PRIVATE)
     } catch (e: Exception) {
         Log.e(TAG, "Failed to open SharedPreferences", e)
         null
@@ -67,11 +70,12 @@ class StorageManager(context: Context) {
         }
     }
 
-    fun save(progress: UserProgress): Boolean {
+    fun save(progress: UserProgress, durable: Boolean = false): Boolean {
         return try {
             val json = serializeProgress(progress)
-            prefs?.edit { putString(STORAGE_KEY_V1, json.toString()) }
-            true
+            val preferences = prefs ?: return false
+            if (durable) preferences.edit().putString(STORAGE_KEY_V1, json.toString()).commit()
+            else { preferences.edit { putString(STORAGE_KEY_V1, json.toString()) }; true }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to save user progress", e)
             false
@@ -189,6 +193,11 @@ class StorageManager(context: Context) {
             }
         }
 
+        val secondsObj = json.optJSONObject("studySecondsByDate")
+        val seconds = if (secondsObj == null) emptyMap() else secondsObj.keys().asSequence()
+            .filter { runCatching { LocalDate.parse(it) }.isSuccess }
+            .associateWith { secondsObj.optLong(it).coerceIn(0L, 86400L) }
+            .toSortedMap().entries.toList().takeLast(400).associate { it.toPair() }
         val computedStreak = computeStreak(dates)
         val savedName = json.optString("name", "Jimi").ifBlank { "Jimi" }
         val savedGoal = json.optInt("dailyGoalMinutes", 10).let {
@@ -207,7 +216,10 @@ class StorageManager(context: Context) {
             streak = computedStreak,
             studyDates = dates.distinct().sorted(),
             srsMap = srs,
-            history = history
+            history = history.take(MAX_HISTORY_ENTRIES),
+            studySecondsByDate = seconds,
+            resetId = json.optString("resetId", "").take(64),
+            resetClearBookmarks = json.optBoolean("resetClearBookmarks", false)
         )
     }
 
@@ -220,6 +232,9 @@ class StorageManager(context: Context) {
         root.put("darkMode", p.darkMode)
         root.put("totalXp", p.totalXp)
         root.put("streak", p.streak)
+        root.put("studySecondsByDate", JSONObject(p.studySecondsByDate))
+        root.put("resetId", p.resetId)
+        root.put("resetClearBookmarks", p.resetClearBookmarks)
 
         val compObj = JSONObject()
         p.completedLessons.forEach { (id, comp) ->

@@ -13,9 +13,9 @@ private const val KEY_PRACTICED_CHARS = "practiced_hanzi_chars"
  * Separate offline SharedPreferences store for Hanzi writing & tracing progress.
  * Leaves StorageManager's existing user progress schema untouched.
  */
-class WritingProgressStore(context: Context) {
+class WritingProgressStore(context: Context, uid: String? = null) {
     private val prefs = try {
-        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        context.applicationContext.getSharedPreferences(AccountStorage.scopedName(PREFS_NAME, uid), Context.MODE_PRIVATE)
     } catch (e: Exception) {
         Log.e(TAG, "Failed to open writing SharedPreferences", e)
         null

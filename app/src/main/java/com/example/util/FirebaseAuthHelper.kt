@@ -76,7 +76,9 @@ fun attemptAutoSignIn(
         return
     }
     val clientId = try {
-        context.getString(R.string.default_web_client_id)
+        context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+            .takeIf { it != 0 }?.let(context::getString)?.takeIf { it.isNotBlank() }
+            ?: throw IllegalStateException("Google Sign-In is not configured.")
     } catch (_: Exception) {
         onUnauthenticated()
         return
@@ -121,7 +123,9 @@ fun onGoogleSignInClicked(
         return
     }
     val clientId = try {
-        context.getString(R.string.default_web_client_id)
+        context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+            .takeIf { it != 0 }?.let(context::getString)?.takeIf { it.isNotBlank() }
+            ?: throw IllegalStateException("Google Sign-In is not configured.")
     } catch (_: Exception) {
         onAuthError("Google Sign-In configuration missing: default_web_client_id not found.")
         return
@@ -142,15 +146,32 @@ fun onGoogleSignInClicked(
                 onAuthError("Unexpected credential type returned by Google Sign-In.")
             }
         } catch (e: GetCredentialCancellationException) {
-            Log.w(AUTH_TAG, "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
+            Log.d(AUTH_TAG, "Google Sign-In cancelled.")
             onAuthCancelled()
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.e(AUTH_TAG, "Google Sign-In failed", e)
-            onAuthError(e.localizedMessage ?: "Sign-in failed. Please try again.")
+            Log.w(AUTH_TAG, "Google Sign-In failed: ${e.javaClass.simpleName}")
+            onAuthError("Sign-in failed. Check your connection and Google Sign-In configuration.")
         }
     }
+}
+
+/** Account deletion must authenticate the currently signed-in user again. */
+suspend fun reauthenticateForDeletion(context: Context, uid: String) {
+    val activity = context.findActivity() ?: error("An Activity is required.")
+    val user = Firebase.auth.currentUser ?: error("Sign in first.")
+    check(user.uid == uid)
+    val resource = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+    check(resource != 0) { "Google Sign-In is not configured." }
+    val request = GetCredentialRequest.Builder()
+        .addCredentialOption(GetSignInWithGoogleOption.Builder(serverClientId = context.getString(resource)).build())
+        .build()
+    val credential = CredentialManager.create(context).getCredential(activity, request).credential
+    check(credential is CustomCredential && credential.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL)
+    val token = GoogleIdTokenCredential.createFrom(credential.data).idToken
+    user.reauthenticate(GoogleAuthProvider.getCredential(token, null)).await()
+    check(Firebase.auth.currentUser?.uid == uid)
 }
 
 fun signOutFromFirebase(
@@ -165,12 +186,12 @@ fun signOutFromFirebase(
                 onBeforeSignOut()
                 credentialManager.clearCredentialState(ClearCredentialStateRequest())
             } catch (e: Exception) {
-                Log.w(AUTH_TAG, "Failed to clear credential state: ${e.message}")
+                Log.w(AUTH_TAG, "Failed to clear credential state.")
             } finally {
                 try {
                     Firebase.auth.signOut()
                 } catch (e: Exception) {
-                    Log.w(AUTH_TAG, "Failed to sign out from Firebase: ${e.message}")
+                    Log.w(AUTH_TAG, "Failed to sign out from Firebase.")
                 }
                 onSignOutComplete()
             }

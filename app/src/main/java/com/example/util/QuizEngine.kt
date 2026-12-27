@@ -176,47 +176,49 @@ object QuizEngine {
         return picked
     }
 
+    private fun normalizedPronunciation(word: HskWord): String =
+        word.pinyinNumeric.lowercase().replace(Regex("\\s+"), "")
+
     private fun pickDistractors(
         target: HskWord,
         primaryPool: List<HskWord>,
         fallbackPool: List<HskWord>,
+        kind: QuizQuestionKind,
+        sentenceHanzi: String?,
+        sentencePinyin: String?,
         count: Int = 3
     ): List<HskWord> {
         val selected = mutableListOf<HskWord>()
-        val usedIds = mutableSetOf(target.id)
         val usedHanzi = mutableSetOf(target.hanzi)
         val usedEnglish = mutableSetOf(target.english.trim().lowercase())
-
-        fun collectFrom(source: List<HskWord>, enforceUniqueEnglish: Boolean) {
+        val listening = kind == QuizQuestionKind.LISTENING_WORD ||
+            kind == QuizQuestionKind.LISTENING_SENTENCE
+        val usedPinyin = mutableSetOf(normalizedPronunciation(target))
+        // Sentence questions must not offer another word audible in the same sentence.
+        // Plain pinyin is conservative: it also excludes tone-sandhi/toneless matches.
+        val sentencePlain = sentencePinyin?.let(::plainPinyin)
+        for (source in listOf(primaryPool, fallbackPool)) {
             for (candidate in source.shuffled()) {
-                if (selected.size >= count) break
-                val normEng = candidate.english.trim().lowercase()
-                val englishOk = !enforceUniqueEnglish || normEng !in usedEnglish
-                if (candidate.id !in usedIds &&
-                    candidate.hanzi !in usedHanzi &&
-                    englishOk
-                ) {
-                    selected.add(candidate)
-                    usedIds.add(candidate.id)
-                    usedHanzi.add(candidate.hanzi)
-                    usedEnglish.add(normEng)
-                }
+                if (selected.size >= count) return selected
+                val english = candidate.english.trim().lowercase()
+                val pronunciation = normalizedPronunciation(candidate)
+                if (candidate.id == target.id || candidate.hanzi in usedHanzi || english in usedEnglish) continue
+                if (listening && pronunciation in usedPinyin) continue
+                if (kind == QuizQuestionKind.LISTENING_SENTENCE &&
+                    (sentenceHanzi?.contains(candidate.hanzi) == true ||
+                        sentencePlain?.contains(plainPinyin(candidate.pinyin)) == true)) continue
+                selected.add(candidate)
+                usedHanzi.add(candidate.hanzi)
+                usedEnglish.add(english)
+                usedPinyin.add(pronunciation)
             }
-        }
-
-        collectFrom(primaryPool, enforceUniqueEnglish = true)
-        if (selected.size < count) {
-            collectFrom(fallbackPool, enforceUniqueEnglish = true)
-        }
-        // Relax duplicate-English restriction if a small pool cannot otherwise reach 4 distinct options
-        if (selected.size < count) {
-            collectFrom(primaryPool, enforceUniqueEnglish = false)
-        }
-        if (selected.size < count) {
-            collectFrom(fallbackPool, enforceUniqueEnglish = false)
         }
         return selected
     }
+
+    private fun plainPinyin(text: String): String =
+        java.text.Normalizer.normalize(text.lowercase(), java.text.Normalizer.Form.NFD)
+            .replace(Regex("[^a-z]"), "")
 
     private fun buildQuestion(
         id: String,
@@ -225,7 +227,16 @@ object QuizEngine {
         primaryDistractorPool: List<HskWord>,
         fallbackDistractorPool: List<HskWord>
     ): QuizQuestion {
-        val distractors = pickDistractors(word, primaryDistractorPool, fallbackDistractorPool, 3)
+        val sentence = if (kind == QuizQuestionKind.LISTENING_SENTENCE) word.sentences.randomOrNull() else null
+        val distractors = pickDistractors(word, primaryDistractorPool, fallbackDistractorPool,
+            kind, sentence?.hanzi, sentence?.pinyin)
+        // Fall back to word audio when a whole sentence cannot offer enough unique choices.
+        if (kind == QuizQuestionKind.LISTENING_SENTENCE && (sentence == null || distractors.isEmpty())) {
+            return buildQuestion(id, QuizQuestionKind.LISTENING_WORD, word, primaryDistractorPool, fallbackDistractorPool)
+        }
+        if (kind == QuizQuestionKind.LISTENING_WORD && distractors.isEmpty()) {
+            return buildQuestion(id, QuizQuestionKind.HANZI_TO_MEANING, word, primaryDistractorPool, fallbackDistractorPool)
+        }
         val allChoices = (listOf(word) + distractors).shuffled()
         val explanation = "${word.hanzi} (${word.pinyin}) — ${word.english}"
 
@@ -288,7 +299,6 @@ object QuizEngine {
             }
 
             QuizQuestionKind.LISTENING_SENTENCE -> {
-                val sentence = word.sentences.randomOrNull()
                 if (sentence == null) {
                     buildQuestion(id, QuizQuestionKind.LISTENING_WORD, word, primaryDistractorPool, fallbackDistractorPool)
                 } else {

@@ -47,6 +47,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,14 +68,15 @@ import com.example.ui.theme.jimiBackgroundBrush
 @Composable
 fun TutorChatScreen(
     state: TutorChatUiState,
-    onSendMessage: (String) -> Unit,
+    onSendMessage: (String) -> Boolean,
     onRefreshConnectivity: () -> Unit,
     onClearChat: () -> Unit,
     onBack: () -> Unit
 ) {
     BackHandler(onBack = onBack)
 
-    var input by remember { mutableStateOf("") }
+    var input by rememberSaveable { mutableStateOf("") }
+    var sendRejected by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
 
     LaunchedEffect(state.messages.size, state.messages.lastOrNull()?.text?.length) {
@@ -243,7 +245,7 @@ fun TutorChatScreen(
             ) {
                 quickPrompts.forEach { prompt ->
                     Surface(
-                        onClick = { if (!state.isStreaming) onSendMessage(prompt) },
+                        onClick = { if (!state.isStreaming) sendRejected = !onSendMessage(prompt) },
                         shape = RoundedCornerShape(999.dp),
                         color = MaterialTheme.colorScheme.surface,
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
@@ -279,10 +281,13 @@ fun TutorChatScreen(
                         onValueChange = {
                             if (it.length <= AiModelConfig.MAX_PROMPT_LENGTH) {
                                 input = it
+                                sendRejected = false
                             }
                         },
                         placeholder = { Text(stringResource(R.string.tutor_input_placeholder)) },
-                        supportingText = if (input.length >= 400) {
+                        supportingText = if (sendRejected) {
+                            { Text("Please wait briefly before sending again.") }
+                        } else if (input.length >= 400) {
                             { Text("${input.length}/${AiModelConfig.MAX_PROMPT_LENGTH}") }
                         } else null,
                         maxLines = 3,
@@ -291,8 +296,8 @@ fun TutorChatScreen(
                         keyboardActions = KeyboardActions(
                             onSend = {
                                 if (input.isNotBlank() && !state.isStreaming) {
-                                    onSendMessage(input)
-                                    input = ""
+                                    sendRejected = !onSendMessage(input)
+                                    if (!sendRejected) input = ""
                                 }
                             }
                         ),
@@ -304,8 +309,8 @@ fun TutorChatScreen(
                     Surface(
                         onClick = {
                             if (input.isNotBlank() && !state.isStreaming) {
-                                onSendMessage(input)
-                                input = ""
+                                sendRejected = !onSendMessage(input)
+                                if (!sendRejected) input = ""
                             }
                         },
                         enabled = input.isNotBlank() && !state.isStreaming,

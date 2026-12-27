@@ -93,14 +93,7 @@ fun HomeScreen(
     val studiedToday = StorageManager.isStudiedToday(progress.studyDates)
     val weeklyStatus = StorageManager.currentWeekStudyStatus(progress.studyDates)
     val todayIso = StorageManager.todayIso()
-    val todaySessions = progress.history.count { it.dateIso == todayIso }
-    val todayMinutes = remember(todaySessions, studiedToday) {
-        when {
-            todaySessions > 0 -> (todaySessions * 3)
-            studiedToday -> 2
-            else -> 0
-        }
-    }
+    val todayMinutes = ((progress.studySecondsByDate[todayIso] ?: 0L) / 60L).toInt()
 
     Box(
         contentAlignment = Alignment.TopCenter,

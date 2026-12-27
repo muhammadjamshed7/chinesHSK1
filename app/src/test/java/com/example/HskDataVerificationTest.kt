@@ -436,7 +436,7 @@ class HskDataVerificationTest {
             assertTrue(q.targetWord.id in mistakes.map { it.id })
         }
 
-        // 2. Duplicate English glosses in a 4-word pool still yield 4 distinct options
+        // 2. A tiny pool must prefer fewer unambiguous options over duplicate meanings.
         val base = dataset.words.take(4)
         val dupPool = listOf(
             base[0].copy(english = "Same"),
@@ -446,8 +446,9 @@ class HskDataVerificationTest {
         )
         val dupQuestions = QuizEngine.buildHanziMeaningPractice(dupPool, count = 4)
         dupQuestions.forEach { q ->
-            assertEquals(4, q.options.size)
-            assertEquals(4, q.options.map { it.id }.distinct().size)
+            assertEquals(3, q.options.size)
+            assertEquals(q.options.size, q.options.map { it.primaryText }.distinct().size)
+            assertEquals(q.options.size, q.options.map { it.id }.distinct().size)
         }
 
         // 3. Tutor chat history drops leading model greeting, skips errors/blanks, alternates roles,
@@ -533,5 +534,30 @@ class HskDataVerificationTest {
         com.example.util.StudyReminderScheduler.ensureChannel(context)
         com.example.util.StudyReminderScheduler.scheduleDaily(context)
         com.example.util.StudyReminderScheduler.cancel(context)
+    }
+    @Test
+    fun listeningDistractorsNeverShareTargetPronunciationOrAppearInSentence() {
+        val dataset = loadDataset()
+        repeat(30) {
+            QuizEngine.buildListeningPractice(dataset.words, count = 30).forEach { q ->
+                val distractors = q.options.filter { it.id != q.correctOptionId }.map { dataset.wordById.getValue(it.id.toInt()) }
+                if (q.kind == com.example.util.QuizQuestionKind.LISTENING_WORD ||
+                    q.kind == com.example.util.QuizQuestionKind.LISTENING_SENTENCE) {
+                    assertTrue(distractors.none { it.pinyinNumeric.replace(" ", "") == q.targetWord.pinyinNumeric.replace(" ", "") })
+                }
+                if (q.kind == com.example.util.QuizQuestionKind.LISTENING_SENTENCE) {
+                    assertTrue(distractors.none { q.audioHanzi.orEmpty().contains(it.hanzi) })
+                }
+                assertEquals(q.options.size, q.options.map { it.primaryText }.distinct().size)
+            }
+        }
+    }
+
+    @Test
+    fun pinyinSearchAcceptsToneMarksNumbersAndPlainText() {
+        val words = loadDataset().words
+        for (query in listOf("ni hao", "nǐ hǎo", "ni3 hao3", "NIHAO")) {
+            assertTrue(query, filterVocabularyWords(words, query).any { it.hanzi == "你好" })
+        }
     }
 }

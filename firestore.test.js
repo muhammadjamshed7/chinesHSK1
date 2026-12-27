@@ -32,7 +32,7 @@ function validCreatePayload(uid, nowMs = Date.now()) {
       L01: { stars: 3, bestScore: 5, completedAtIso: "2026-12-27" },
     },
     startedLessonIds: ["L01", "L02"],
-    completedGrammarIds: ["shi_to_be"],
+    completedGrammarIds: ["shi_identity"],
     bookmarkedWordIds: [1, 2, 5],
     mistakeWordIds: [3],
     masteredWritingWordIds: [1],
@@ -75,7 +75,7 @@ function validUpdatePayload(nowMs = Date.now()) {
       L02: { stars: 2, bestScore: 4, completedAtIso: "2026-12-27" },
     },
     startedLessonIds: ["L01", "L02"],
-    completedGrammarIds: ["shi_to_be", "ma_questions"],
+    completedGrammarIds: ["shi_identity", "ma_questions"],
     bookmarkedWordIds: [1, 2, 5, 6],
     mistakeWordIds: [],
     masteredWritingWordIds: [1, 2],
@@ -160,7 +160,7 @@ test("Security bounds: rejects spoofing, shadow fields, invalid values, future t
 
   // Shadow/ghost field
   await assertFails(
-    col.doc("shadow_doc").set({
+    col.doc(DOC_ID).set({
       ...validCreatePayload(ALICE_UID),
       isAdmin: true,
     })
@@ -168,7 +168,7 @@ test("Security bounds: rejects spoofing, shadow fields, invalid values, future t
 
   // Invalid dailyGoalMinutes
   await assertFails(
-    col.doc("bad_goal").set({
+    col.doc(DOC_ID).set({
       ...validCreatePayload(ALICE_UID),
       dailyGoalMinutes: 99,
     })
@@ -176,7 +176,7 @@ test("Security bounds: rejects spoofing, shadow fields, invalid values, future t
 
   // Oversized displayName
   await assertFails(
-    col.doc("bad_name").set({
+    col.doc(DOC_ID).set({
       ...validCreatePayload(ALICE_UID),
       displayName: "x".repeat(25),
     })
@@ -184,7 +184,7 @@ test("Security bounds: rejects spoofing, shadow fields, invalid values, future t
 
   // Tampered future timestamp
   await assertFails(
-    col.doc("future_ts").set({
+    col.doc(DOC_ID).set({
       ...validCreatePayload(ALICE_UID),
       updatedAt: new Date(Date.now() + 60000),
     })
@@ -219,4 +219,31 @@ test("Global default-deny blocks undeclared collections", async () => {
   const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
   await assertFails(aliceDb.collection("admins").doc(ALICE_UID).set({ role: "admin" }));
   await assertFails(aliceDb.collection("public_scores").get());
+});
+
+test("Current document enforces every vocabulary ID and rejects alternate progress docs", async () => {
+  const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const col = aliceDb.collection("users").doc(ALICE_UID).collection("progress");
+  await assertFails(col.doc("alternate").set(validCreatePayload(ALICE_UID)));
+  await assertFails(col.doc(DOC_ID).set({
+    ...validCreatePayload(ALICE_UID), bookmarkedWordIds: [1, "bad"]
+  }));
+  await assertFails(col.doc(DOC_ID).set({
+    ...validCreatePayload(ALICE_UID), mistakeWordIds: [301]
+  }));
+  await assertFails(col.doc(DOC_ID).set({
+    ...validCreatePayload(ALICE_UID), startedLessonIds: ["L01", "L99"]
+  }));
+  await assertFails(col.doc(DOC_ID).set({
+    ...validCreatePayload(ALICE_UID), srsMap: { 301: {} }
+  }));
+  const ref = col.doc(DOC_ID);
+  await assertSucceeds(ref.set({
+    ...validCreatePayload(ALICE_UID), studySecondsByDate: {"2026-12-27": 45},
+    resetId: "", resetClearBookmarks: false, appliedOperations: {"device": "operation"}
+  }));
+  await assertSucceeds(ref.update({
+    resetId: "reset-example", resetClearBookmarks: true,
+    appliedOperations: {"device": "operation2"}, updatedAt: new Date(Date.now() - 1000)
+  }));
 });
