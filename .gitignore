@@ -1,7 +1,8 @@
 *.iml
-.gradle
-.kotlin
+.gradle/
+.kotlin/
 /local.properties
+local.properties
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -9,9 +10,26 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
+Thumbs.db
 /captures
-.externalNativeBuild
-.cxx
-local.properties
+.externalNativeBuild/
+.cxx/
+
+# Build outputs & generated artifacts
+/build/
+/.build-outputs/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+*.log
+
+# Local secrets & signing keys (keep .env.example committed)
 .env
+.env.*
+!.env.example
 debug.keystore
+*.jks
+*.keystore
