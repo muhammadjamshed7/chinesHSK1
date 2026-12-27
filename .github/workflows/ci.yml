@@ -15,9 +15,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
       - name: Install SDK configured by Gradle
-        run: sdkmanager 'platforms;android-36.1' 'build-tools;36.1.0'
+        shell: bash
+        run: |
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -path '*/bin/sdkmanager' | sort -V | tail -1)"
+          test -x "$SDKMANAGER"
+          "$SDKMANAGER" --install 'platforms;android-36.1' 'build-tools;36.1.0'
       - uses: gradle/actions/setup-gradle@v4
       - name: Build, unit tests, lint
         run: bash gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug

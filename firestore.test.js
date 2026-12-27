@@ -237,6 +237,9 @@ test("Current document enforces every vocabulary ID and rejects alternate progre
   await assertFails(col.doc(DOC_ID).set({
     ...validCreatePayload(ALICE_UID), srsMap: { 301: {} }
   }));
+  await assertFails(col.doc(DOC_ID).set({
+    ...validCreatePayload(ALICE_UID), srsMap: { "1,2": {} }
+  }));
   const ref = col.doc(DOC_ID);
   await assertSucceeds(ref.set({
     ...validCreatePayload(ALICE_UID), studySecondsByDate: {"2026-12-27": 45},
