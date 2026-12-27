@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,22 +18,19 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.credentials.CredentialManager
 import com.example.R
 import com.example.ui.components.JimiCard
 import com.example.ui.components.PandaMascot
@@ -40,27 +38,15 @@ import com.example.ui.components.PandaMood
 import com.example.ui.theme.JimiTokens
 import com.example.ui.theme.jimiBackgroundBrush
 import com.example.util.GoogleSignInButton
-import com.example.util.attemptAutoSignIn
 
 @Composable
 fun AuthScreen(
     onAuthSuccess: () -> Unit,
+    onContinueOffline: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val credentialManager = remember(context) { CredentialManager.create(context) }
+    BackHandler(onBack = onContinueOffline)
     var errorMessage by remember { mutableStateOf<String?>(null) }
-
-    LaunchedEffect(Unit) {
-        attemptAutoSignIn(
-            context = context,
-            credentialManager = credentialManager,
-            onAuthSuccess = onAuthSuccess,
-            onUnauthenticated = { /* Leave interactive button visible */ },
-            scope = scope
-        )
-    }
 
     Box(
         contentAlignment = Alignment.Center,
@@ -113,6 +99,8 @@ fun AuthScreen(
                         },
                         onAuthError = { msg -> errorMessage = msg }
                     )
+
+                    TextButton(onClick = onContinueOffline) { Text(stringResource(R.string.auth_continue_offline)) }
 
                     if (!errorMessage.isNullOrBlank()) {
                         Spacer(modifier = Modifier.height(12.dp))

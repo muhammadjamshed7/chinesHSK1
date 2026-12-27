@@ -52,6 +52,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -101,10 +102,10 @@ fun QuizScreen(
 
     val view = LocalView.current
     val questions = session.questions
-    var currentIndex by remember(session) { mutableIntStateOf(0) }
-    var selectedOptionId by remember(session, currentIndex) { mutableStateOf<String?>(null) }
-    var correctCount by remember(session) { mutableIntStateOf(0) }
-    var finishedXp by remember(session) { mutableStateOf<Int?>(null) }
+    var currentIndex by rememberSaveable(session.id) { mutableIntStateOf(0) }
+    var selectedOptionId by rememberSaveable(session.id, currentIndex) { mutableStateOf<String?>(null) }
+    var correctCount by rememberSaveable(session.id) { mutableIntStateOf(0) }
+    var finishedXp by rememberSaveable(session.id) { mutableStateOf<Int?>(null) }
 
     val shakeOffset = remember { Animatable(0f) }
 
@@ -113,7 +114,7 @@ fun QuizScreen(
     val isCorrect = selectedOptionId == currentQuestion?.correctOptionId
 
     // Auto-speak listening questions when displayed
-    LaunchedEffect(currentQuestion?.id) {
+    LaunchedEffect(currentQuestion?.id, ttsState.isReady) {
         val q = currentQuestion ?: return@LaunchedEffect
         if (q.kind == QuizQuestionKind.LISTENING_WORD || q.kind == QuizQuestionKind.LISTENING_SENTENCE) {
             q.audioHanzi?.let { onSpeakHanzi(it, "quiz_auto_${q.id}") }
@@ -231,7 +232,7 @@ fun QuizScreen(
                             isCorrectOption = option.id == currentQuestion.correctOptionId,
                             showResult = isAnswered,
                             onClick = {
-                                if (!isAnswered) {
+                                if (selectedOptionId == null) {
                                     selectedOptionId = option.id
                                     val answeredCorrectly = option.id == currentQuestion.correctOptionId
                                     if (answeredCorrectly) {
@@ -318,7 +319,8 @@ private fun QuizPromptCard(
                         large = true
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    if (!ttsState.hasChineseVoice) {
+                    if (!ttsState.isReady || !ttsState.hasChineseVoice ||
+                        ttsState.failedKey in setOf("quiz_auto_${question.id}", "quiz_prompt_${question.id}")) {
                         Text(
                             text = audio,
                             style = if (question.kind == QuizQuestionKind.LISTENING_SENTENCE) {
@@ -564,6 +566,7 @@ fun QuizResultScreen(
 ) {
     val jimiColors = LocalJimiColors.current
     val stars = when {
+        isLesson && !com.example.util.QuizScoring.passed(correctCount, totalCount) -> 0
         correctCount >= totalCount -> 3
         correctCount >= (totalCount - 1).coerceAtLeast(1) -> 2
         else -> 1
@@ -602,14 +605,14 @@ fun QuizResultScreen(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = if (isLesson) "Lesson Complete!" else "Practice Complete!",
+                    text = if (isLesson && !com.example.util.QuizScoring.passed(correctCount, totalCount)) "Keep Practicing!" else if (isLesson) "Lesson Complete!" else "Practice Complete!",
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.primary,
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = title,
+                    text = if (isLesson && !com.example.util.QuizScoring.passed(correctCount, totalCount)) "Score at least 60% to unlock the next lesson." else title,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center

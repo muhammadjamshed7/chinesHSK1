@@ -44,12 +44,10 @@ import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.data.CloudLocalStore
 import com.example.data.FirestoreProgressRepository
 import com.example.data.GrammarGuide
 import com.example.ui.AppScreen
-import com.example.ui.CloudSyncUiState
 import com.example.ui.CloudSyncViewModel
 import com.example.ui.DatasetState
 import com.example.ui.JimiViewModel
@@ -84,8 +82,20 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.auth
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import android.os.SystemClock
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 
 class MainActivity : ComponentActivity() {
+    private var lastInteractionMs = SystemClock.elapsedRealtime()
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        lastInteractionMs = SystemClock.elapsedRealtime()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -110,14 +120,14 @@ class MainActivity : ComponentActivity() {
             }
 
             JimiTheme(darkTheme = isDarkMode) {
-                JimiAppRoot(viewModel = viewModel)
+                JimiAppRoot(viewModel = viewModel, lastInteraction = { lastInteractionMs })
             }
         }
     }
 }
 
 @Composable
-private fun JimiAppRoot(viewModel: JimiViewModel) {
+private fun JimiAppRoot(viewModel: JimiViewModel, lastInteraction: () -> Long) {
     val showSplash by viewModel.showSplash.collectAsStateWithLifecycle()
     val datasetState by viewModel.datasetState.collectAsStateWithLifecycle()
     val progress by viewModel.progress.collectAsStateWithLifecycle()
@@ -171,49 +181,78 @@ private fun JimiAppRoot(viewModel: JimiViewModel) {
     }
 
     val signedInUser = currentUser
-    if (signedInUser == null) {
+    val uid = signedInUser?.uid
+    val activeUid by viewModel.accountUid.collectAsStateWithLifecycle()
+    LaunchedEffect(uid) { viewModel.switchAccount(uid) }
+    // Never render another account's learning state while switching stores.
+    if (activeUid != uid) return
+
+    var showAuth by rememberSaveable { mutableStateOf(false) }
+    if (uid == null && showAuth) {
         AuthScreen(
             onAuthSuccess = {
+                showAuth = false
                 currentUser = runCatching { Firebase.auth.currentUser }.getOrNull()
-            }
+            },
+            onContinueOffline = { showAuth = false }
         )
         return
     }
 
-    val uid = signedInUser.uid
-    val appContext = LocalContext.current.applicationContext
+    val context = LocalContext.current
+    val appContext = context.applicationContext
     val credentialManager = remember(appContext) { CredentialManager.create(appContext) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val syncViewModel = remember(uid) {
+        uid?.let { account ->
+            runCatching {
+                CloudSyncViewModel(account, FirestoreProgressRepository(appContext, account), CloudLocalStore(appContext, account))
+            }.getOrNull()
+        }
+    }
+    val syncStatus = syncViewModel?.syncStatus?.collectAsStateWithLifecycle()?.value ?: SyncStatus.IDLE
+    val syncMessage = syncViewModel?.syncMessage?.collectAsStateWithLifecycle()?.value
+    LaunchedEffect(syncViewModel, lifecycleOwner) {
+        if (syncViewModel != null) lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            syncViewModel.run(viewModel)
+        }
+    }
 
-    key(uid) {
-        val syncViewModel: CloudSyncViewModel = viewModel(
-            key = uid,
-            factory = viewModelFactory {
-                initializer {
-                    CloudSyncViewModel(
-                        userId = uid,
-                        repository = FirestoreProgressRepository(appContext)
-                    )
-                }
-            }
-        )
-        val cloudState by syncViewModel.cloudState.collectAsStateWithLifecycle()
-        val syncStatus by syncViewModel.syncStatus.collectAsStateWithLifecycle()
-        val syncMessage by syncViewModel.syncMessage.collectAsStateWithLifecycle()
-
-        LaunchedEffect(cloudState) {
-            when (val state = cloudState) {
-                is CloudSyncUiState.Success -> {
-                    val snapshot = state.snapshot
-                    if (snapshot == null) {
-                        syncViewModel.uploadProgress(viewModel.buildCloudSnapshot(uid), silent = true)
-                    } else if (syncViewModel.shouldApplyCloudSnapshot(snapshot)) {
-                        viewModel.applyCloudSnapshot(snapshot)
+    // Measure time on learning screens only, while resumed and recently interacted with.
+    // Use elapsedRealtime to avoid changes to the wall clock distorting study duration.
+    val studying = when (val screen = currentScreen) {
+        is AppScreen.Main, is AppScreen.TutorChat -> false
+        is AppScreen.Quiz -> progress.history.none { it.id == screen.session.id }
+        else -> true
+    }
+    LaunchedEffect(uid, studying, lifecycleOwner) {
+        if (studying) lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            var previous = SystemClock.elapsedRealtime()
+            var accumulatedMs = 0L
+            var day = com.example.util.StorageManager.todayIso()
+            try {
+                while (true) {
+                    delay(5_000L)
+                    val now = SystemClock.elapsedRealtime()
+                    val activeUntil = lastInteraction() + 120_000L
+                    accumulatedMs += (minOf(now, activeUntil) - previous).coerceAtLeast(0L)
+                    previous = now
+                    val today = com.example.util.StorageManager.todayIso()
+                    if (accumulatedMs >= 30_000L || today != day) {
+                        viewModel.recordStudySeconds(uid, accumulatedMs / 1000, day)
+                        accumulatedMs %= 1000
+                        day = today
                     }
                 }
-                else -> Unit
+            } finally {
+                val now = SystemClock.elapsedRealtime()
+                accumulatedMs += (minOf(now, lastInteraction() + 120_000L) - previous).coerceAtLeast(0L)
+                viewModel.recordStudySeconds(uid, accumulatedMs / 1000, day)
             }
         }
+    }
 
+    key(uid) {
         when (val ds = datasetState) {
         is DatasetState.Loading -> {
             Box(
@@ -572,25 +611,32 @@ private fun JimiAppRoot(viewModel: JimiViewModel) {
                                     onUpdateDarkMode = viewModel::updateDarkMode,
                                     onResetProgress = { clearBookmarks ->
                                         viewModel.resetProgress(clearBookmarks)
-                                        syncViewModel.deleteCloudProgress()
+                                        syncViewModel?.requestSync()
                                     },
                                     onOpenSupport = { showSupportSheet = true },
-                                    accountEmail = signedInUser.email ?: signedInUser.displayName,
-                                    syncStatusText = when (val cs = cloudState) {
-                                        is CloudSyncUiState.Error -> cs.message
-                                        else -> syncMessage
-                                    },
+                                    accountEmail = signedInUser?.email ?: signedInUser?.displayName,
+                                    syncStatusText = syncMessage ?: if (uid != null && syncViewModel == null) "Cloud sync is not configured." else null,
                                     isSyncing = syncStatus == SyncStatus.SYNCING,
-                                    onSyncNow = {
-                                        syncViewModel.uploadProgress(viewModel.buildCloudSnapshot(uid))
-                                    },
-                                    onSignOut = {
+                                    onSyncNow = syncViewModel?.let { coordinator -> { coordinator.requestSync() } },
+                                    onSignIn = if (uid == null) { { showAuth = true } } else null,
+                                    onImportGuest = if (uid != null && syncStatus == SyncStatus.SYNCED && viewModel.canImportGuestProgress()) {
+                                        { if (viewModel.importGuestProgress()) syncViewModel?.requestSync() }
+                                    } else null,
+                                    onDeleteAccount = syncViewModel?.let { coordinator -> {
+                                        coroutineScope.launch {
+                                            if (coordinator.deleteAccount(context)) {
+                                                signOutFromFirebase(credentialManager, coroutineScope)
+                                            }
+                                        }
+                                        Unit
+                                    } },
+                                    onSignOut = if (uid != null) { {
                                         signOutFromFirebase(
                                             credentialManager = credentialManager,
                                             scope = coroutineScope,
-                                            onBeforeSignOut = { syncViewModel.prepareForSignOut() }
+                                            onBeforeSignOut = { syncViewModel?.prepareForSignOut() }
                                         )
-                                    }
+                                    } } else null
                                 )
                             }
                         }

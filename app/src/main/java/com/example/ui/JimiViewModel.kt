@@ -7,6 +7,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.AiModelConfig
 import com.example.data.CloudProgressSnapshot
+import com.example.data.CloudLocalStore
 import com.example.data.GrammarTopic
 import com.example.data.HanziStrokeData
 import com.example.data.HanziStrokeRepository
@@ -17,6 +18,8 @@ import com.example.data.HskWord
 import com.example.data.TutorAiRepository
 import com.example.data.TutorChatMessage
 import com.example.ui.components.JimiTab
+import com.example.util.AccountStorage
+import com.example.util.QuizScoring
 import com.example.util.FeedbackHelper
 import com.example.util.GrammarProgressStore
 import com.example.util.LessonCompletion
@@ -63,7 +66,8 @@ data class ActiveQuizSession(
     val mode: QuizSessionMode,
     val title: String,
     val lessonId: String? = null,
-    val questions: List<QuizQuestion>
+    val questions: List<QuizQuestion>,
+    val id: String = UUID.randomUUID().toString()
 )
 
 sealed interface AppScreen {
@@ -92,10 +96,15 @@ data class TutorChatUiState(
 
 class JimiViewModel(application: Application) : AndroidViewModel(application) {
     private val dataRepo = HskDataRepository(application)
-    private val storage = StorageManager(application)
-    private val grammarStore = GrammarProgressStore(application)
-    private val bookmarksStore = StudyBookmarksStore(application)
-    private val writingStore = WritingProgressStore(application)
+    private val _accountUid = MutableStateFlow(AccountStorage.firebaseUid())
+    val accountUid: StateFlow<String?> = _accountUid.asStateFlow()
+    private var storage = StorageManager(application, _accountUid.value)
+    private var grammarStore = GrammarProgressStore(application, _accountUid.value)
+    private var bookmarksStore = StudyBookmarksStore(application, _accountUid.value)
+    private var writingStore = WritingProgressStore(application, _accountUid.value)
+    private var cloudLocalStore = _accountUid.value?.let { CloudLocalStore(application, it) }
+    private val _syncRevision = MutableStateFlow(0L)
+    val syncRevision: StateFlow<Long> = _syncRevision.asStateFlow()
     private val strokeRepo = HanziStrokeRepository(application)
     private val ttsManager = TtsManager(application)
     private val tutorRepo = TutorAiRepository(application)
@@ -165,8 +174,98 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
     private var lastTutorSendMs: Long = 0L
 
     init {
+        AccountStorage.setActiveUid(application, _accountUid.value)
+        restoreAccountJournal()
         loadData()
         StudyReminderScheduler.reconcileFromStorage(application)
+    }
+
+    fun switchAccount(uid: String?) {
+        if (_accountUid.value == uid) return
+        val app = getApplication<Application>()
+        ttsManager.stop()
+        clearTutorChat()
+        _tutorState.value = _tutorState.value.copy(contextWord = null)
+        _backStack.value = listOf(AppScreen.Main)
+        _selectedTab.value = JimiTab.HOME
+        storage = StorageManager(app, uid)
+        grammarStore = GrammarProgressStore(app, uid)
+        bookmarksStore = StudyBookmarksStore(app, uid)
+        writingStore = WritingProgressStore(app, uid)
+        cloudLocalStore = uid?.let { CloudLocalStore(app, it) }
+        val local = storage.load()
+        val dataset = (_datasetState.value as? DatasetState.Ready)?.dataset
+        _progress.value = if (dataset == null) local else storage.reconcileWithDataset(
+            local, dataset.lessonIndexById.keys, dataset.wordById.keys)
+        _completedGrammarIds.value = grammarStore.loadCompletedIds()
+        _bookmarkedWordIds.value = bookmarksStore.loadBookmarkedIds()
+        _mistakeWordIds.value = bookmarksStore.loadMistakeIds()
+        _masteredWritingWordIds.value = writingStore.loadMasteredWordIds()
+        _practicedHanziChars.value = writingStore.loadPracticedChars()
+        _accountUid.value = uid
+        restoreAccountJournal()
+        AccountStorage.setActiveUid(app, uid)
+        StudyReminderScheduler.reconcileFromStorage(app)
+        _syncRevision.value++
+    }
+
+    private fun restoreAccountJournal() {
+        runCatching { cloudLocalStore?.local() }.onSuccess { snapshot ->
+            if (snapshot != null) applyCloudSnapshot(snapshot)
+        }.onFailure { Log.w(TAG, "Unable to restore account journal; local mirrors retained.") }
+    }
+
+    private fun persistLocalChange() {
+        _accountUid.value?.let { uid ->
+            cloudLocalStore?.saveLocal(buildCloudSnapshot(uid))
+        }
+        _syncRevision.value++
+    }
+
+    /** Import is explicit and only supported into an empty, server-confirmed account. */
+    fun canImportGuestProgress(): Boolean {
+        val store = cloudLocalStore ?: return false
+        val baseline = runCatching { store.baseline() }.getOrNull() ?: return false
+        val current = buildCloudSnapshot(baseline.userId)
+        fun hasProgress(s: CloudProgressSnapshot) = s.totalXp > 0 || s.completedLessons.isNotEmpty() ||
+            s.startedLessonIds.isNotEmpty() || s.studyDates.isNotEmpty() || s.srsMap.isNotEmpty() ||
+            s.bookmarkedWordIds.isNotEmpty() || s.completedGrammarIds.isNotEmpty() ||
+            s.mistakeWordIds.isNotEmpty() || s.masteredWritingWordIds.isNotEmpty() ||
+            s.practicedHanziChars.isNotEmpty()
+        return !hasProgress(baseline) && !hasProgress(current) &&
+            hasProgress(guestSnapshot(baseline.userId))
+    }
+
+    private fun guestSnapshot(uid: String): CloudProgressSnapshot {
+        val app = getApplication<Application>()
+        return CloudProgressSnapshot.fromLocal(uid, StorageManager(app).load(),
+            GrammarProgressStore(app).loadCompletedIds(), StudyBookmarksStore(app).loadBookmarkedIds(),
+            StudyBookmarksStore(app).loadMistakeIds(), WritingProgressStore(app).loadMasteredWordIds(),
+            WritingProgressStore(app).loadPracticedChars())
+    }
+
+    fun importGuestProgress(): Boolean {
+        val uid = _accountUid.value ?: return false
+        if (!canImportGuestProgress()) return false
+        val guest = guestSnapshot(uid)
+        val current = buildCloudSnapshot(uid)
+        applyCloudSnapshot(guest.copy(resetId = current.resetId, resetClearBookmarks = current.resetClearBookmarks))
+        persistLocalChange()
+        return true
+    }
+
+    fun recordStudySeconds(uid: String?, seconds: Long, date: String = StorageManager.todayIso()) {
+        if (_accountUid.value != uid || seconds <= 0) return
+        updateProgress { current ->
+            val duration = (current.studySecondsByDate[date] ?: 0L) + seconds
+            val dates = (current.studyDates + date).distinct().sorted()
+            current.copy(
+                studySecondsByDate = (current.studySecondsByDate + (date to duration.coerceAtMost(86400L)))
+                    .toSortedMap().entries.toList().takeLast(400).associate { it.toPair() },
+                studyDates = dates,
+                streak = StorageManager.computeStreak(dates)
+            )
+        }
     }
 
     fun finishSplash() {
@@ -185,6 +284,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
                 )
                 if (reconciled != _progress.value) {
                     _progress.value = reconciled
+                    persistLocalChange()
                 }
                 _datasetState.value = DatasetState.Ready(dataset)
             } catch (e: Exception) {
@@ -270,6 +370,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
         val updated = if (topicId in current) current - topicId else current + topicId
         _completedGrammarIds.value = updated
         grammarStore.saveCompletedIds(updated)
+        persistLocalChange()
     }
 
     fun openSentenceBuilder(topicId: String? = null, title: String = "Sentence Unscramble") {
@@ -300,6 +401,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
             val updated = current + ch
             _practicedHanziChars.value = updated
             writingStore.savePracticedChars(updated)
+            persistLocalChange()
         }
     }
 
@@ -315,7 +417,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
             updateProgress { progress ->
                 val newDates = (progress.studyDates + todayIso).distinct().sorted()
                 val entry = StudyHistoryEntry(
-                    id = UUID.randomUUID().toString(),
+                    id = "writing_${word.id}_${progress.resetId}",
                     dateIso = todayIso,
                     title = "Write ${word.hanzi}",
                     mode = "Hanzi Writing",
@@ -345,6 +447,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
         val updated = if (wordId in current) current - wordId else current + wordId
         _bookmarkedWordIds.value = updated
         bookmarksStore.saveBookmarkedIds(updated)
+        persistLocalChange()
     }
 
     fun recordMistakeWord(wordId: Int) {
@@ -353,6 +456,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
             val updated = current + wordId
             _mistakeWordIds.value = updated
             bookmarksStore.saveMistakeIds(updated)
+            persistLocalChange()
         }
     }
 
@@ -362,6 +466,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
             val updated = current - wordId
             _mistakeWordIds.value = updated
             bookmarksStore.saveMistakeIds(updated)
+            persistLocalChange()
         }
     }
 
@@ -486,6 +591,8 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
         correctCount: Int,
         totalCount: Int
     ): Int {
+        if (totalCount != session.questions.size || totalCount <= 0 || correctCount !in 0..totalCount) return 0
+        _progress.value.history.firstOrNull { it.id == session.id }?.let { return it.xpEarned }
         val baseXp = if (session.mode == QuizSessionMode.LESSON) 10 else 5
         val bonusXp = correctCount * 3
         val xpEarned = baseXp + bonusXp
@@ -502,8 +609,8 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
             val newCompleted = current.completedLessons.toMutableMap()
             val newStarted = current.startedLessonIds.toMutableSet()
 
-            if (session.lessonId != null) {
-                newStarted.add(session.lessonId)
+            if (session.lessonId != null) newStarted.add(session.lessonId)
+            if (session.lessonId != null && QuizScoring.passed(correctCount, totalCount)) {
                 val prev = newCompleted[session.lessonId]
                 newCompleted[session.lessonId] = LessonCompletion(
                     lessonId = session.lessonId,
@@ -514,7 +621,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
             }
 
             val entry = StudyHistoryEntry(
-                id = UUID.randomUUID().toString(),
+                id = session.id,
                 dateIso = todayIso,
                 title = session.title,
                 mode = session.mode.label,
@@ -672,99 +779,62 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
                 name = current.name,
                 dailyGoalMinutes = current.dailyGoalMinutes,
                 reminderEnabled = current.reminderEnabled,
-                darkMode = themeManager.isDarkMode.value
+                darkMode = themeManager.isDarkMode.value,
+                resetId = UUID.randomUUID().toString(),
+                resetClearBookmarks = clearBookmarks
             )
         }
     }
 
-    fun buildCloudSnapshot(uid: String): CloudProgressSnapshot = CloudProgressSnapshot.fromLocal(
-        uid = uid,
-        progress = _progress.value,
-        completedGrammarIds = _completedGrammarIds.value,
-        bookmarkedWordIds = _bookmarkedWordIds.value,
-        mistakeWordIds = _mistakeWordIds.value,
-        masteredWritingWordIds = _masteredWritingWordIds.value,
-        practicedHanziChars = _practicedHanziChars.value
-    )
+    fun buildCloudSnapshot(uid: String): CloudProgressSnapshot {
+        check(_accountUid.value == uid)
+        return CloudProgressSnapshot.fromLocal(
+            uid = uid,
+            progress = _progress.value.copy(reminderEnabled = false),
+            completedGrammarIds = _completedGrammarIds.value,
+            bookmarkedWordIds = _bookmarkedWordIds.value,
+            mistakeWordIds = _mistakeWordIds.value,
+            masteredWritingWordIds = _masteredWritingWordIds.value,
+            practicedHanziChars = _practicedHanziChars.value
+        )
+    }
 
+    /** Only the active account's acknowledged/rebased working copy can be applied. */
     fun applyCloudSnapshot(snapshot: CloudProgressSnapshot) {
-        val mergedGrammar = _completedGrammarIds.value + snapshot.completedGrammarIds
-        if (mergedGrammar != _completedGrammarIds.value) {
-            _completedGrammarIds.value = mergedGrammar
-            grammarStore.saveCompletedIds(mergedGrammar)
-        }
+        if (snapshot.userId != _accountUid.value) return
+        val dataset = (_datasetState.value as? DatasetState.Ready)?.dataset
+        val ids = dataset?.wordById?.keys
+        fun validWords(values: List<Int>) = values.filter { ids == null || it in ids }.toSet()
+        _completedGrammarIds.value = snapshot.completedGrammarIds.toSet()
+        grammarStore.saveCompletedIds(_completedGrammarIds.value)
+        _bookmarkedWordIds.value = validWords(snapshot.bookmarkedWordIds)
+        bookmarksStore.saveBookmarkedIds(_bookmarkedWordIds.value)
+        _mistakeWordIds.value = validWords(snapshot.mistakeWordIds)
+        bookmarksStore.saveMistakeIds(_mistakeWordIds.value)
+        _masteredWritingWordIds.value = validWords(snapshot.masteredWritingWordIds)
+        writingStore.saveMasteredWordIds(_masteredWritingWordIds.value)
+        _practicedHanziChars.value = snapshot.practicedHanziChars.toSet()
+        writingStore.savePracticedChars(_practicedHanziChars.value)
 
-        val mergedBookmarks = _bookmarkedWordIds.value + snapshot.bookmarkedWordIds
-        if (mergedBookmarks != _bookmarkedWordIds.value) {
-            _bookmarkedWordIds.value = mergedBookmarks
-            bookmarksStore.saveBookmarkedIds(mergedBookmarks)
-        }
-
-        val mergedMistakes = _mistakeWordIds.value + snapshot.mistakeWordIds
-        if (mergedMistakes != _mistakeWordIds.value) {
-            _mistakeWordIds.value = mergedMistakes
-            bookmarksStore.saveMistakeIds(mergedMistakes)
-        }
-
-        val mergedWriting = _masteredWritingWordIds.value + snapshot.masteredWritingWordIds
-        if (mergedWriting != _masteredWritingWordIds.value) {
-            _masteredWritingWordIds.value = mergedWriting
-            writingStore.saveMasteredWordIds(mergedWriting)
-        }
-
-        val mergedChars = _practicedHanziChars.value + snapshot.practicedHanziChars
-        if (mergedChars != _practicedHanziChars.value) {
-            _practicedHanziChars.value = mergedChars
-            writingStore.savePracticedChars(mergedChars)
-        }
-
-        updateProgress { current ->
-            val mergedLessons = current.completedLessons.toMutableMap()
-            snapshot.completedLessons.forEach { (lessonId, incoming) ->
-                val prev = mergedLessons[lessonId]
-                if (prev == null || incoming.stars > prev.stars || incoming.bestScore > prev.bestScore) {
-                    mergedLessons[lessonId] = LessonCompletion(
-                        lessonId = lessonId,
-                        stars = maxOf(prev?.stars ?: 0, incoming.stars).coerceIn(1, 3),
-                        bestScore = maxOf(prev?.bestScore ?: 0, incoming.bestScore),
-                        completedAtIso = incoming.completedAtIso.ifBlank { prev?.completedAtIso.orEmpty() }
-                    )
-                }
-            }
-
-            val mergedSrs = current.srsMap.toMutableMap()
-            snapshot.srsMap.forEach { (wordId, incoming) ->
-                val prev = mergedSrs[wordId]
-                if (prev == null || incoming.lastReviewedEpochDay >= prev.lastReviewedEpochDay) {
-                    mergedSrs[wordId] = incoming
-                }
-            }
-
-            val mergedDates = (current.studyDates + snapshot.studyDates).distinct().sorted()
-            val mergedHistory = (current.history + snapshot.history)
-                .distinctBy { it.id.ifBlank { "${it.dateIso}_${it.title}_${it.xpEarned}" } }
-                .sortedByDescending { it.dateIso }
-                .take(MAX_HISTORY_ENTRIES)
-
-            val resolvedName = if (current.name == "Jimi" && snapshot.displayName.isNotBlank()) {
-                snapshot.displayName.trim().take(24)
-            } else {
-                current.name
-            }
-
-            current.copy(
-                name = resolvedName,
-                dailyGoalMinutes = snapshot.dailyGoalMinutes.takeIf { it in listOf(10, 20, 30) }
-                    ?: current.dailyGoalMinutes,
-                completedLessons = mergedLessons,
-                startedLessonIds = current.startedLessonIds + snapshot.startedLessonIds,
-                totalXp = maxOf(current.totalXp, snapshot.totalXp),
-                studyDates = mergedDates,
-                streak = StorageManager.computeStreak(mergedDates),
-                srsMap = mergedSrs,
-                history = mergedHistory
-            )
-        }
+        val current = _progress.value
+        val lessonIds = dataset?.lessonIndexById?.keys
+        val updated = current.copy(
+            name = snapshot.displayName,
+            dailyGoalMinutes = snapshot.dailyGoalMinutes,
+            // Reminders are device-specific: do not enable a notification without local consent.
+            completedLessons = snapshot.completedLessons.filterKeys { lessonIds == null || it in lessonIds },
+            startedLessonIds = snapshot.startedLessonIds.filter { lessonIds == null || it in lessonIds }.toSet(),
+            totalXp = snapshot.totalXp,
+            studyDates = snapshot.studyDates,
+            streak = StorageManager.computeStreak(snapshot.studyDates),
+            srsMap = snapshot.srsMap.filterKeys { ids == null || it in ids },
+            history = snapshot.history.take(MAX_HISTORY_ENTRIES),
+            studySecondsByDate = snapshot.studySecondsByDate,
+            resetId = snapshot.resetId,
+            resetClearBookmarks = snapshot.resetClearBookmarks
+        )
+        _progress.value = updated
+        storage.save(updated)
     }
 
     // --- TTS ---
@@ -837,14 +907,14 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
         _tutorState.value = _tutorState.value.copy(isOnline = tutorRepo.isOnline())
     }
 
-    fun sendTutorMessage(displayText: String, modelPrompt: String = displayText) {
+    fun sendTutorMessage(displayText: String, modelPrompt: String = displayText): Boolean {
         val safeDisplay = TutorAiRepository.sanitizeUserPrompt(displayText)
         val safePrompt = TutorAiRepository.sanitizeUserPrompt(modelPrompt)
-        if (safeDisplay.isEmpty() || safePrompt.isEmpty() || _tutorState.value.isStreaming) return
+        if (safeDisplay.isEmpty() || safePrompt.isEmpty() || _tutorState.value.isStreaming) return false
 
         val nowMs = SystemClock.elapsedRealtime()
         if (lastTutorSendMs > 0L && (nowMs - lastTutorSendMs) < AiModelConfig.REQUEST_COOLDOWN_MS) {
-            return
+            return false
         }
         lastTutorSendMs = nowMs
 
@@ -865,13 +935,13 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
                 isError = true
             )
             _tutorState.value = _tutorState.value.copy(
-                messages = _tutorState.value.messages + userMsg + offlineReply,
+                messages = (_tutorState.value.messages + userMsg + offlineReply).takeLast(100),
                 isStreaming = false
             )
-            return
+            return true
         }
 
-        val priorHistory = _tutorState.value.messages
+        val priorHistory = _tutorState.value.messages.takeLast(98)
         val assistantMsgId = UUID.randomUUID().toString()
         val placeholderAssistant = TutorChatMessage(
             id = assistantMsgId,
@@ -911,6 +981,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         }
+        return true
     }
 
     fun clearTutorChat() {
@@ -932,8 +1003,11 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun updateProgress(transform: (UserProgress) -> UserProgress) {
         val updated = transform(_progress.value)
-        _progress.value = updated
-        storage.save(updated)
+        if (updated != _progress.value) {
+            _progress.value = updated
+            storage.save(updated)
+            persistLocalChange()
+        }
     }
 
     override fun onCleared() {

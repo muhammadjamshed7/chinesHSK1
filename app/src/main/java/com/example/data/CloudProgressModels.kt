@@ -32,14 +32,23 @@ data class CloudProgressSnapshot(
     val srsMap: Map<Int, SrsCardState> = emptyMap(),
     val history: List<StudyHistoryEntry> = emptyList(),
     val createdAt: Timestamp? = null,
-    val updatedAt: Timestamp? = null
+    val updatedAt: Timestamp? = null,
+    val studySecondsByDate: Map<String, Long> = emptyMap(),
+    val resetId: String = "",
+    val resetClearBookmarks: Boolean = false,
+    val appliedOperations: Map<String, String> = emptyMap()
 ) {
-    fun toCreateMap(ownerUid: String): Map<String, Any> = buildMutableMap().toMutableMap().apply {
+    fun toCreateMap(ownerUid: String): Map<String, Any> = toUpdateMap().toMutableMap().apply {
         put("userId", ownerUid)
         put("createdAt", FieldValue.serverTimestamp())
     }
 
-    fun toUpdateMap(): Map<String, Any> = buildMutableMap()
+    fun toUpdateMap(): Map<String, Any> = toLocalMap() - "userId" + ("updatedAt" to FieldValue.serverTimestamp())
+
+    fun toLocalMap(): Map<String, Any> = buildMutableMap() + ("userId" to userId)
+
+    /** Ignore server timestamps and receipts when checking editable learning data. */
+    fun contentOnly(): CloudProgressSnapshot = copy(createdAt = null, updatedAt = null, appliedOperations = emptyMap())
 
     private fun buildMutableMap(): Map<String, Any> {
         val safeName = displayName.trim().take(24).ifBlank { "Jimi" }
@@ -78,7 +87,7 @@ data class CloudProgressSnapshot(
             "reminderEnabled" to reminderEnabled,
             "totalXp" to totalXp.coerceIn(0, 10_000_000),
             "streak" to streak.coerceIn(0, 36_500),
-            "studyDates" to studyDates.distinct().sorted().take(3650),
+            "studyDates" to studyDates.distinct().sorted().takeLast(3650),
             "completedLessons" to safeLessons,
             "startedLessonIds" to startedLessonIds.distinct().take(200),
             "completedGrammarIds" to completedGrammarIds.distinct().take(100),
@@ -88,7 +97,11 @@ data class CloudProgressSnapshot(
             "practicedHanziChars" to practicedHanziChars.distinct().take(500),
             "srsMap" to safeSrs,
             "history" to safeHistory,
-            "updatedAt" to FieldValue.serverTimestamp()
+            "studySecondsByDate" to studySecondsByDate.toSortedMap().entries.toList().takeLast(400)
+                .associate { it.key to it.value.coerceIn(0L, 86400L) },
+            "resetId" to resetId.take(64),
+            "resetClearBookmarks" to resetClearBookmarks,
+            "appliedOperations" to appliedOperations
         )
     }
 
@@ -109,7 +122,7 @@ data class CloudProgressSnapshot(
             reminderEnabled = progress.reminderEnabled,
             totalXp = progress.totalXp.coerceIn(0, 10_000_000),
             streak = progress.streak.coerceIn(0, 36_500),
-            studyDates = progress.studyDates.distinct().sorted().take(3650),
+            studyDates = progress.studyDates.distinct().sorted().takeLast(3650),
             completedLessons = progress.completedLessons,
             startedLessonIds = progress.startedLessonIds.toList().sorted().take(200),
             completedGrammarIds = completedGrammarIds.toList().sorted().take(100),
@@ -118,13 +131,23 @@ data class CloudProgressSnapshot(
             masteredWritingWordIds = masteredWritingWordIds.toList().sorted().take(500),
             practicedHanziChars = practicedHanziChars.toList().sorted().take(500),
             srsMap = progress.srsMap,
-            history = progress.history.take(MAX_HISTORY_ENTRIES)
+            history = progress.history.take(MAX_HISTORY_ENTRIES),
+            studySecondsByDate = progress.studySecondsByDate,
+            resetId = progress.resetId,
+            resetClearBookmarks = progress.resetClearBookmarks
         )
 
         @Suppress("UNCHECKED_CAST")
         fun fromDocumentSnapshot(snapshot: DocumentSnapshot): CloudProgressSnapshot? {
             if (!snapshot.exists()) return null
-            val data = snapshot.getData(DocumentSnapshot.ServerTimestampBehavior.ESTIMATE) ?: return null
+            val data = snapshot.getData(DocumentSnapshot.ServerTimestampBehavior.NONE) ?: return null
+            return fromMap(data).copy(
+                createdAt = snapshot.getTimestamp("createdAt"),
+                updatedAt = snapshot.getTimestamp("updatedAt")
+            )
+        }
+
+        fun fromMap(data: Map<String, Any?>): CloudProgressSnapshot {
 
             val completedMap = (data["completedLessons"] as? Map<*, *>)?.mapNotNull { (k, v) ->
                 val lessonId = k as? String ?: return@mapNotNull null
@@ -183,8 +206,16 @@ data class CloudProgressSnapshot(
                 practicedHanziChars = (data["practicedHanziChars"] as? List<*>)?.mapNotNull { it as? String } ?: emptyList(),
                 srsMap = srsMap,
                 history = historyList.take(MAX_HISTORY_ENTRIES),
-                createdAt = snapshot.getTimestamp("createdAt", DocumentSnapshot.ServerTimestampBehavior.ESTIMATE),
-                updatedAt = snapshot.getTimestamp("updatedAt", DocumentSnapshot.ServerTimestampBehavior.ESTIMATE)
+                studySecondsByDate = (data["studySecondsByDate"] as? Map<*, *>)?.mapNotNull { (k, v) ->
+                    val day = k as? String ?: return@mapNotNull null
+                    val duration = (v as? Number)?.toLong() ?: return@mapNotNull null
+                    if (runCatching { java.time.LocalDate.parse(day) }.isFailure) null else day to duration.coerceIn(0L, 86400L)
+                }?.toMap().orEmpty(),
+                resetId = (data["resetId"] as? String).orEmpty().take(64),
+                resetClearBookmarks = data["resetClearBookmarks"] as? Boolean ?: false,
+                appliedOperations = (data["appliedOperations"] as? Map<*, *>)?.mapNotNull { (k, v) ->
+                    if (k is String && v is String) k to v else null
+                }?.toMap().orEmpty()
             )
         }
     }

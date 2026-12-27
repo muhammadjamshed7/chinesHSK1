@@ -19,7 +19,7 @@ private const val TAG = "StudyReminderReceiver"
 class StudyReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         if (!StudyReminderScheduler.hasNotificationPermission(context)) return
-        val progress = StorageManager(context).load()
+        val progress = StorageManager(context, AccountStorage.activeUid(context)).load()
         if (!progress.reminderEnabled) {
             StudyReminderScheduler.cancel(context)
             return

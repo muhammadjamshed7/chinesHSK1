@@ -5,96 +5,61 @@ import com.example.R
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.FirebaseFirestoreException
+import com.google.firebase.firestore.MetadataChanges
+import com.google.firebase.firestore.Source
 import com.google.firebase.firestore.snapshots
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.emitAll
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 
-private const val PROGRESS_DOC_ID = "current"
+class FirestoreProgressRepository(private val db: FirebaseFirestore, private val uid: String) {
+    constructor(context: Context, uid: String) : this(
+        FirebaseFirestore.getInstance(context.applicationContext.getString(R.string.firestore_database_id)), uid)
 
-class FirestoreProgressRepository(private val db: FirebaseFirestore) {
-    constructor(context: Context) : this(
-        FirebaseFirestore.getInstance(
-            context.applicationContext.getString(R.string.firestore_database_id)
-        )
-    )
-
-    private val auth = Firebase.auth
-
-    private fun requireUserId(): String {
-        val uid = auth.currentUser?.uid
-        if (uid.isNullOrBlank()) {
-            throw IllegalStateException("User must be signed in with Google before accessing Firestore.")
-        }
-        return uid
+    private fun requireOwner() {
+        check(Firebase.auth.currentUser?.uid == uid) { "The signed-in account changed." }
     }
 
-    private fun progressDoc(uid: String) =
-        db.collection("users").document(uid).collection("progress").document(PROGRESS_DOC_ID)
+    private val doc get() = db.collection("users").document(uid).collection("progress").document("current")
 
-    fun observeProgress(expectedUid: String): Flow<CloudProgressSnapshot?> = flow {
-        val uid = requireUserId()
-        require(uid == expectedUid) { "Authenticated user does not match requested sync scope." }
-        val docRef = progressDoc(uid)
-        val path = docRef.path
+    fun serverChanges(): Flow<Unit> = doc.snapshots(MetadataChanges.INCLUDE)
+        .filter { !it.metadata.isFromCache && !it.metadata.hasPendingWrites() }
+        .map { requireOwner() }
 
-        emitAll(
-            docRef.snapshots()
-                .map { snapshot -> CloudProgressSnapshot.fromDocumentSnapshot(snapshot) }
-                .catch { error ->
-                    val firestoreError = generateSequence(error) { it.cause }
-                        .filterIsInstance<FirebaseFirestoreException>()
-                        .firstOrNull()
-                    if (firestoreError == null && error is CancellationException) throw error
-                    val exceptionToLog = firestoreError ?: (error as? Exception)
-                    if (exceptionToLog != null && auth.currentUser?.uid == uid) {
-                        handleFirestoreError(exceptionToLog, OperationType.GET, path)
-                    }
-                    throw error
-                }
-        )
+    suspend fun readServer(): CloudProgressSnapshot? {
+        requireOwner()
+        return CloudProgressSnapshot.fromDocumentSnapshot(doc.get(Source.SERVER).await())
+            ?.also { check(it.userId == uid) }
     }
 
-    suspend fun saveProgress(snapshot: CloudProgressSnapshot): Result<Unit> {
-        var docPath = "users/${auth.currentUser?.uid ?: "unauthenticated"}/progress/$PROGRESS_DOC_ID"
-        return try {
-            val uid = requireUserId()
-            val docRef = progressDoc(uid)
-            docPath = docRef.path
-
-            val existing = docRef.get().await()
-            if (existing.exists()) {
-                docRef.update(snapshot.toUpdateMap()).await()
-            } else {
-                docRef.set(snapshot.toCreateMap(uid)).await()
-            }
-            Result.success(Unit)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            handleFirestoreError(e, OperationType.WRITE, docPath)
-            Result.failure(e)
-        }
+    suspend fun commit(
+        baseline: CloudProgressSnapshot?,
+        pending: CloudLocalStore.Pending,
+        deviceId: String
+    ): CloudProgressSnapshot {
+        requireOwner()
+        check(pending.target.userId == uid)
+        val result = db.runTransaction { transaction ->
+            requireOwner()
+            val document = transaction.get(doc)
+            val remote = CloudProgressSnapshot.fromDocumentSnapshot(document)?.also { check(it.userId == uid) }
+            if (remote != null && remote.appliedOperations[deviceId] == pending.id) return@runTransaction remote
+            val merged = CloudProgressMerge.combine(if (remote == null) null else baseline, pending.target, remote)
+            // Do not evict receipts: losing one can cause a retried operation to be applied twice.
+            val receipts = (remote?.appliedOperations.orEmpty() + (deviceId to pending.id))
+            check(receipts.size <= 100) { "This account has too many synced installations." }
+            val final = merged.copy(userId = uid, appliedOperations = receipts)
+            if (document.exists()) transaction.update(doc, final.toUpdateMap())
+            else transaction.set(doc, final.toCreateMap(uid))
+            final
+        }.await()
+        requireOwner()
+        return result
     }
 
-    suspend fun deleteProgress(): Result<Unit> {
-        var docPath = "users/${auth.currentUser?.uid ?: "unauthenticated"}/progress/$PROGRESS_DOC_ID"
-        return try {
-            val uid = requireUserId()
-            val docRef = progressDoc(uid)
-            docPath = docRef.path
-            docRef.delete().await()
-            Result.success(Unit)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            handleFirestoreError(e, OperationType.DELETE, docPath)
-            Result.failure(e)
-        }
+    suspend fun deleteProgress() {
+        requireOwner()
+        doc.delete().await()
     }
 }

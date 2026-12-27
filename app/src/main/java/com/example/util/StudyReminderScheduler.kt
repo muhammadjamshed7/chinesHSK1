@@ -90,7 +90,7 @@ object StudyReminderScheduler {
     }
 
     fun reconcileFromStorage(context: Context) {
-        val enabled = StorageManager(context).load().reminderEnabled
+        val enabled = StorageManager(context, AccountStorage.activeUid(context)).load().reminderEnabled
         if (enabled && hasNotificationPermission(context)) {
             scheduleDaily(context)
         } else {

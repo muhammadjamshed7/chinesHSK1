@@ -13,9 +13,9 @@ private const val KEY_MISTAKE_IDS = "mistake_word_ids"
  * Separate offline SharedPreferences store for starred/bookmarked HSK 1 words
  * and auto-saved quiz mistakes. Leaves StorageManager's schema untouched.
  */
-class StudyBookmarksStore(context: Context) {
+class StudyBookmarksStore(context: Context, uid: String? = null) {
     private val prefs = try {
-        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        context.applicationContext.getSharedPreferences(AccountStorage.scopedName(PREFS_NAME, uid), Context.MODE_PRIVATE)
     } catch (e: Exception) {
         Log.e(TAG, "Failed to open bookmarks SharedPreferences", e)
         null

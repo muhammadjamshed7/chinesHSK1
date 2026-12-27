@@ -1,10 +1,10 @@
 <resources>
     <string name="app_name">Jimi</string>
-    <string name="tutor_privacy_notice">Messages sent to Ask the Tutor are processed online by Google Firebase AI Logic. Your lessons, progress, and bookmarks stay stored locally on this device.</string>
+    <string name="tutor_privacy_notice">Messages sent to Ask the Tutor are processed online by Google Firebase AI Logic. Lesson content is stored on this device; account progress can sync to Firestore.</string>
     <string name="tutor_offline_banner">You\'re offline. Connect to the internet to ask the AI Tutor.</string>
     <string name="tutor_input_placeholder">Ask about HSK 1 grammar or words…</string>
     <string name="tts_listening_fallback_note">Mandarin audio is unavailable on this device — showing the Hanzi so you can keep practicing fairly.</string>
-    <string name="profile_privacy_summary">Your lessons and progress stay stored locally for offline study and sync privately to your Firebase account when signed in with Google. Ask the Tutor messages are processed online by Firebase AI Logic.</string>
+    <string name="profile_privacy_summary">Study without an account or sign in to sync account progress to Firebase. Guest progress and device preferences may be included in Android backup if enabled. Ask the Tutor messages are processed online by Firebase AI Logic.</string>
     <string name="profile_attribution_title">Open-Source Attributions</string>
     <string name="profile_attribution_body">Stroke-order geometry derived from Make Me A Hanzi (Arphic Public License / LGPL). UI font: Plus Jakarta Sans (SIL Open Font License 1.1). HSK 3.0 Level 1 curriculum compiled for educational study.</string>
     <string name="reminder_channel_name">Daily Study Reminder</string>
@@ -23,4 +23,10 @@
     <string name="cloud_sync_title">Cloud Backup &amp; Sync</string>
     <string name="cloud_sync_now">Sync Now</string>
     <string name="cloud_sign_out">Sign out</string>
+    <string name="auth_continue_offline">Continue offline</string>
+    <string name="auth_sign_in">Sign in with Google</string>
+    <string name="import_guest_title">Import local progress</string>
+    <string name="import_guest_body">Copy this device’s guest learning progress into your empty signed-in account and sync it to Firebase? Import only if the guest progress belongs to you. The guest copy remains on this device.</string>
+    <string name="delete_account_title">Delete account</string>
+    <string name="delete_account_body">Permanently delete your Firebase account and its cloud and local account progress? You will be asked to confirm your Google account again. Guest progress and device settings are not deleted.</string>
 </resources>

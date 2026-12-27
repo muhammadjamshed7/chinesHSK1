@@ -70,16 +70,24 @@ import com.example.util.FeedbackHelper
 import com.example.util.TtsUiState
 
 /**
- * Filters vocabulary words by hanzi or English meaning while preserving learning order.
+ * Filters vocabulary words by Hanzi, English meaning, or pinyin while preserving learning order.
  */
 fun filterVocabularyWords(words: List<HskWord>, query: String): List<HskWord> {
     val trimmed = query.trim()
     if (trimmed.isEmpty()) return words
+    val pinyinQuery = normalizePinyinSearch(trimmed)
     return words.filter { word ->
         word.hanzi.contains(trimmed, ignoreCase = true) ||
-            word.english.contains(trimmed, ignoreCase = true)
+            word.english.contains(trimmed, ignoreCase = true) ||
+            word.pinyin.contains(trimmed, ignoreCase = true) ||
+            (pinyinQuery.isNotEmpty() && (normalizePinyinSearch(word.pinyinNumeric).contains(pinyinQuery) ||
+                normalizePinyinSearch(word.pinyin).contains(pinyinQuery)))
     }
 }
+
+private fun normalizePinyinSearch(text: String): String =
+    java.text.Normalizer.normalize(text.lowercase().replace("u:", "ü"), java.text.Normalizer.Form.NFD)
+        .replace("u\u0308", "v").replace(Regex("\\p{M}+"), "").replace(Regex("[^a-z0-9]"), "")
 
 @Composable
 fun VocabularyOverviewScreen(

@@ -21,10 +21,11 @@ private const val ANY_KEY_DEBOUNCE_MS = 120L
 
 data class TtsUiState(
     val isReady: Boolean = false,
-    val hasChineseVoice: Boolean = true,
+    val hasChineseVoice: Boolean = false,
     val isSlowSpeed: Boolean = false,
     val activeKey: String? = null,
-    val warningMessage: String? = null
+    val warningMessage: String? = null,
+    val failedKey: String? = null
 )
 
 class TtsManager(
@@ -122,11 +123,11 @@ class TtsManager(
 
                     @Deprecated("Deprecated in Android API")
                     override fun onError(utteranceId: String?) {
-                        clearIfActiveUtterance(utteranceId)
+                        failUtterance(utteranceId)
                     }
 
                     override fun onError(utteranceId: String?, errorCode: Int) {
-                        clearIfActiveUtterance(utteranceId)
+                        failUtterance(utteranceId)
                     }
 
                     override fun onStop(utteranceId: String?, interrupted: Boolean) {
@@ -188,7 +189,7 @@ class TtsManager(
             activeUtteranceId = utteranceId
             activeUtteranceKey = key
         }
-        _state.update { it.copy(activeKey = key) }
+        _state.update { it.copy(activeKey = key, failedKey = null) }
     }
 
     private fun matchingActiveKey(utteranceId: String?): String? {
@@ -196,6 +197,12 @@ class TtsManager(
         return synchronized(activeLock) {
             if (activeUtteranceId == utteranceId) activeUtteranceKey else null
         }
+    }
+
+    private fun failUtterance(utteranceId: String?) {
+        val key = matchingActiveKey(utteranceId) ?: return
+        clearIfActiveUtterance(utteranceId)
+        _state.update { it.copy(failedKey = key, warningMessage = "Unable to play Mandarin audio right now.") }
     }
 
     private fun clearIfActiveUtterance(utteranceId: String?) {
@@ -243,7 +250,7 @@ class TtsManager(
         val current = _state.value
         if (!current.isReady) {
             _state.update {
-                it.copy(warningMessage = "Mandarin audio is getting ready or unavailable on this device.")
+                it.copy(failedKey = key, warningMessage = "Mandarin audio is getting ready or unavailable on this device.")
             }
             return
         }
@@ -290,17 +297,11 @@ class TtsManager(
                     engine.speak(safeText, TextToSpeech.QUEUE_FLUSH, Bundle(), utteranceId)
                 }
                 if (status == TextToSpeech.ERROR) {
-                    clearIfActiveUtterance(utteranceId)
-                    _state.update {
-                        it.copy(warningMessage = "Unable to play Mandarin audio right now.")
-                    }
+                    failUtterance(utteranceId)
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "TTS speak failed", e)
-                clearIfActiveUtterance(utteranceId)
-                _state.update {
-                    it.copy(warningMessage = "Unable to play Mandarin audio right now.")
-                }
+                failUtterance(utteranceId)
             }
         }
     }
