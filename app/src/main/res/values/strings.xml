@@ -4,7 +4,7 @@
     <string name="tutor_offline_banner">You\'re offline. Connect to the internet to ask the AI Tutor.</string>
     <string name="tutor_input_placeholder">Ask about HSK 1 grammar or words…</string>
     <string name="tts_listening_fallback_note">Mandarin audio is unavailable on this device — showing the Hanzi so you can keep practicing fairly.</string>
-    <string name="profile_privacy_summary">All study progress is stored locally on this device. Only Ask the Tutor messages are sent online when you choose to use the AI Tutor.</string>
+    <string name="profile_privacy_summary">Your lessons and progress stay stored locally for offline study and sync privately to your Firebase account when signed in with Google. Ask the Tutor messages are processed online by Firebase AI Logic.</string>
     <string name="profile_attribution_title">Open-Source Attributions</string>
     <string name="profile_attribution_body">Stroke-order geometry derived from Make Me A Hanzi (Arphic Public License / LGPL). UI font: Plus Jakarta Sans (SIL Open Font License 1.1). HSK 3.0 Level 1 curriculum compiled for educational study.</string>
     <string name="reminder_channel_name">Daily Study Reminder</string>
@@ -17,4 +17,10 @@
     <string name="reset_dialog_confirm">Reset Progress</string>
     <string name="reset_dialog_cancel">Cancel</string>
     <string name="reset_done_message">Learning progress reset.</string>
+    <string name="auth_title">Welcome to Jimi</string>
+    <string name="auth_subtitle">Sign in with Google to back up and sync your HSK 1 progress, streaks, and reviews across sessions.</string>
+    <string name="auth_privacy_footnote">Your progress is stored privately in your Firebase account and stays available offline on this device.</string>
+    <string name="cloud_sync_title">Cloud Backup &amp; Sync</string>
+    <string name="cloud_sync_now">Sync Now</string>
+    <string name="cloud_sign_out">Sign out</string>
 </resources>

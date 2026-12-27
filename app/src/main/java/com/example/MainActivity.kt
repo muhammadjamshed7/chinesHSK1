@@ -28,8 +28,10 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -37,18 +39,27 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.credentials.CredentialManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.data.FirestoreProgressRepository
 import com.example.data.GrammarGuide
 import com.example.ui.AppScreen
+import com.example.ui.CloudSyncUiState
+import com.example.ui.CloudSyncViewModel
 import com.example.ui.DatasetState
 import com.example.ui.JimiViewModel
 import com.example.ui.QuizSessionMode
+import com.example.ui.SyncStatus
 import com.example.ui.components.EmptyStateCard
 import com.example.ui.components.JimiTab
 import com.example.ui.components.JimiTabBar
 import com.example.ui.components.SupportBottomSheet
+import com.example.ui.screens.AuthScreen
 import com.example.ui.screens.FlashcardsScreen
 import com.example.ui.screens.GrammarGuideScreen
 import com.example.ui.screens.HanziWritingScreen
@@ -67,6 +78,11 @@ import com.example.ui.screens.VocabularyOverviewScreen
 import com.example.ui.theme.JimiTheme
 import com.example.ui.theme.jimiBackgroundBrush
 import com.example.util.configureAppCheck
+import com.example.util.signOutFromFirebase
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.auth
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -136,7 +152,69 @@ private fun JimiAppRoot(viewModel: JimiViewModel) {
         return
     }
 
-    when (val ds = datasetState) {
+    var currentUser by remember {
+        mutableStateOf<FirebaseUser?>(
+            runCatching { Firebase.auth.currentUser }.getOrNull()
+        )
+    }
+    DisposableEffect(Unit) {
+        val auth = runCatching { Firebase.auth }.getOrNull()
+        if (auth == null) {
+            onDispose {}
+        } else {
+            val listener = FirebaseAuth.AuthStateListener { firebaseAuth ->
+                currentUser = firebaseAuth.currentUser
+            }
+            auth.addAuthStateListener(listener)
+            onDispose { auth.removeAuthStateListener(listener) }
+        }
+    }
+
+    val signedInUser = currentUser
+    if (signedInUser == null) {
+        AuthScreen(
+            onAuthSuccess = {
+                currentUser = runCatching { Firebase.auth.currentUser }.getOrNull()
+            }
+        )
+        return
+    }
+
+    val uid = signedInUser.uid
+    val appContext = LocalContext.current.applicationContext
+    val credentialManager = remember(appContext) { CredentialManager.create(appContext) }
+
+    key(uid) {
+        val syncViewModel: CloudSyncViewModel = viewModel(
+            key = uid,
+            factory = viewModelFactory {
+                initializer {
+                    CloudSyncViewModel(
+                        userId = uid,
+                        repository = FirestoreProgressRepository(appContext)
+                    )
+                }
+            }
+        )
+        val cloudState by syncViewModel.cloudState.collectAsStateWithLifecycle()
+        val syncStatus by syncViewModel.syncStatus.collectAsStateWithLifecycle()
+        val syncMessage by syncViewModel.syncMessage.collectAsStateWithLifecycle()
+
+        LaunchedEffect(cloudState) {
+            when (val state = cloudState) {
+                is CloudSyncUiState.Success -> {
+                    val snapshot = state.snapshot
+                    if (snapshot == null) {
+                        syncViewModel.uploadProgress(viewModel.buildCloudSnapshot(uid), silent = true)
+                    } else if (syncViewModel.shouldApplyCloudSnapshot(snapshot)) {
+                        viewModel.applyCloudSnapshot(snapshot)
+                    }
+                }
+                else -> Unit
+            }
+        }
+
+        when (val ds = datasetState) {
         is DatasetState.Loading -> {
             Box(
                 contentAlignment = Alignment.Center,
@@ -157,7 +235,6 @@ private fun JimiAppRoot(viewModel: JimiViewModel) {
                     )
                 }
             }
-            return
         }
 
         is DatasetState.Error -> {
@@ -175,7 +252,6 @@ private fun JimiAppRoot(viewModel: JimiViewModel) {
                     onAction = viewModel::loadData
                 )
             }
-            return
         }
 
         is DatasetState.Ready -> {
@@ -496,8 +572,25 @@ private fun JimiAppRoot(viewModel: JimiViewModel) {
                                     onUpdateDarkMode = viewModel::updateDarkMode,
                                     onResetProgress = { clearBookmarks ->
                                         viewModel.resetProgress(clearBookmarks)
+                                        syncViewModel.deleteCloudProgress()
                                     },
-                                    onOpenSupport = { showSupportSheet = true }
+                                    onOpenSupport = { showSupportSheet = true },
+                                    accountEmail = signedInUser.email ?: signedInUser.displayName,
+                                    syncStatusText = when (val cs = cloudState) {
+                                        is CloudSyncUiState.Error -> cs.message
+                                        else -> syncMessage
+                                    },
+                                    isSyncing = syncStatus == SyncStatus.SYNCING,
+                                    onSyncNow = {
+                                        syncViewModel.uploadProgress(viewModel.buildCloudSnapshot(uid))
+                                    },
+                                    onSignOut = {
+                                        signOutFromFirebase(
+                                            credentialManager = credentialManager,
+                                            scope = coroutineScope,
+                                            onBeforeSignOut = { syncViewModel.prepareForSignOut() }
+                                        )
+                                    }
                                 )
                             }
                         }
@@ -506,4 +599,5 @@ private fun JimiAppRoot(viewModel: JimiViewModel) {
             }
         }
     }
+}
 }

@@ -6,6 +6,7 @@ import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.AiModelConfig
+import com.example.data.CloudProgressSnapshot
 import com.example.data.GrammarTopic
 import com.example.data.HanziStrokeData
 import com.example.data.HanziStrokeRepository
@@ -672,6 +673,96 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
                 dailyGoalMinutes = current.dailyGoalMinutes,
                 reminderEnabled = current.reminderEnabled,
                 darkMode = themeManager.isDarkMode.value
+            )
+        }
+    }
+
+    fun buildCloudSnapshot(uid: String): CloudProgressSnapshot = CloudProgressSnapshot.fromLocal(
+        uid = uid,
+        progress = _progress.value,
+        completedGrammarIds = _completedGrammarIds.value,
+        bookmarkedWordIds = _bookmarkedWordIds.value,
+        mistakeWordIds = _mistakeWordIds.value,
+        masteredWritingWordIds = _masteredWritingWordIds.value,
+        practicedHanziChars = _practicedHanziChars.value
+    )
+
+    fun applyCloudSnapshot(snapshot: CloudProgressSnapshot) {
+        val mergedGrammar = _completedGrammarIds.value + snapshot.completedGrammarIds
+        if (mergedGrammar != _completedGrammarIds.value) {
+            _completedGrammarIds.value = mergedGrammar
+            grammarStore.saveCompletedIds(mergedGrammar)
+        }
+
+        val mergedBookmarks = _bookmarkedWordIds.value + snapshot.bookmarkedWordIds
+        if (mergedBookmarks != _bookmarkedWordIds.value) {
+            _bookmarkedWordIds.value = mergedBookmarks
+            bookmarksStore.saveBookmarkedIds(mergedBookmarks)
+        }
+
+        val mergedMistakes = _mistakeWordIds.value + snapshot.mistakeWordIds
+        if (mergedMistakes != _mistakeWordIds.value) {
+            _mistakeWordIds.value = mergedMistakes
+            bookmarksStore.saveMistakeIds(mergedMistakes)
+        }
+
+        val mergedWriting = _masteredWritingWordIds.value + snapshot.masteredWritingWordIds
+        if (mergedWriting != _masteredWritingWordIds.value) {
+            _masteredWritingWordIds.value = mergedWriting
+            writingStore.saveMasteredWordIds(mergedWriting)
+        }
+
+        val mergedChars = _practicedHanziChars.value + snapshot.practicedHanziChars
+        if (mergedChars != _practicedHanziChars.value) {
+            _practicedHanziChars.value = mergedChars
+            writingStore.savePracticedChars(mergedChars)
+        }
+
+        updateProgress { current ->
+            val mergedLessons = current.completedLessons.toMutableMap()
+            snapshot.completedLessons.forEach { (lessonId, incoming) ->
+                val prev = mergedLessons[lessonId]
+                if (prev == null || incoming.stars > prev.stars || incoming.bestScore > prev.bestScore) {
+                    mergedLessons[lessonId] = LessonCompletion(
+                        lessonId = lessonId,
+                        stars = maxOf(prev?.stars ?: 0, incoming.stars).coerceIn(1, 3),
+                        bestScore = maxOf(prev?.bestScore ?: 0, incoming.bestScore),
+                        completedAtIso = incoming.completedAtIso.ifBlank { prev?.completedAtIso.orEmpty() }
+                    )
+                }
+            }
+
+            val mergedSrs = current.srsMap.toMutableMap()
+            snapshot.srsMap.forEach { (wordId, incoming) ->
+                val prev = mergedSrs[wordId]
+                if (prev == null || incoming.lastReviewedEpochDay >= prev.lastReviewedEpochDay) {
+                    mergedSrs[wordId] = incoming
+                }
+            }
+
+            val mergedDates = (current.studyDates + snapshot.studyDates).distinct().sorted()
+            val mergedHistory = (current.history + snapshot.history)
+                .distinctBy { it.id.ifBlank { "${it.dateIso}_${it.title}_${it.xpEarned}" } }
+                .sortedByDescending { it.dateIso }
+                .take(MAX_HISTORY_ENTRIES)
+
+            val resolvedName = if (current.name == "Jimi" && snapshot.displayName.isNotBlank()) {
+                snapshot.displayName.trim().take(24)
+            } else {
+                current.name
+            }
+
+            current.copy(
+                name = resolvedName,
+                dailyGoalMinutes = snapshot.dailyGoalMinutes.takeIf { it in listOf(10, 20, 30) }
+                    ?: current.dailyGoalMinutes,
+                completedLessons = mergedLessons,
+                startedLessonIds = current.startedLessonIds + snapshot.startedLessonIds,
+                totalXp = maxOf(current.totalXp, snapshot.totalXp),
+                studyDates = mergedDates,
+                streak = StorageManager.computeStreak(mergedDates),
+                srsMap = mergedSrs,
+                history = mergedHistory
             )
         }
     }

@@ -25,6 +25,7 @@ Thumbs.db
 *.class
 *.hprof
 *.log
+*-debug.log
 
 # Local secrets & signing keys (keep .env.example committed)
 .env

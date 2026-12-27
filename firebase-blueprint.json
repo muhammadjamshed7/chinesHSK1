@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "CloudProgress": {
+      "title": "CloudProgress",
+      "description": "Synced HSK 1 learning progress snapshot for an authenticated Jimi learner.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner. Immutable after creation."
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "description": "Progress payload schema version (1..10)."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Learner display name (1..24 characters)."
+        },
+        "dailyGoalMinutes": {
+          "type": "integer",
+          "description": "Daily study goal in minutes (10, 20, or 30).",
+          "enum": [10, 20, 30]
+        },
+        "reminderEnabled": {
+          "type": "boolean",
+          "description": "Whether the daily study reminder toggle is enabled."
+        },
+        "totalXp": {
+          "type": "integer",
+          "description": "Cumulative XP earned across lessons and practice modes."
+        },
+        "streak": {
+          "type": "integer",
+          "description": "Current consecutive-day study streak."
+        },
+        "studyDates": {
+          "type": "array",
+          "description": "Distinct ISO yyyy-MM-dd study dates (max 3650)."
+        },
+        "completedLessons": {
+          "type": "object",
+          "description": "Map of lessonId to completion object {stars, bestScore, completedAtIso} (max 200)."
+        },
+        "startedLessonIds": {
+          "type": "array",
+          "description": "Lesson IDs opened by the learner (max 200)."
+        },
+        "completedGrammarIds": {
+          "type": "array",
+          "description": "Grammar topic IDs marked complete (max 100)."
+        },
+        "bookmarkedWordIds": {
+          "type": "array",
+          "description": "Saved HSK 1 word IDs (max 500)."
+        },
+        "mistakeWordIds": {
+          "type": "array",
+          "description": "Word IDs flagged for mistake review (max 500)."
+        },
+        "masteredWritingWordIds": {
+          "type": "array",
+          "description": "Word IDs mastered in Hanzi writing (max 500)."
+        },
+        "practicedHanziChars": {
+          "type": "array",
+          "description": "Individual Hanzi characters practiced (max 500)."
+        },
+        "srsMap": {
+          "type": "object",
+          "description": "Map of string wordId to spaced-repetition state object (max 500)."
+        },
+        "history": {
+          "type": "array",
+          "description": "Recent study history entries (max 100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when cloud sync record was created. Clients must submit FieldValue.serverTimestamp(). Immutable after creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest sync write. Clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "schemaVersion",
+        "displayName",
+        "dailyGoalMinutes",
+        "reminderEnabled",
+        "totalXp",
+        "streak",
+        "studyDates",
+        "completedLessons",
+        "startedLessonIds",
+        "completedGrammarIds",
+        "bookmarkedWordIds",
+        "mistakeWordIds",
+        "masteredWritingWordIds",
+        "practicedHanziChars",
+        "srsMap",
+        "history",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/progress/{docId}": {
+      "schema": {
+        "$ref": "#/entities/CloudProgress"
+      },
+      "description": "Per-user private HSK 1 progress sync document (typically docId = 'current')."
+    }
+  }
+}

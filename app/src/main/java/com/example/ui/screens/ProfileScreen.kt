@@ -27,7 +27,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CloudDone
+import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.RestartAlt
@@ -76,7 +79,12 @@ fun ProfileScreen(
     onUpdateDarkMode: (Boolean) -> Unit,
     onResetProgress: (Boolean) -> Unit,
     onOpenSupport: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    accountEmail: String? = null,
+    syncStatusText: String? = null,
+    isSyncing: Boolean = false,
+    onSyncNow: (() -> Unit)? = null,
+    onSignOut: (() -> Unit)? = null
 ) {
     var nameDraft by remember(progress.name) { mutableStateOf(progress.name) }
     var nameSavedMessage by remember { mutableStateOf(false) }
@@ -480,6 +488,80 @@ fun ProfileScreen(
                             onCheckedChange = onUpdateDarkMode,
                             modifier = Modifier.testTag("dark_mode_toggle")
                         )
+                    }
+                }
+            }
+
+            // Cloud Backup & Sync Card
+            if (accountEmail != null || onSyncNow != null || onSignOut != null) {
+                item(key = "cloud_sync_card") {
+                    JimiCard(modifier = Modifier.fillMaxWidth()) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(
+                                imageVector = if (isSyncing) Icons.Filled.CloudSync else Icons.Filled.CloudDone,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(24.dp)
+                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.cloud_sync_title),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                if (!accountEmail.isNullOrBlank()) {
+                                    Text(
+                                        text = accountEmail,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                        if (!syncStatusText.isNullOrBlank()) {
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(
+                                text = syncStatusText,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(14.dp))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            if (onSyncNow != null) {
+                                JimiPrimaryButton(
+                                    text = if (isSyncing) "Syncing..." else stringResource(R.string.cloud_sync_now),
+                                    enabled = !isSyncing,
+                                    onClick = onSyncNow,
+                                    testTagName = "cloud_sync_now_button",
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                            if (onSignOut != null) {
+                                OutlinedButton(
+                                    onClick = onSignOut,
+                                    shape = RoundedCornerShape(JimiTokens.ButtonRadius),
+                                    modifier = Modifier
+                                        .heightIn(min = JimiTokens.MinTouchTarget)
+                                        .testTag("cloud_sign_out_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Filled.Logout,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(stringResource(R.string.cloud_sign_out))
+                                }
+                            }
+                        }
                     }
                 }
             }
