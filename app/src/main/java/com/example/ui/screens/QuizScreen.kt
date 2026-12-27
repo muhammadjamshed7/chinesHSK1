@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.res.stringResource
+import com.example.R
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -315,11 +318,39 @@ private fun QuizPromptCard(
                         large = true
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = question.promptMain,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    if (!ttsState.hasChineseVoice) {
+                        Text(
+                            text = audio,
+                            style = if (question.kind == QuizQuestionKind.LISTENING_SENTENCE) {
+                                JimiHanziStyles.sentence
+                            } else {
+                                JimiHanziStyles.quizPrompt
+                            },
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.testTag("quiz_listening_fallback_hanzi")
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.secondaryContainer
+                        ) {
+                            Text(
+                                text = stringResource(R.string.tts_listening_fallback_note),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(6.dp))
+                    } else {
+                        Text(
+                            text = question.promptMain,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     if (!question.promptSub.isNullOrBlank()) {
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(

@@ -51,9 +51,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.R
+import com.example.data.AiModelConfig
 import com.example.data.TutorChatMessage
 import com.example.ui.TutorChatUiState
 import com.example.ui.components.PandaMascot
@@ -177,7 +180,7 @@ fun TutorChatScreen(
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = "You're offline. Connect to the internet to ask the AI Tutor.",
+                            text = stringResource(R.string.tutor_offline_banner),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onErrorContainer,
                             modifier = Modifier.weight(1f)
@@ -187,6 +190,23 @@ fun TutorChatScreen(
                         }
                     }
                 }
+            }
+
+            // Compact external AI disclosure
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = JimiTokens.ScreenPadding, vertical = 4.dp)
+                    .testTag("tutor_privacy_notice")
+            ) {
+                Text(
+                    text = stringResource(R.string.tutor_privacy_notice),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                )
             }
 
             // Message list
@@ -256,8 +276,15 @@ fun TutorChatScreen(
                 ) {
                     OutlinedTextField(
                         value = input,
-                        onValueChange = { input = it },
-                        placeholder = { Text("Ask about HSK 1 grammar or words...") },
+                        onValueChange = {
+                            if (it.length <= AiModelConfig.MAX_PROMPT_LENGTH) {
+                                input = it
+                            }
+                        },
+                        placeholder = { Text(stringResource(R.string.tutor_input_placeholder)) },
+                        supportingText = if (input.length >= 400) {
+                            { Text("${input.length}/${AiModelConfig.MAX_PROMPT_LENGTH}") }
+                        } else null,
                         maxLines = 3,
                         shape = RoundedCornerShape(20.dp),
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),

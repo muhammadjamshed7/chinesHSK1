@@ -397,7 +397,7 @@ object GrammarGuide {
                 ),
                 GrammarExample(
                     hanzi = "你家有几个人？",
-                    pinyin = "Nǐ jiā yǒu jǐ gè rén?",
+                    pinyin = "Nǐ jiā yǒu jǐ ge rén?",
                     english = "How many people are in your family?",
                     breakdown = "Place (你家) + 有 (there are) + 几个人"
                 )
@@ -423,14 +423,14 @@ object GrammarGuide {
             formulaParts = listOf("Number / 这 / 那", "Measure Word", "Noun"),
             explanation = "Like English 'two cups of tea', Chinese uses a small counting word every time you count a noun. 个 is the all-purpose starter word when you aren't sure.",
             quickRules = listOf(
-                "个 (ge): general default for people, apples, and everyday items.",
+                "个 (gè, usually unstressed as ge): general default for people, apples, and everyday items.",
                 "本 (běn): books & notebooks • 杯 (bēi): cups & drinks • 块 (kuài): money.",
                 "Before a measure word, say 两 (liǎng) for 'two', not 二 (èr)."
             ),
             examples = listOf(
                 GrammarExample(
                     hanzi = "三个苹果",
-                    pinyin = "sān gè píngguǒ",
+                    pinyin = "sān ge píngguǒ",
                     english = "three apples",
                     breakdown = "三 (3) + 个 (general MW) + 苹果 (apple)"
                 ),
@@ -566,7 +566,7 @@ object GrammarGuide {
             quickRules = listOf(
                 "Completed action: 我买了书 (I bought a book).",
                 "To negate a past action, drop 了 and use 没: 我没买书。",
-                "Can also use 想 (want to), 能 (can), 会 (know how to) right before any verb!"
+                "Tip: Modal verbs like 想 (want to), 能 (can), and 会 (know how to) also sit right before verbs — skip 了 for plans or abilities."
             ),
             examples = listOf(
                 GrammarExample(
@@ -593,9 +593,9 @@ object GrammarGuide {
             mistakeNote = "Never use 没 and 了 together for the same action — drop 了 when using 没.",
             quickCheck = GrammarQuickCheck(
                 prompt = "Pick the right way to say \"I didn't buy a book\":",
-                options = listOf("我没买了书。", "我没买书。", "我不买书了。"),
+                options = listOf("我没买了书。", "我没买书。", "我买没书。"),
                 correctIndex = 1,
-                explanation = "Drop 了 when negating a past action with 没: 我没买书。"
+                explanation = "Drop 了 and keep 没 right before the verb 买: 我没买书。"
             )
         )
     )

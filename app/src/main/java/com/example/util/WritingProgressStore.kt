@@ -2,6 +2,7 @@ package com.example.util
 
 import android.content.Context
 import android.util.Log
+import androidx.core.content.edit
 
 private const val TAG = "WritingProgressStore"
 private const val PREFS_NAME = "jimi_hanzi_writing_progress"
@@ -35,7 +36,7 @@ class WritingProgressStore(context: Context) {
     fun saveMasteredWordIds(ids: Set<Int>) {
         try {
             val encoded = ids.map { it.toString() }.toSet()
-            prefs?.edit()?.putStringSet(KEY_MASTERED_WORD_IDS, encoded)?.apply()
+            prefs?.edit { putStringSet(KEY_MASTERED_WORD_IDS, encoded) }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to save mastered writing word IDs", e)
         }
@@ -52,7 +53,7 @@ class WritingProgressStore(context: Context) {
 
     fun savePracticedChars(chars: Set<String>) {
         try {
-            prefs?.edit()?.putStringSet(KEY_PRACTICED_CHARS, chars.toSet())?.apply()
+            prefs?.edit { putStringSet(KEY_PRACTICED_CHARS, chars.toSet()) }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to save practiced hanzi chars", e)
         }

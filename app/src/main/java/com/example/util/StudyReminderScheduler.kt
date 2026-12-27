@@ -11,6 +11,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
 import androidx.core.content.ContextCompat
+import com.example.R
 import java.util.Calendar
 
 private const val TAG = "StudyReminderScheduler"
@@ -20,7 +21,7 @@ private const val STUDY_REMINDER_REQUEST_CODE = 2001
 
 /**
  * Schedules a gentle daily inexact repeating local notification around 7:00 PM.
- * Requires no exact-alarm permission and works completely offline.
+ * Requires no exact-alarm permission, respects notification permissions, and works offline.
  */
 object StudyReminderScheduler {
 
@@ -31,10 +32,10 @@ object StudyReminderScheduler {
             if (manager.getNotificationChannel(STUDY_REMINDER_CHANNEL_ID) != null) return
             val channel = NotificationChannel(
                 STUDY_REMINDER_CHANNEL_ID,
-                "Daily Study Reminder",
+                context.getString(R.string.reminder_channel_name),
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
-                description = "A gentle daily nudge to keep your HSK 1 streak going."
+                description = context.getString(R.string.reminder_channel_description)
             }
             manager.createNotificationChannel(channel)
         } catch (e: Exception) {
@@ -50,6 +51,23 @@ object StudyReminderScheduler {
         ) == PackageManager.PERMISSION_GRANTED
     }
 
+    fun nextTriggerTimeMillis(
+        hourOfDay: Int = 19,
+        minute: Int = 0,
+        nowMillis: Long = System.currentTimeMillis()
+    ): Long {
+        return Calendar.getInstance().apply {
+            timeInMillis = nowMillis
+            set(Calendar.HOUR_OF_DAY, hourOfDay)
+            set(Calendar.MINUTE, minute)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+            if (timeInMillis <= nowMillis) {
+                add(Calendar.DAY_OF_YEAR, 1)
+            }
+        }.timeInMillis
+    }
+
     fun scheduleDaily(context: Context, hourOfDay: Int = 19, minute: Int = 0) {
         val appContext = context.applicationContext
         if (!hasNotificationPermission(appContext)) return
@@ -57,25 +75,26 @@ object StudyReminderScheduler {
             ensureChannel(appContext)
             val alarmManager = appContext.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
             val pendingIntent = buildPendingIntent(appContext)
-
-            val triggerAt = Calendar.getInstance().apply {
-                set(Calendar.HOUR_OF_DAY, hourOfDay)
-                set(Calendar.MINUTE, minute)
-                set(Calendar.SECOND, 0)
-                set(Calendar.MILLISECOND, 0)
-                if (timeInMillis <= System.currentTimeMillis()) {
-                    add(Calendar.DAY_OF_YEAR, 1)
-                }
-            }.timeInMillis
+            // Cancel any previous pending alarm before setting the new one to avoid duplicates.
+            alarmManager.cancel(pendingIntent)
 
             alarmManager.setInexactRepeating(
                 AlarmManager.RTC_WAKEUP,
-                triggerAt,
+                nextTriggerTimeMillis(hourOfDay, minute),
                 AlarmManager.INTERVAL_DAY,
                 pendingIntent
             )
         } catch (e: Exception) {
             Log.w(TAG, "Failed to schedule daily reminder", e)
+        }
+    }
+
+    fun reconcileFromStorage(context: Context) {
+        val enabled = StorageManager(context).load().reminderEnabled
+        if (enabled && hasNotificationPermission(context)) {
+            scheduleDaily(context)
+        } else {
+            cancel(context)
         }
     }
 

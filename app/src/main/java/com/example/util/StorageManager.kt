@@ -2,6 +2,7 @@ package com.example.util
 
 import android.content.Context
 import android.util.Log
+import androidx.core.content.edit
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.DayOfWeek
@@ -13,6 +14,7 @@ private const val TAG = "StorageManager"
 private const val PREFS_NAME = "jimi_hsk1_storage"
 private const val STORAGE_KEY_V1 = "jimi_hsk1_progress_v1"
 private const val CURRENT_SCHEMA_VERSION = 2
+const val MAX_HISTORY_ENTRIES = 100
 
 data class LessonCompletion(
     val lessonId: String,
@@ -68,7 +70,7 @@ class StorageManager(context: Context) {
     fun save(progress: UserProgress): Boolean {
         return try {
             val json = serializeProgress(progress)
-            prefs?.edit()?.putString(STORAGE_KEY_V1, json.toString())?.apply()
+            prefs?.edit { putString(STORAGE_KEY_V1, json.toString()) }
             true
         } catch (e: Exception) {
             Log.e(TAG, "Failed to save user progress", e)
@@ -250,7 +252,7 @@ class StorageManager(context: Context) {
         root.put("srsMap", srsObj)
 
         val histArr = JSONArray()
-        p.history.take(100).forEach { entry ->
+        p.history.take(MAX_HISTORY_ENTRIES).forEach { entry ->
             val o = JSONObject()
             o.put("id", entry.id)
             o.put("dateIso", entry.dateIso)

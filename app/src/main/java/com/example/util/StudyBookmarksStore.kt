@@ -2,6 +2,7 @@ package com.example.util
 
 import android.content.Context
 import android.util.Log
+import androidx.core.content.edit
 
 private const val TAG = "StudyBookmarksStore"
 private const val PREFS_NAME = "jimi_bookmarks_and_mistakes"
@@ -43,7 +44,7 @@ class StudyBookmarksStore(context: Context) {
     private fun saveIntSet(key: String, ids: Set<Int>) {
         try {
             val encoded = ids.map { it.toString() }.toSet()
-            prefs?.edit()?.putStringSet(key, encoded)?.apply()
+            prefs?.edit { putStringSet(key, encoded) }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to save $key", e)
         }

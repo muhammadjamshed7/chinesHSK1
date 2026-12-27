@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -114,9 +115,21 @@ private fun JimiAppRoot(viewModel: JimiViewModel) {
     val currentScreen by viewModel.currentScreen.collectAsStateWithLifecycle()
     val ttsState by viewModel.ttsState.collectAsStateWithLifecycle()
     val tutorState by viewModel.tutorState.collectAsStateWithLifecycle()
+    val isDarkMode by viewModel.isDarkMode.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
+
+    var savedTabName by rememberSaveable { mutableStateOf(selectedTab.name) }
+    LaunchedEffect(Unit) {
+        val restored = JimiTab.entries.firstOrNull { it.name == savedTabName }
+        if (restored != null && restored != selectedTab) {
+            viewModel.selectTab(restored)
+        }
+    }
+    LaunchedEffect(selectedTab) {
+        savedTabName = selectedTab.name
+    }
 
     if (showSplash) {
         SplashScreen(onSplashFinished = viewModel::finishSplash)
@@ -476,12 +489,14 @@ private fun JimiAppRoot(viewModel: JimiViewModel) {
                                 )
 
                                 JimiTab.PROFILE -> ProfileScreen(
-                                    progress = progress,
+                                    progress = progress.copy(darkMode = isDarkMode),
                                     onUpdateName = viewModel::updateName,
                                     onUpdateDailyGoal = viewModel::updateDailyGoal,
                                     onUpdateReminder = viewModel::updateReminderEnabled,
                                     onUpdateDarkMode = viewModel::updateDarkMode,
-                                    onResetProgress = viewModel::resetProgress,
+                                    onResetProgress = { clearBookmarks ->
+                                        viewModel.resetProgress(clearBookmarks)
+                                    },
                                     onOpenSupport = { showSupportSheet = true }
                                 )
                             }

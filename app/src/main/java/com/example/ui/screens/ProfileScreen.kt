@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -33,6 +34,7 @@ import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -50,9 +52,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.config.DeveloperConfig
 import com.example.ui.components.JimiCard
 import com.example.ui.components.JimiPrimaryButton
@@ -70,13 +74,15 @@ fun ProfileScreen(
     onUpdateDailyGoal: (Int) -> Unit,
     onUpdateReminder: (Boolean) -> Unit,
     onUpdateDarkMode: (Boolean) -> Unit,
-    onResetProgress: () -> Unit,
+    onResetProgress: (Boolean) -> Unit,
     onOpenSupport: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var nameDraft by remember(progress.name) { mutableStateOf(progress.name) }
     var nameSavedMessage by remember { mutableStateOf(false) }
     var showResetDialog by remember { mutableStateOf(false) }
+    var clearBookmarksOnReset by remember { mutableStateOf(false) }
+    var resetDoneMessage by remember { mutableStateOf(false) }
     var reminderHint by remember { mutableStateOf<String?>(null) }
     val focusManager = LocalFocusManager.current
 
@@ -93,30 +99,56 @@ fun ProfileScreen(
 
     if (showResetDialog) {
         AlertDialog(
-            onDismissRequest = { showResetDialog = false },
-            title = { Text("Reset all progress?") },
+            onDismissRequest = {
+                showResetDialog = false
+                clearBookmarksOnReset = false
+            },
+            title = { Text(stringResource(R.string.reset_dialog_title)) },
             text = {
-                Text(
-                    "This clears your completed lessons, stars, XP, streak, spaced-repetition schedule, and study history. Your name and theme stay saved."
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(stringResource(R.string.reset_dialog_body))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Checkbox(
+                            checked = clearBookmarksOnReset,
+                            onCheckedChange = { clearBookmarksOnReset = it },
+                            modifier = Modifier.testTag("reset_clear_bookmarks_checkbox")
+                        )
+                        Text(
+                            text = stringResource(R.string.reset_dialog_clear_bookmarks),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
             },
             confirmButton = {
                 TextButton(
                     onClick = {
+                        val clear = clearBookmarksOnReset
                         showResetDialog = false
-                        onResetProgress()
+                        clearBookmarksOnReset = false
+                        onResetProgress(clear)
+                        resetDoneMessage = true
                     },
                     colors = ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.error
                     ),
                     modifier = Modifier.testTag("confirm_reset_button")
                 ) {
-                    Text("Reset Progress")
+                    Text(stringResource(R.string.reset_dialog_confirm))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showResetDialog = false }) {
-                    Text("Cancel")
+                TextButton(
+                    onClick = {
+                        showResetDialog = false
+                        clearBookmarksOnReset = false
+                    }
+                ) {
+                    Text(stringResource(R.string.reset_dialog_cancel))
                 }
             }
         )
@@ -124,7 +156,9 @@ fun ProfileScreen(
 
     Box(
         contentAlignment = Alignment.TopCenter,
-        modifier = modifier.fillMaxSize()
+        modifier = modifier
+            .fillMaxSize()
+            .imePadding()
     ) {
         LazyColumn(
             contentPadding = PaddingValues(
@@ -454,19 +488,22 @@ fun ProfileScreen(
             item(key = "reset_card") {
                 JimiCard(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "Study Data",
+                        text = "Study Data & Privacy",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "All progress is stored offline on this device.",
+                        text = stringResource(R.string.profile_privacy_summary),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(14.dp))
                     OutlinedButton(
-                        onClick = { showResetDialog = true },
+                        onClick = {
+                            resetDoneMessage = false
+                            showResetDialog = true
+                        },
                         shape = RoundedCornerShape(JimiTokens.ButtonRadius),
                         border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.7f)),
                         colors = ButtonDefaults.outlinedButtonColors(
@@ -483,8 +520,45 @@ fun ProfileScreen(
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Reset Progress", style = MaterialTheme.typography.labelLarge)
+                        Text(
+                            text = stringResource(R.string.reset_dialog_confirm),
+                            style = MaterialTheme.typography.labelLarge
+                        )
                     }
+                    if (resetDoneMessage) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = stringResource(R.string.reset_done_message),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Open-Source Attributions Card
+            item(key = "attributions_card") {
+                JimiCard(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        text = stringResource(R.string.profile_attribution_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = stringResource(R.string.profile_attribution_body),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
         }

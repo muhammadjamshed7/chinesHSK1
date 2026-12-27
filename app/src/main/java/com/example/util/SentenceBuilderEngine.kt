@@ -222,7 +222,7 @@ object SentenceBuilderEngine {
             id = "you_2",
             topicId = "you_have",
             english = "How many people are in your family?",
-            pinyin = "Nǐ jiā yǒu jǐ gè rén?",
+            pinyin = "Nǐ jiā yǒu jǐ ge rén?",
             blocks = listOf("你家", "有", "几个", "人"),
             hint = "Place + 有 + Amount + Noun",
             explanation = "你家 (your home) + 有 (has) + 几个 (how many) + 人 (people)."
@@ -232,7 +232,7 @@ object SentenceBuilderEngine {
             id = "mw_1",
             topicId = "measure_words",
             english = "three apples",
-            pinyin = "sān gè píngguǒ",
+            pinyin = "sān ge píngguǒ",
             blocks = listOf("三", "个", "苹果"),
             hint = "Number + Measure Word + Noun",
             explanation = "三 (three) + 个 (general MW) + 苹果 (apple)."

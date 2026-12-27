@@ -2,6 +2,7 @@ package com.example.util
 
 import android.media.AudioManager
 import android.media.ToneGenerator
+import android.os.Build
 import android.util.Log
 import android.view.HapticFeedbackConstants
 import android.view.View
@@ -43,22 +44,37 @@ object FeedbackHelper {
     }
 
     fun playCorrect(view: View?) {
+        val constant = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            HapticFeedbackConstants.CONFIRM
+        } else {
+            HapticFeedbackConstants.VIRTUAL_KEY
+        }
         runCatching {
-            view?.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+            view?.performHapticFeedback(constant)
         }
         playTone(ToneGenerator.TONE_PROP_ACK, 90)
     }
 
     fun playWrong(view: View?) {
+        val constant = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            HapticFeedbackConstants.REJECT
+        } else {
+            HapticFeedbackConstants.LONG_PRESS
+        }
         runCatching {
-            view?.performHapticFeedback(HapticFeedbackConstants.REJECT)
+            view?.performHapticFeedback(constant)
         }
         playTone(ToneGenerator.TONE_PROP_NACK, 130)
     }
 
     fun playComplete(view: View?) {
+        val constant = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            HapticFeedbackConstants.CONFIRM
+        } else {
+            HapticFeedbackConstants.VIRTUAL_KEY
+        }
         runCatching {
-            view?.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+            view?.performHapticFeedback(constant)
         }
         playTone(ToneGenerator.TONE_PROP_BEEP2, 180)
     }

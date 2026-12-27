@@ -1,13 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample backup rules file; uncomment and customize as necessary.
-   See https://developer.android.com/guide/topics/data/autobackup
-   for details.
-   Note: This file is ignored for devices older than API 31
-   See https://developer.android.com/about/versions/12/backup-restore
--->
+<?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
-    <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+    <!-- Back up local Jimi learning progress and user preferences -->
+    <include domain="sharedpref" path="jimi_hsk1_storage.xml" />
+    <include domain="sharedpref" path="jimi_theme_prefs.xml" />
+    <include domain="sharedpref" path="jimi_grammar_progress.xml" />
+    <include domain="sharedpref" path="jimi_bookmarks_and_mistakes.xml" />
+    <include domain="sharedpref" path="jimi_hanzi_writing_progress.xml" />
+    <!-- Explicit allow-list automatically excludes Firebase App Check debug tokens and all other files -->
 </full-backup-content>

@@ -1,9 +1,11 @@
 package com.example.ui
 
 import android.app.Application
+import android.os.SystemClock
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.data.AiModelConfig
 import com.example.data.GrammarTopic
 import com.example.data.HanziStrokeData
 import com.example.data.HanziStrokeRepository
@@ -17,6 +19,7 @@ import com.example.ui.components.JimiTab
 import com.example.util.FeedbackHelper
 import com.example.util.GrammarProgressStore
 import com.example.util.LessonCompletion
+import com.example.util.MAX_HISTORY_ENTRIES
 import com.example.util.QuizEngine
 import com.example.util.QuizQuestion
 import com.example.util.SrsRating
@@ -158,19 +161,11 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
     val tutorState: StateFlow<TutorChatUiState> = _tutorState.asStateFlow()
 
     private var tutorJob: Job? = null
+    private var lastTutorSendMs: Long = 0L
 
     init {
         loadData()
-        if (_progress.value.reminderEnabled) {
-            StudyReminderScheduler.scheduleDaily(application)
-        }
-        viewModelScope.launch {
-            themeManager.isDarkMode.collect { dark ->
-                if (_progress.value.darkMode != dark) {
-                    updateProgress { it.copy(darkMode = dark) }
-                }
-            }
-        }
+        StudyReminderScheduler.reconcileFromStorage(application)
     }
 
     fun finishSplash() {
@@ -330,7 +325,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
                     totalXp = progress.totalXp + xpEarned,
                     streak = StorageManager.computeStreak(newDates),
                     studyDates = newDates,
-                    history = listOf(entry) + progress.history
+                    history = (listOf(entry) + progress.history).take(MAX_HISTORY_ENTRIES)
                 )
             }
         } else {
@@ -532,7 +527,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
                 totalXp = current.totalXp + xpEarned,
                 streak = newStreak,
                 studyDates = newDates,
-                history = listOf(entry) + current.history
+                history = (listOf(entry) + current.history).take(MAX_HISTORY_ENTRIES)
             )
         }
         return xpEarned
@@ -555,7 +550,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
                 totalXp = current.totalXp + xpEarned,
                 streak = StorageManager.computeStreak(newDates),
                 studyDates = newDates,
-                history = listOf(entry) + current.history
+                history = (listOf(entry) + current.history).take(MAX_HISTORY_ENTRIES)
             )
         }
         return xpEarned
@@ -583,7 +578,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
                 totalXp = current.totalXp + xpEarned,
                 streak = StorageManager.computeStreak(newDates),
                 studyDates = newDates,
-                history = listOf(entry) + current.history
+                history = (listOf(entry) + current.history).take(MAX_HISTORY_ENTRIES)
             )
         }
         return xpEarned
@@ -620,7 +615,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
                 totalXp = current.totalXp + xpEarned,
                 streak = StorageManager.computeStreak(newDates),
                 studyDates = newDates,
-                history = listOf(entry) + current.history
+                history = (listOf(entry) + current.history).take(MAX_HISTORY_ENTRIES)
             )
         }
         return xpEarned
@@ -651,16 +646,32 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
 
     fun updateDarkMode(enabled: Boolean) {
         themeManager.setDarkMode(enabled)
-        updateProgress { it.copy(darkMode = enabled) }
     }
 
-    fun resetProgress() {
+    fun resetProgress(clearBookmarks: Boolean = false) {
+        _completedGrammarIds.value = emptySet()
+        grammarStore.saveCompletedIds(emptySet())
+
+        _mistakeWordIds.value = emptySet()
+        bookmarksStore.saveMistakeIds(emptySet())
+
+        if (clearBookmarks) {
+            _bookmarkedWordIds.value = emptySet()
+            bookmarksStore.saveBookmarkedIds(emptySet())
+        }
+
+        _masteredWritingWordIds.value = emptySet()
+        writingStore.saveMasteredWordIds(emptySet())
+
+        _practicedHanziChars.value = emptySet()
+        writingStore.savePracticedChars(emptySet())
+
         updateProgress { current ->
             UserProgress(
                 name = current.name,
                 dailyGoalMinutes = current.dailyGoalMinutes,
                 reminderEnabled = current.reminderEnabled,
-                darkMode = current.darkMode
+                darkMode = themeManager.isDarkMode.value
             )
         }
     }
@@ -681,7 +692,25 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
 
     // --- Ask the Tutor (Firebase AI Logic) ---
 
+    private fun cancelActiveTutorStream() {
+        tutorJob?.cancel()
+        tutorJob = null
+        lastTutorSendMs = 0L
+        val current = _tutorState.value
+        val cleaned = if (current.isStreaming &&
+            current.messages.lastOrNull()?.let { !it.isUser && it.text.isEmpty() } == true
+        ) {
+            current.messages.dropLast(1)
+        } else {
+            current.messages
+        }
+        _tutorState.value = current.copy(messages = cleaned, isStreaming = false)
+    }
+
     fun openTutorChat(word: HskWord? = null) {
+        if (word != null) {
+            cancelActiveTutorStream()
+        }
         val online = tutorRepo.isOnline()
         _tutorState.value = _tutorState.value.copy(
             isOnline = online,
@@ -698,6 +727,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun openTutorChatForGrammar(topic: GrammarTopic) {
+        cancelActiveTutorStream()
         val online = tutorRepo.isOnline()
         _tutorState.value = _tutorState.value.copy(
             isOnline = online,
@@ -717,8 +747,15 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun sendTutorMessage(displayText: String, modelPrompt: String = displayText) {
-        val trimmed = displayText.trim()
-        if (trimmed.isEmpty() || _tutorState.value.isStreaming) return
+        val safeDisplay = TutorAiRepository.sanitizeUserPrompt(displayText)
+        val safePrompt = TutorAiRepository.sanitizeUserPrompt(modelPrompt)
+        if (safeDisplay.isEmpty() || safePrompt.isEmpty() || _tutorState.value.isStreaming) return
+
+        val nowMs = SystemClock.elapsedRealtime()
+        if (lastTutorSendMs > 0L && (nowMs - lastTutorSendMs) < AiModelConfig.REQUEST_COOLDOWN_MS) {
+            return
+        }
+        lastTutorSendMs = nowMs
 
         val online = tutorRepo.isOnline()
         _tutorState.value = _tutorState.value.copy(isOnline = online)
@@ -726,7 +763,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
         val userMsg = TutorChatMessage(
             id = UUID.randomUUID().toString(),
             isUser = true,
-            text = trimmed
+            text = safeDisplay
         )
 
         if (!online) {
@@ -759,7 +796,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
         tutorJob?.cancel()
         tutorJob = viewModelScope.launch {
             try {
-                tutorRepo.streamTutorReply(priorHistory, modelPrompt).collect { partial ->
+                tutorRepo.streamTutorReply(priorHistory, safePrompt).collect { partial ->
                     _tutorState.value = _tutorState.value.copy(
                         messages = _tutorState.value.messages.map { msg ->
                             if (msg.id == assistantMsgId) msg.copy(text = partial) else msg
@@ -771,8 +808,7 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Tutor chat error", e)
-                val friendlyError = e.localizedMessage?.takeIf { it.isNotBlank() }
-                    ?: "Couldn't reach the HSK 1 Tutor right now. Please check your connection and try again."
+                val friendlyError = TutorAiRepository.friendlyErrorMessage(e)
                 _tutorState.value = _tutorState.value.copy(
                     messages = _tutorState.value.messages.map { msg ->
                         if (msg.id == assistantMsgId) {
@@ -788,6 +824,8 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
 
     fun clearTutorChat() {
         tutorJob?.cancel()
+        tutorJob = null
+        lastTutorSendMs = 0L
         _tutorState.value = TutorChatUiState(
             messages = listOf(
                 TutorChatMessage(

@@ -2,6 +2,7 @@ package com.example.util
 
 import android.content.Context
 import android.util.Log
+import androidx.core.content.edit
 
 private const val TAG = "GrammarProgressStore"
 private const val PREFS_NAME = "jimi_grammar_progress"
@@ -30,7 +31,7 @@ class GrammarProgressStore(context: Context) {
 
     fun saveCompletedIds(ids: Set<String>) {
         try {
-            prefs?.edit()?.putStringSet(KEY_COMPLETED_IDS, ids.toSet())?.apply()
+            prefs?.edit { putStringSet(KEY_COMPLETED_IDS, ids.toSet()) }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to save completed grammar IDs", e)
         }

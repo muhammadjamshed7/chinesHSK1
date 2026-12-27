@@ -3,6 +3,7 @@ package com.example.util
 import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
+import androidx.core.content.edit
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -51,7 +52,7 @@ class ThemeManager(
             prefs?.let { sharedPrefs ->
                 // Migrate initial preference if key has not been written yet
                 if (!sharedPrefs.contains(KEY_DARK_MODE) && initialDarkMode) {
-                    sharedPrefs.edit().putBoolean(KEY_DARK_MODE, true).apply()
+                    sharedPrefs.edit { putBoolean(KEY_DARK_MODE, true) }
                 }
                 sharedPrefs.registerOnSharedPreferenceChangeListener(preferenceListener)
             }
@@ -60,10 +61,19 @@ class ThemeManager(
         }
     }
 
+    fun hasStoredPreference(): Boolean {
+        return try {
+            prefs?.contains(KEY_DARK_MODE) == true
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to check stored theme preference", e)
+            false
+        }
+    }
+
     fun setDarkMode(enabled: Boolean) {
         _isDarkMode.value = enabled
         try {
-            prefs?.edit()?.putBoolean(KEY_DARK_MODE, enabled)?.apply()
+            prefs?.edit { putBoolean(KEY_DARK_MODE, enabled) }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to save dark mode preference", e)
         }

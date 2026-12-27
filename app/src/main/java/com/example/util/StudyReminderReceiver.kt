@@ -14,10 +14,20 @@ private const val TAG = "StudyReminderReceiver"
 
 /**
  * Displays the daily HSK 1 study reminder notification when triggered by AlarmManager.
+ * Skips nagging if the learner has already studied today.
  */
 class StudyReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         if (!StudyReminderScheduler.hasNotificationPermission(context)) return
+        val progress = StorageManager(context).load()
+        if (!progress.reminderEnabled) {
+            StudyReminderScheduler.cancel(context)
+            return
+        }
+        if (StorageManager.isStudiedToday(progress.studyDates)) {
+            return
+        }
+
         try {
             StudyReminderScheduler.ensureChannel(context)
             val launchIntent = Intent(context, MainActivity::class.java).apply {
@@ -31,10 +41,11 @@ class StudyReminderReceiver : BroadcastReceiver() {
             )
 
             val notification = NotificationCompat.Builder(context, STUDY_REMINDER_CHANNEL_ID)
-                .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle("Time to practice HSK 1")
-                .setContentText("Five quick minutes with Jimi keeps your Mandarin streak alive.")
+                .setSmallIcon(R.drawable.ic_stat_jimi)
+                .setContentTitle(context.getString(R.string.reminder_notification_title))
+                .setContentText(context.getString(R.string.reminder_notification_body))
                 .setAutoCancel(true)
+                .setOnlyAlertOnce(true)
                 .setContentIntent(contentIntent)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                 .build()

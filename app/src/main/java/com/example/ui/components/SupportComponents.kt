@@ -6,8 +6,8 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.net.Uri
 import android.widget.Toast
+import androidx.core.net.toUri
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
@@ -390,7 +390,7 @@ private fun copyWithToast(context: Context, label: String, value: String) {
 
 private fun launchExternalUri(context: Context, action: String, uriString: String) {
     runCatching {
-        val intent = Intent(action, Uri.parse(uriString)).apply {
+        val intent = Intent(action, uriString.toUri()).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         context.startActivity(intent)
