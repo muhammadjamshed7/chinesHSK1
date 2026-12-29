@@ -36,6 +36,8 @@ import com.example.util.ThemeManager
 import com.example.util.TonePracticeItem
 import com.example.util.TtsManager
 import com.example.util.TtsUiState
+import com.example.util.UserIdentity
+import com.example.util.UserProfileIdentity
 import com.example.util.UserProgress
 import com.example.util.WritingProgressStore
 import kotlinx.coroutines.CancellationException
@@ -249,7 +251,18 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
         if (!canImportGuestProgress()) return false
         val guest = guestSnapshot(uid)
         val current = buildCloudSnapshot(uid)
-        applyCloudSnapshot(guest.copy(resetId = current.resetId, resetClearBookmarks = current.resetClearBookmarks))
+        applyCloudSnapshot(
+            guest.copy(
+                displayName = current.displayName,
+                hasCustomName = current.hasCustomName,
+                firstName = current.firstName,
+                lastName = current.lastName,
+                email = current.email,
+                photoUrl = current.photoUrl,
+                resetId = current.resetId,
+                resetClearBookmarks = current.resetClearBookmarks
+            )
+        )
         persistLocalChange()
         return true
     }
@@ -731,9 +744,27 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
 
     // --- Profile Settings ---
 
+    fun applyAuthenticatedProfile(uid: String, identity: UserProfileIdentity) {
+        if (_accountUid.value != uid || uid.isBlank()) return
+        updateProgress { current ->
+            UserIdentity.mergeAuthenticatedProfile(current, identity)
+        }
+    }
+
     fun updateName(name: String) {
-        val cleaned = name.trim().take(24).ifBlank { "Jimi" }
-        updateProgress { it.copy(name = cleaned) }
+        val trimmed = name.trim().take(UserIdentity.MAX_DISPLAY_NAME_LENGTH)
+        updateProgress { current ->
+            if (trimmed.isEmpty()) {
+                val googleFallback = listOf(current.firstName, current.lastName)
+                    .map { it.trim() }
+                    .filter { it.isNotBlank() }
+                    .joinToString(" ")
+                    .take(UserIdentity.MAX_DISPLAY_NAME_LENGTH)
+                current.copy(name = googleFallback, hasCustomName = false)
+            } else {
+                current.copy(name = trimmed, hasCustomName = true)
+            }
+        }
     }
 
     fun updateDailyGoal(minutes: Int) {
@@ -777,6 +808,11 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
         updateProgress { current ->
             UserProgress(
                 name = current.name,
+                hasCustomName = current.hasCustomName,
+                firstName = current.firstName,
+                lastName = current.lastName,
+                email = current.email,
+                photoUrl = current.photoUrl,
                 dailyGoalMinutes = current.dailyGoalMinutes,
                 reminderEnabled = current.reminderEnabled,
                 darkMode = themeManager.isDarkMode.value,
@@ -818,8 +854,44 @@ class JimiViewModel(application: Application) : AndroidViewModel(application) {
 
         val current = _progress.value
         val lessonIds = dataset?.lessonIndexById?.keys
+        val mergedFirst = snapshot.firstName.trim().ifBlank { current.firstName.trim() }
+        val mergedLast = snapshot.lastName.trim().ifBlank { current.lastName.trim() }
+        val mergedEmail = snapshot.email.trim().ifBlank { current.email.trim() }
+        val mergedPhoto = snapshot.photoUrl.trim().ifBlank { current.photoUrl.trim() }
+        val safeSnapName = UserIdentity.sanitizeStoredDisplayName(snapshot.displayName, snapshot.hasCustomName)
+        val currentSafeName = UserIdentity.sanitizeStoredDisplayName(current.name, current.hasCustomName)
+        val resolvedHasCustom: Boolean
+        val resolvedName: String
+        when {
+            snapshot.hasCustomName && safeSnapName.isNotBlank() -> {
+                resolvedHasCustom = true
+                resolvedName = safeSnapName
+            }
+            current.hasCustomName && currentSafeName.isNotBlank() -> {
+                resolvedHasCustom = true
+                resolvedName = currentSafeName
+            }
+            safeSnapName.isNotBlank() && !safeSnapName.equals(UserIdentity.NEUTRAL_FALLBACK_NAME, ignoreCase = true) -> {
+                resolvedHasCustom = false
+                resolvedName = safeSnapName
+            }
+            currentSafeName.isNotBlank() -> {
+                resolvedHasCustom = current.hasCustomName
+                resolvedName = currentSafeName
+            }
+            else -> {
+                resolvedHasCustom = false
+                resolvedName = safeSnapName
+            }
+        }
+
         val updated = current.copy(
-            name = snapshot.displayName,
+            name = resolvedName,
+            hasCustomName = resolvedHasCustom,
+            firstName = mergedFirst,
+            lastName = mergedLast,
+            email = mergedEmail,
+            photoUrl = mergedPhoto,
             dailyGoalMinutes = snapshot.dailyGoalMinutes,
             // Reminders are device-specific: do not enable a notification without local consent.
             completedLessons = snapshot.completedLessons.filterKeys { lessonIds == null || it in lessonIds },

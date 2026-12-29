@@ -23,9 +23,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.SubcomposeAsyncImage
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Check
@@ -60,13 +64,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.example.R
-import com.example.config.DeveloperConfig
 import com.example.ui.components.JimiCard
 import com.example.ui.components.JimiPrimaryButton
 import com.example.ui.components.PandaMascot
 import com.example.ui.components.PandaMood
 import com.example.ui.components.SupportIconButton
 import com.example.ui.theme.JimiTokens
+import com.example.util.UserIdentity
 import com.example.util.UserProgress
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -80,7 +84,12 @@ fun ProfileScreen(
     onResetProgress: (Boolean) -> Unit,
     onOpenSupport: () -> Unit,
     modifier: Modifier = Modifier,
+    accountUid: String? = null,
+    accountDisplayName: String? = null,
+    accountFirstName: String? = null,
+    accountLastName: String? = null,
     accountEmail: String? = null,
+    accountPhotoUrl: String? = null,
     syncStatusText: String? = null,
     isSyncing: Boolean = false,
     onSyncNow: (() -> Unit)? = null,
@@ -89,14 +98,42 @@ fun ProfileScreen(
     onImportGuest: (() -> Unit)? = null,
     onDeleteAccount: (() -> Unit)? = null
 ) {
-    var nameDraft by remember(progress.name) { mutableStateOf(progress.name) }
-    var nameSavedMessage by remember { mutableStateOf(false) }
-    var showDeleteDialog by remember { mutableStateOf(false) }
-    var showImportDialog by remember { mutableStateOf(false) }
-    var showResetDialog by remember { mutableStateOf(false) }
-    var clearBookmarksOnReset by remember { mutableStateOf(false) }
-    var resetDoneMessage by remember { mutableStateOf(false) }
-    var reminderHint by remember { mutableStateOf<String?>(null) }
+    val resolvedEmail = accountEmail?.trim().takeUnless { it.isNullOrBlank() }
+        ?: progress.email.trim().takeUnless { it.isBlank() }
+    val resolvedPhotoUrl = UserIdentity.sanitizePhotoUrl(accountPhotoUrl)
+        .ifBlank { UserIdentity.sanitizePhotoUrl(progress.photoUrl) }
+        .ifBlank { null }
+    val resolvedFirstName = accountFirstName?.trim().takeUnless { it.isNullOrBlank() }
+        ?: progress.firstName.trim().takeUnless { it.isBlank() }
+    val resolvedLastName = accountLastName?.trim().takeUnless { it.isNullOrBlank() }
+        ?: progress.lastName.trim().takeUnless { it.isBlank() }
+    val googleFullName = listOfNotNull(resolvedFirstName, resolvedLastName)
+        .joinToString(" ")
+        .ifBlank { accountDisplayName?.trim().orEmpty() }
+    val resolvedDisplayName = when {
+        progress.hasCustomName && progress.name.isNotBlank() -> progress.name.trim()
+        googleFullName.isNotBlank() -> googleFullName
+        else -> UserIdentity.effectiveDisplayName(progress)
+    }
+    val initialNameDraft = when {
+        progress.hasCustomName && progress.name.isNotBlank() -> progress.name
+        progress.name.isNotBlank() &&
+            !UserIdentity.isLegacyDefaultName(progress.name, progress.hasCustomName) &&
+            !progress.name.equals(UserIdentity.NEUTRAL_FALLBACK_NAME, ignoreCase = true) -> progress.name
+        googleFullName.isNotBlank() -> googleFullName.take(UserIdentity.MAX_DISPLAY_NAME_LENGTH)
+        else -> ""
+    }
+
+    var nameDraft by remember(accountUid, progress.name, progress.hasCustomName, googleFullName) {
+        mutableStateOf(initialNameDraft)
+    }
+    var nameSavedMessage by remember(accountUid) { mutableStateOf(false) }
+    var showDeleteDialog by remember(accountUid) { mutableStateOf(false) }
+    var showImportDialog by remember(accountUid) { mutableStateOf(false) }
+    var showResetDialog by remember(accountUid) { mutableStateOf(false) }
+    var clearBookmarksOnReset by remember(accountUid) { mutableStateOf(false) }
+    var resetDoneMessage by remember(accountUid) { mutableStateOf(false) }
+    var reminderHint by remember(accountUid) { mutableStateOf<String?>(null) }
     val focusManager = LocalFocusManager.current
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
@@ -241,13 +278,37 @@ fun ProfileScreen(
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        PandaMascot(mood = PandaMood.IDLE, size = 76.dp)
+                        if (!resolvedPhotoUrl.isNullOrBlank()) {
+                            SubcomposeAsyncImage(
+                                model = resolvedPhotoUrl,
+                                contentDescription = "Profile photo for $resolvedDisplayName",
+                                contentScale = ContentScale.Crop,
+                                loading = { PandaMascot(mood = PandaMood.IDLE, size = 76.dp) },
+                                error = { PandaMascot(mood = PandaMood.IDLE, size = 76.dp) },
+                                modifier = Modifier
+                                    .size(76.dp)
+                                    .clip(CircleShape)
+                                    .testTag("profile_avatar_image")
+                            )
+                        } else {
+                            PandaMascot(mood = PandaMood.IDLE, size = 76.dp)
+                        }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = progress.name,
+                                text = resolvedDisplayName,
                                 style = MaterialTheme.typography.headlineMedium,
-                                color = MaterialTheme.colorScheme.onSurface
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.testTag("profile_display_name")
                             )
+                            if (!resolvedEmail.isNullOrBlank()) {
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = resolvedEmail,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.testTag("profile_account_email")
+                                )
+                            }
                             Spacer(modifier = Modifier.height(6.dp))
                             Surface(
                                 shape = RoundedCornerShape(999.dp),
@@ -296,7 +357,7 @@ fun ProfileScreen(
                                 nameSavedMessage = false
                             },
                             singleLine = true,
-                            placeholder = { Text("Jimi") },
+                            placeholder = { Text("Your name") },
                             shape = RoundedCornerShape(14.dp),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                             keyboardActions = KeyboardActions(
@@ -330,30 +391,38 @@ fun ProfileScreen(
                             .fillMaxWidth()
                             .testTag("profile_student_identity_row")
                     ) {
+                        val subtitleText = when {
+                            accountUid != null && !resolvedFirstName.isNullOrBlank() && !resolvedLastName.isNullOrBlank() ->
+                                "$resolvedFirstName $resolvedLastName"
+                            accountUid != null -> "Google Account"
+                            else -> "Guest profile · Local device"
+                        }
                         Text(
-                            text = DeveloperConfig.STUDENT_SUBTITLE,
+                            text = subtitleText,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.align(Alignment.CenterVertically)
                         )
-                        Surface(
-                            shape = RoundedCornerShape(999.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant,
-                            border = BorderStroke(
-                                1.dp,
-                                MaterialTheme.colorScheme.outline.copy(alpha = 0.55f)
-                            ),
-                            modifier = Modifier
-                                .align(Alignment.CenterVertically)
-                                .testTag("profile_approval_status_chip")
-                        ) {
-                            Text(
-                                text = DeveloperConfig.APPROVAL_STATUS,
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                            )
+                        if (accountUid != null) {
+                            Surface(
+                                shape = RoundedCornerShape(999.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                border = BorderStroke(
+                                    1.dp,
+                                    MaterialTheme.colorScheme.outline.copy(alpha = 0.55f)
+                                ),
+                                modifier = Modifier
+                                    .align(Alignment.CenterVertically)
+                                    .testTag("profile_account_status_chip")
+                            ) {
+                                Text(
+                                    text = "ID: ${accountUid.take(8)}…",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                )
+                            }
                         }
                     }
 
@@ -522,7 +591,7 @@ fun ProfileScreen(
             }
 
             // Cloud Backup & Sync Card
-            if (accountEmail != null || onSyncNow != null || onSignOut != null || onSignIn != null) {
+            if (resolvedEmail != null || accountUid != null || onSyncNow != null || onSignOut != null || onSignIn != null) {
                 item(key = "cloud_sync_card") {
                     JimiCard(modifier = Modifier.fillMaxWidth()) {
                         Row(
@@ -542,9 +611,9 @@ fun ProfileScreen(
                                     style = MaterialTheme.typography.titleMedium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
-                                if (!accountEmail.isNullOrBlank()) {
+                                if (accountUid != null) {
                                     Text(
-                                        text = accountEmail,
+                                        text = resolvedEmail ?: resolvedDisplayName,
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )

@@ -51,10 +51,62 @@ object CloudProgressMerge {
             val delta = (duration - (base.studySecondsByDate[day] ?: 0L)).coerceAtLeast(0L)
             seconds[day] = ((seconds[day] ?: 0L) + delta).coerceAtMost(86400L)
         }
+        val customNameChangedLocally = local.hasCustomName != base.hasCustomName ||
+            (local.hasCustomName && local.displayName != base.displayName)
+        val mergedHasCustomName: Boolean
+        val mergedDisplayName: String
+        when {
+            customNameChangedLocally -> {
+                mergedHasCustomName = local.hasCustomName && local.displayName.isNotBlank()
+                mergedDisplayName = if (mergedHasCustomName) {
+                    local.displayName
+                } else {
+                    server.displayName.ifBlank { local.displayName }
+                }
+            }
+            server.hasCustomName && server.displayName.isNotBlank() -> {
+                mergedHasCustomName = true
+                mergedDisplayName = server.displayName
+            }
+            local.displayName != base.displayName && local.displayName.isNotBlank() -> {
+                mergedHasCustomName = local.hasCustomName
+                mergedDisplayName = local.displayName
+            }
+            else -> {
+                mergedHasCustomName = server.hasCustomName
+                mergedDisplayName = server.displayName.ifBlank { local.displayName }
+            }
+        }
+        val mergedFirstName = if (local.firstName != base.firstName && local.firstName.isNotBlank()) {
+            local.firstName
+        } else {
+            server.firstName.ifBlank { local.firstName }
+        }
+        val mergedLastName = if (local.lastName != base.lastName && local.lastName.isNotBlank()) {
+            local.lastName
+        } else {
+            server.lastName.ifBlank { local.lastName }
+        }
+        val mergedEmail = if (local.email != base.email && local.email.isNotBlank()) {
+            local.email
+        } else {
+            server.email.ifBlank { local.email }
+        }
+        val mergedPhotoUrl = if (local.photoUrl != base.photoUrl && local.photoUrl.isNotBlank()) {
+            local.photoUrl
+        } else {
+            server.photoUrl.ifBlank { local.photoUrl }
+        }
+
         return server.copy(
             userId = local.userId,
             schemaVersion = maxOf(server.schemaVersion, local.schemaVersion),
-            displayName = if (local.displayName != base.displayName) local.displayName else server.displayName,
+            displayName = mergedDisplayName,
+            hasCustomName = mergedHasCustomName,
+            firstName = mergedFirstName,
+            lastName = mergedLastName,
+            email = mergedEmail,
+            photoUrl = mergedPhotoUrl,
             dailyGoalMinutes = if (local.dailyGoalMinutes != base.dailyGoalMinutes) local.dailyGoalMinutes else server.dailyGoalMinutes,
             reminderEnabled = if (local.reminderEnabled != base.reminderEnabled) local.reminderEnabled else server.reminderEnabled,
             totalXp = (server.totalXp.toLong() + (local.totalXp.toLong() - base.totalXp - duplicateXp).coerceAtLeast(0L))

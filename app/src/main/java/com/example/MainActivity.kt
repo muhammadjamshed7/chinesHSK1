@@ -75,6 +75,8 @@ import com.example.ui.screens.TutorChatScreen
 import com.example.ui.screens.VocabularyOverviewScreen
 import com.example.ui.theme.JimiTheme
 import com.example.ui.theme.jimiBackgroundBrush
+import com.example.util.UserIdentity
+import com.example.util.UserProfileIdentity
 import com.example.util.configureAppCheck
 import com.example.util.signOutFromFirebase
 import com.google.firebase.Firebase
@@ -183,7 +185,19 @@ private fun JimiAppRoot(viewModel: JimiViewModel, lastInteraction: () -> Long) {
     val signedInUser = currentUser
     val uid = signedInUser?.uid
     val activeUid by viewModel.accountUid.collectAsStateWithLifecycle()
-    LaunchedEffect(uid) { viewModel.switchAccount(uid) }
+    var lastSignInProfile by remember { mutableStateOf<UserProfileIdentity?>(null) }
+    LaunchedEffect(uid) {
+        if (uid == null) lastSignInProfile = null
+        viewModel.switchAccount(uid)
+    }
+    LaunchedEffect(uid, activeUid, signedInUser, lastSignInProfile) {
+        val user = signedInUser
+        if (user != null && activeUid == user.uid) {
+            val supplemental = lastSignInProfile?.takeIf { it.uid == user.uid }
+            val identity = UserIdentity.fromFirebaseUser(user, supplemental)
+            viewModel.applyAuthenticatedProfile(user.uid, identity)
+        }
+    }
     // Never render another account's learning state while switching stores.
     if (activeUid != uid) return
 
@@ -194,7 +208,8 @@ private fun JimiAppRoot(viewModel: JimiViewModel, lastInteraction: () -> Long) {
                 showAuth = false
                 currentUser = runCatching { Firebase.auth.currentUser }.getOrNull()
             },
-            onContinueOffline = { showAuth = false }
+            onContinueOffline = { showAuth = false },
+            onAuthSuccessProfile = { profile -> lastSignInProfile = profile }
         )
         return
     }
@@ -603,41 +618,53 @@ private fun JimiAppRoot(viewModel: JimiViewModel, lastInteraction: () -> Long) {
                                     onOpenSupport = { showSupportSheet = true }
                                 )
 
-                                JimiTab.PROFILE -> ProfileScreen(
-                                    progress = progress.copy(darkMode = isDarkMode),
-                                    onUpdateName = viewModel::updateName,
-                                    onUpdateDailyGoal = viewModel::updateDailyGoal,
-                                    onUpdateReminder = viewModel::updateReminderEnabled,
-                                    onUpdateDarkMode = viewModel::updateDarkMode,
-                                    onResetProgress = { clearBookmarks ->
-                                        viewModel.resetProgress(clearBookmarks)
-                                        syncViewModel?.requestSync()
-                                    },
-                                    onOpenSupport = { showSupportSheet = true },
-                                    accountEmail = signedInUser?.email ?: signedInUser?.displayName,
-                                    syncStatusText = syncMessage ?: if (uid != null && syncViewModel == null) "Cloud sync is not configured." else null,
-                                    isSyncing = syncStatus == SyncStatus.SYNCING,
-                                    onSyncNow = syncViewModel?.let { coordinator -> { coordinator.requestSync() } },
-                                    onSignIn = if (uid == null) { { showAuth = true } } else null,
-                                    onImportGuest = if (uid != null && syncStatus == SyncStatus.SYNCED && viewModel.canImportGuestProgress()) {
-                                        { if (viewModel.importGuestProgress()) syncViewModel?.requestSync() }
-                                    } else null,
+                                JimiTab.PROFILE -> {
+                                    val liveIdentity = signedInUser?.let { user ->
+                                        UserIdentity.fromFirebaseUser(
+                                            user,
+                                            lastSignInProfile?.takeIf { it.uid == user.uid }
+                                        )
+                                    }
+                                    ProfileScreen(
+                                        progress = progress.copy(darkMode = isDarkMode),
+                                        onUpdateName = viewModel::updateName,
+                                        onUpdateDailyGoal = viewModel::updateDailyGoal,
+                                        onUpdateReminder = viewModel::updateReminderEnabled,
+                                        onUpdateDarkMode = viewModel::updateDarkMode,
+                                        onResetProgress = { clearBookmarks ->
+                                            viewModel.resetProgress(clearBookmarks)
+                                            syncViewModel?.requestSync()
+                                        },
+                                        onOpenSupport = { showSupportSheet = true },
+                                        accountUid = uid,
+                                        accountDisplayName = liveIdentity?.displayName,
+                                        accountFirstName = liveIdentity?.firstName,
+                                        accountLastName = liveIdentity?.lastName,
+                                        accountEmail = liveIdentity?.email?.ifBlank { null },
+                                        accountPhotoUrl = liveIdentity?.photoUrl?.ifBlank { null },
+                                        syncStatusText = syncMessage ?: if (uid != null && syncViewModel == null) "Cloud sync is not configured." else null,
+                                        isSyncing = syncStatus == SyncStatus.SYNCING,
+                                        onSyncNow = syncViewModel?.let { coordinator -> { coordinator.requestSync() } },
+                                        onSignIn = if (uid == null) { { showAuth = true } } else null,
+                                        onImportGuest = if (uid != null && syncStatus == SyncStatus.SYNCED && viewModel.canImportGuestProgress()) {
+                                            { if (viewModel.importGuestProgress()) syncViewModel?.requestSync() }
+                                        } else null,
                                     onDeleteAccount = syncViewModel?.let { coordinator -> {
                                         coroutineScope.launch {
                                             if (coordinator.deleteAccount(context)) {
                                                 signOutFromFirebase(credentialManager, coroutineScope)
                                             }
                                         }
-                                        Unit
                                     } },
-                                    onSignOut = if (uid != null) { {
-                                        signOutFromFirebase(
-                                            credentialManager = credentialManager,
-                                            scope = coroutineScope,
-                                            onBeforeSignOut = { syncViewModel?.prepareForSignOut() }
-                                        )
-                                    } } else null
-                                )
+                                        onSignOut = if (uid != null) { {
+                                            signOutFromFirebase(
+                                                credentialManager = credentialManager,
+                                                scope = coroutineScope,
+                                                onBeforeSignOut = { syncViewModel?.prepareForSignOut() }
+                                            )
+                                        } } else null
+                                    )
+                                }
                             }
                         }
                     }

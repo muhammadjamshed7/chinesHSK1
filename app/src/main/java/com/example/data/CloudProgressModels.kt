@@ -5,6 +5,7 @@ import com.example.util.LessonCompletion
 import com.example.util.MAX_HISTORY_ENTRIES
 import com.example.util.SrsCardState
 import com.example.util.StudyHistoryEntry
+import com.example.util.UserIdentity
 import com.example.util.UserProgress
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentSnapshot
@@ -16,7 +17,12 @@ import com.google.firebase.firestore.IgnoreExtraProperties
 data class CloudProgressSnapshot(
     val userId: String = "",
     val schemaVersion: Int = 2,
-    val displayName: String = "Jimi",
+    val displayName: String = "",
+    val hasCustomName: Boolean = false,
+    val firstName: String = "",
+    val lastName: String = "",
+    val email: String = "",
+    val photoUrl: String = "",
     val dailyGoalMinutes: Int = 10,
     val reminderEnabled: Boolean = false,
     val totalXp: Int = 0,
@@ -51,7 +57,16 @@ data class CloudProgressSnapshot(
     fun contentOnly(): CloudProgressSnapshot = copy(createdAt = null, updatedAt = null, appliedOperations = emptyMap())
 
     private fun buildMutableMap(): Map<String, Any> {
-        val safeName = displayName.trim().take(24).ifBlank { "Jimi" }
+        val safeName = UserIdentity.sanitizeStoredDisplayName(displayName, hasCustomName)
+            .ifBlank {
+                listOf(firstName, lastName)
+                    .map { it.trim() }
+                    .filter { it.isNotBlank() }
+                    .joinToString(" ")
+                    .take(UserIdentity.MAX_DISPLAY_NAME_LENGTH)
+            }
+            .ifBlank { UserIdentity.NEUTRAL_FALLBACK_NAME }
+            .take(UserIdentity.MAX_DISPLAY_NAME_LENGTH)
         val safeGoal = if (dailyGoalMinutes in listOf(10, 20, 30)) dailyGoalMinutes else 10
         val safeLessons = completedLessons.entries.take(200).associate { (key, comp) ->
             key to mapOf(
@@ -83,6 +98,11 @@ data class CloudProgressSnapshot(
         return mapOf(
             "schemaVersion" to schemaVersion.coerceIn(1, 10),
             "displayName" to safeName,
+            "hasCustomName" to (hasCustomName && displayName.trim().isNotBlank()),
+            "firstName" to firstName.trim().take(UserIdentity.MAX_NAME_PART_LENGTH),
+            "lastName" to lastName.trim().take(UserIdentity.MAX_NAME_PART_LENGTH),
+            "email" to email.trim().take(UserIdentity.MAX_EMAIL_LENGTH),
+            "photoUrl" to UserIdentity.sanitizePhotoUrl(photoUrl),
             "dailyGoalMinutes" to safeGoal,
             "reminderEnabled" to reminderEnabled,
             "totalXp" to totalXp.coerceIn(0, 10_000_000),
@@ -117,7 +137,12 @@ data class CloudProgressSnapshot(
         ): CloudProgressSnapshot = CloudProgressSnapshot(
             userId = uid,
             schemaVersion = progress.schemaVersion.coerceIn(1, 10),
-            displayName = progress.name.trim().take(24).ifBlank { "Jimi" },
+            displayName = UserIdentity.cloudDisplayName(progress),
+            hasCustomName = progress.hasCustomName && progress.name.isNotBlank(),
+            firstName = progress.firstName.trim().take(UserIdentity.MAX_NAME_PART_LENGTH),
+            lastName = progress.lastName.trim().take(UserIdentity.MAX_NAME_PART_LENGTH),
+            email = progress.email.trim().take(UserIdentity.MAX_EMAIL_LENGTH),
+            photoUrl = UserIdentity.sanitizePhotoUrl(progress.photoUrl),
             dailyGoalMinutes = if (progress.dailyGoalMinutes in listOf(10, 20, 30)) progress.dailyGoalMinutes else 10,
             reminderEnabled = progress.reminderEnabled,
             totalXp = progress.totalXp.coerceIn(0, 10_000_000),
@@ -186,10 +211,23 @@ data class CloudProgressSnapshot(
                 )
             } ?: emptyList()
 
+            val rawDisplayName = (data["displayName"] as? String).orEmpty().trim()
+            val hasCustom = if (data.containsKey("hasCustomName") && data["hasCustomName"] is Boolean) {
+                data["hasCustomName"] as Boolean
+            } else {
+                UserIdentity.inferLegacyCustomName(rawDisplayName)
+            }
+            val safeDisplayName = UserIdentity.sanitizeStoredDisplayName(rawDisplayName, hasCustom)
+
             return CloudProgressSnapshot(
                 userId = data["userId"] as? String ?: "",
                 schemaVersion = ((data["schemaVersion"] as? Number)?.toInt() ?: 2).coerceIn(1, 10),
-                displayName = (data["displayName"] as? String)?.ifBlank { "Jimi" } ?: "Jimi",
+                displayName = safeDisplayName,
+                hasCustomName = hasCustom && safeDisplayName.isNotBlank(),
+                firstName = (data["firstName"] as? String).orEmpty().trim().take(UserIdentity.MAX_NAME_PART_LENGTH),
+                lastName = (data["lastName"] as? String).orEmpty().trim().take(UserIdentity.MAX_NAME_PART_LENGTH),
+                email = (data["email"] as? String).orEmpty().trim().take(UserIdentity.MAX_EMAIL_LENGTH),
+                photoUrl = UserIdentity.sanitizePhotoUrl(data["photoUrl"] as? String),
                 dailyGoalMinutes = ((data["dailyGoalMinutes"] as? Number)?.toInt() ?: 10).let {
                     if (it in listOf(10, 20, 30)) it else 10
                 },

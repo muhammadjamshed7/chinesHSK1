@@ -17,6 +17,26 @@
           "type": "string",
           "description": "Learner display name (1..24 characters)."
         },
+        "hasCustomName": {
+          "type": "boolean",
+          "description": "Whether the learner customized their display name (preserved across Google sign-ins)."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "Authenticated user's first name (0..64 characters)."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Authenticated user's last name (0..64 characters)."
+        },
+        "email": {
+          "type": "string",
+          "description": "Authenticated user's email address (0..128 characters)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Authenticated user's profile picture URL (0..512 characters)."
+        },
         "dailyGoalMinutes": {
           "type": "integer",
           "description": "Daily study goal in minutes (10, 20, or 30).",

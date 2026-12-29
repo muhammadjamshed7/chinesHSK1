@@ -67,6 +67,7 @@ import com.example.ui.components.SupportIconButton
 import com.example.ui.theme.JimiTokens
 import com.example.ui.theme.LocalJimiColors
 import com.example.util.StorageManager
+import com.example.util.UserIdentity
 import com.example.util.UserProgress
 
 @Composable
@@ -114,7 +115,7 @@ fun HomeScreen(
         ) {
             item(key = "hero_header") {
                 HomeHeroBanner(
-                    userName = progress.name,
+                    userName = UserIdentity.firstNameForGreeting(progress),
                     streak = currentStreak,
                     totalXp = progress.totalXp,
                     completedLessons = completedCount,

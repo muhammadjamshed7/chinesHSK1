@@ -34,7 +34,12 @@ data class StudyHistoryEntry(
 
 data class UserProgress(
     val schemaVersion: Int = CURRENT_SCHEMA_VERSION,
-    val name: String = "Jimi",
+    val name: String = "",
+    val hasCustomName: Boolean = false,
+    val firstName: String = "",
+    val lastName: String = "",
+    val email: String = "",
+    val photoUrl: String = "",
     val dailyGoalMinutes: Int = 10,
     val reminderEnabled: Boolean = false,
     val darkMode: Boolean = false,
@@ -199,7 +204,17 @@ class StorageManager(context: Context, uid: String? = null) {
             .associateWith { secondsObj.optLong(it).coerceIn(0L, 86400L) }
             .toSortedMap().entries.toList().takeLast(400).associate { it.toPair() }
         val computedStreak = computeStreak(dates)
-        val savedName = json.optString("name", "Jimi").ifBlank { "Jimi" }
+        val rawName = json.optString("name", "").trim()
+        val hasCustomName = if (json.has("hasCustomName")) {
+            json.optBoolean("hasCustomName", false)
+        } else {
+            UserIdentity.inferLegacyCustomName(rawName)
+        }
+        val savedName = UserIdentity.sanitizeStoredDisplayName(rawName, hasCustomName)
+        val savedFirstName = json.optString("firstName", "").trim().take(UserIdentity.MAX_NAME_PART_LENGTH)
+        val savedLastName = json.optString("lastName", "").trim().take(UserIdentity.MAX_NAME_PART_LENGTH)
+        val savedEmail = json.optString("email", "").trim().take(UserIdentity.MAX_EMAIL_LENGTH)
+        val savedPhotoUrl = json.optString("photoUrl", "").trim().take(UserIdentity.MAX_PHOTO_URL_LENGTH)
         val savedGoal = json.optInt("dailyGoalMinutes", 10).let {
             if (it in listOf(10, 20, 30)) it else 10
         }
@@ -207,6 +222,11 @@ class StorageManager(context: Context, uid: String? = null) {
         return UserProgress(
             schemaVersion = json.optInt("schemaVersion", CURRENT_SCHEMA_VERSION),
             name = savedName,
+            hasCustomName = hasCustomName && savedName.isNotBlank(),
+            firstName = savedFirstName,
+            lastName = savedLastName,
+            email = savedEmail,
+            photoUrl = savedPhotoUrl,
             dailyGoalMinutes = savedGoal,
             reminderEnabled = json.optBoolean("reminderEnabled", false),
             darkMode = json.optBoolean("darkMode", false),
@@ -227,6 +247,11 @@ class StorageManager(context: Context, uid: String? = null) {
         val root = JSONObject()
         root.put("schemaVersion", p.schemaVersion)
         root.put("name", p.name)
+        root.put("hasCustomName", p.hasCustomName)
+        root.put("firstName", p.firstName)
+        root.put("lastName", p.lastName)
+        root.put("email", p.email)
+        root.put("photoUrl", p.photoUrl)
         root.put("dailyGoalMinutes", p.dailyGoalMinutes)
         root.put("reminderEnabled", p.reminderEnabled)
         root.put("darkMode", p.darkMode)

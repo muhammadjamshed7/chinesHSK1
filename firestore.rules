@@ -61,6 +61,11 @@ service cloud.firestore {
         (!('resetId' in data) || (data.resetId is string && data.resetId.size() <= 64)) &&
         (!('resetClearBookmarks' in data) || data.resetClearBookmarks is bool) &&
         (!('appliedOperations' in data) || (data.appliedOperations is map && data.appliedOperations.size() <= 100)) &&
+        (!('hasCustomName' in data) || data.hasCustomName is bool) &&
+        (!('firstName' in data) || (data.firstName is string && data.firstName.size() <= 64)) &&
+        (!('lastName' in data) || (data.lastName is string && data.lastName.size() <= 64)) &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 128)) &&
+        (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 512)) &&
         data.userId == request.auth.uid &&
         data.schemaVersion is int && data.schemaVersion >= 1 && data.schemaVersion <= 10 &&
         data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 24 &&
@@ -133,7 +138,12 @@ service cloud.firestore {
           'studySecondsByDate',
           'resetId',
           'resetClearBookmarks',
-          'appliedOperations'
+          'appliedOperations',
+          'hasCustomName',
+          'firstName',
+          'lastName',
+          'email',
+          'photoUrl'
         ]) &&
         isValidCloudProgress(incoming());
 
@@ -163,7 +173,12 @@ service cloud.firestore {
           'studySecondsByDate',
           'resetId',
           'resetClearBookmarks',
-          'appliedOperations'
+          'appliedOperations',
+          'hasCustomName',
+          'firstName',
+          'lastName',
+          'email',
+          'photoUrl'
         ]);
 
       allow delete: if isOwner(userId) && docId == "current";

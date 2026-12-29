@@ -38,12 +38,14 @@ import com.example.ui.components.PandaMood
 import com.example.ui.theme.JimiTokens
 import com.example.ui.theme.jimiBackgroundBrush
 import com.example.util.GoogleSignInButton
+import com.example.util.UserProfileIdentity
 
 @Composable
 fun AuthScreen(
     onAuthSuccess: () -> Unit,
     onContinueOffline: () -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onAuthSuccessProfile: (UserProfileIdentity) -> Unit = {}
 ) {
     BackHandler(onBack = onContinueOffline)
     var errorMessage by remember { mutableStateOf<String?>(null) }
@@ -97,7 +99,8 @@ fun AuthScreen(
                             errorMessage = null
                             onAuthSuccess()
                         },
-                        onAuthError = { msg -> errorMessage = msg }
+                        onAuthError = { msg -> errorMessage = msg },
+                        onAuthSuccessProfile = onAuthSuccessProfile
                     )
 
                     TextButton(onClick = onContinueOffline) { Text(stringResource(R.string.auth_continue_offline)) }

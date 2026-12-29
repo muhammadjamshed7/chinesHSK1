@@ -247,6 +247,28 @@ test("Current document enforces every vocabulary ID and rejects alternate progre
   }));
   await assertSucceeds(ref.update({
     resetId: "reset-example", resetClearBookmarks: true,
-    appliedOperations: {"device": "operation2"}, updatedAt: new Date(Date.now() - 1000)
+    appliedOperations: {"device": "operation2"},
+    hasCustomName: true,
+    firstName: "Amjad",
+    lastName: "Khan",
+    email: "amjad@example.com",
+    photoUrl: "https://example.com/avatar.png",
+    updatedAt: new Date(Date.now() - 1000)
+  }));
+  await assertFails(ref.update({
+    firstName: "x".repeat(65),
+    updatedAt: new Date(Date.now() - 500)
+  }));
+  await assertFails(ref.update({
+    hasCustomName: "yes",
+    updatedAt: new Date(Date.now() - 500)
+  }));
+  await assertFails(ref.update({
+    email: "e".repeat(129),
+    updatedAt: new Date(Date.now() - 500)
+  }));
+  await assertFails(ref.update({
+    photoUrl: "https://example.com/" + "a".repeat(500),
+    updatedAt: new Date(Date.now() - 500)
   }));
 });
